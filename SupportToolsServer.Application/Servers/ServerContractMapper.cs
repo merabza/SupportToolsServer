@@ -27,6 +27,7 @@ internal static class ServerContractMapper
             Runtime = server.RuntimeId is null ? null : runtimeNames[server.RuntimeId],
             ServerSideDownloadFolder = server.ServerSideDownloadFolder,
             ServerSideDeployFolder = server.ServerSideDeployFolder,
+            IsDecommissioned = server.IsDecommissioned,
             Version = server.Version
         };
     }

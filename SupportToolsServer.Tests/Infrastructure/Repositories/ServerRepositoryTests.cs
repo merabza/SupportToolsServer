@@ -100,7 +100,7 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
             new ServerRepository(context).Add(Server.Create("guria", null, _webAgent.Id, null, null, _runtime.Id,
-                null, @"D:\Apps"));
+                null, @"D:\Apps", true));
             await context.SaveChangesAsync();
         }
 
@@ -111,6 +111,7 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
         Assert.Null(stored.FilesUserName);
         Assert.Equal(_runtime.Id, stored.RuntimeId);
         Assert.Equal(@"D:\Apps", stored.ServerSideDeployFolder);
+        Assert.True(stored.IsDecommissioned);
         Assert.Equal(1, stored.Version);
     }
 
@@ -149,7 +150,7 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
             Server read = await Read(context, "dl360");
-            read.Update("DL360", _webAgentInstaller.Id, null, "admin", null, null, null, "/srv/apps");
+            read.Update("DL360", _webAgentInstaller.Id, null, "admin", null, null, null, "/srv/apps", true);
             new ServerRepository(context).Update(read);
             await context.SaveChangesAsync();
         }
@@ -162,6 +163,7 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
         Assert.Equal("admin", stored.FilesUserName);
         Assert.Null(stored.RuntimeId);
         Assert.Equal("/srv/apps", stored.ServerSideDeployFolder);
+        Assert.True(stored.IsDecommissioned);
         Assert.Equal(2, stored.Version);
     }
 
@@ -173,10 +175,10 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
         await using SupportToolsServerDbContext second = _database.NewContext();
         Server readFirst = await Read(first, "dl360");
         Server readSecond = await Read(second, "dl360");
-        readFirst.Update("dl360", null, null, "first", null, null, null, null);
+        readFirst.Update("dl360", null, null, "first", null, null, null, null, false);
         new ServerRepository(first).Update(readFirst);
         await first.SaveChangesAsync();
-        readSecond.Update("dl360", null, null, "second", null, null, null, null);
+        readSecond.Update("dl360", null, null, "second", null, null, null, null, false);
         new ServerRepository(second).Update(readSecond);
 
         await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => second.SaveChangesAsync());
@@ -210,7 +212,7 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
         await using SupportToolsServerDbContext second = _database.NewContext();
         Server readFirst = await Read(first, "dl360");
         Server readSecond = await Read(second, "dl360");
-        readFirst.Update("dl360", null, null, "first", null, null, null, null);
+        readFirst.Update("dl360", null, null, "first", null, null, null, null, false);
         new ServerRepository(first).Update(readFirst);
         await first.SaveChangesAsync();
         new ServerRepository(second).Delete(readSecond);

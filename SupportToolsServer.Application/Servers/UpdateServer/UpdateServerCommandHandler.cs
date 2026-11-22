@@ -60,13 +60,15 @@ public sealed class UpdateServerCommandHandler : ICommandHandler<UpdateServerCom
         if (stored is null)
         {
             server = Server.Create(model.Name, webAgent?.Id, webAgentInstaller?.Id, model.FilesUserName,
-                model.FilesUsersGroupName, runtime?.Id, model.ServerSideDownloadFolder, model.ServerSideDeployFolder);
+                model.FilesUsersGroupName, runtime?.Id, model.ServerSideDownloadFolder, model.ServerSideDeployFolder,
+                model.IsDecommissioned);
             _serverRepository.Add(server);
         }
         else
         {
             stored.Update(model.Name, webAgent?.Id, webAgentInstaller?.Id, model.FilesUserName,
-                model.FilesUsersGroupName, runtime?.Id, model.ServerSideDownloadFolder, model.ServerSideDeployFolder);
+                model.FilesUsersGroupName, runtime?.Id, model.ServerSideDownloadFolder, model.ServerSideDeployFolder,
+                model.IsDecommissioned);
             _serverRepository.Update(stored);
             server = stored;
         }

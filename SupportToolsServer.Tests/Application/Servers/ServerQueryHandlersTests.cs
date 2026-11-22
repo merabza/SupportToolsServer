@@ -94,7 +94,7 @@ public sealed class ServerQueryHandlersTests
     [Fact]
     public void ToContractModel_CopiesEveryField()
     {
-        Server server = TestData.NewServer("dl360", _webAgent, _webAgentInstaller, _runtime, 7);
+        Server server = TestData.NewServer("dl360", _webAgent, _webAgentInstaller, _runtime, 7, true);
 
         StsServerDataModel model = server.ToContractModel(
             new Dictionary<ApiClientId, string>
@@ -110,6 +110,20 @@ public sealed class ServerQueryHandlersTests
         Assert.Equal("linux-x64", model.Runtime);
         Assert.Equal("/home/deployer/Download", model.ServerSideDownloadFolder);
         Assert.Equal("/opt/apps", model.ServerSideDeployFolder);
+        Assert.True(model.IsDecommissioned);
         Assert.Equal(7, model.Version);
+    }
+
+    [Fact]
+    public void ToNamesById_MapsTheIdOfEveryServerToItsName()
+    {
+        Server dl360 = TestData.NewServer("dl360");
+        Server pazisi = TestData.NewServer("PAZISI");
+
+        Dictionary<ServerId, string> names = new[] { dl360, pazisi }.ToNamesById();
+
+        Assert.Equal(2, names.Count);
+        Assert.Equal("dl360", names[dl360.Id]);
+        Assert.Equal("PAZISI", names[pazisi.Id]);
     }
 }

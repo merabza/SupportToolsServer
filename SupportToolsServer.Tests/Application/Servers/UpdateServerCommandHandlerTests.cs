@@ -63,10 +63,10 @@ public sealed class UpdateServerCommandHandlerTests
         Server? added = null;
         _servers.Setup(r => r.Add(It.IsAny<Server>())).Callback<Server>(x => added = x);
         using var cancellation = new CancellationTokenSource();
+        StsServerDataModel model = TestData.ServerModel("dl360", "Dl360.WebAgent", "Dl360.Installer", "linux-x64");
+        model.IsDecommissioned = true;
 
-        Result<int> result =
-            await Handle(TestData.ServerModel("dl360", "Dl360.WebAgent", "Dl360.Installer", "linux-x64"),
-                cancellation.Token);
+        Result<int> result = await Handle(model, cancellation.Token);
 
         Assert.Equal(1, result.Value);
         Assert.NotNull(added);
@@ -78,6 +78,7 @@ public sealed class UpdateServerCommandHandlerTests
         Assert.Equal(_runtime.Id, added.RuntimeId);
         Assert.Equal("/home/deployer/Download", added.ServerSideDownloadFolder);
         Assert.Equal("/opt/apps", added.ServerSideDeployFolder);
+        Assert.True(added.IsDecommissioned);
         Assert.Equal(1, added.Version);
         _apiClients.Verify(r => r.GetByName("Dl360.WebAgent", cancellation.Token), Times.Once);
         _apiClients.Verify(r => r.GetByName("Dl360.Installer", cancellation.Token), Times.Once);
@@ -189,11 +190,12 @@ public sealed class UpdateServerCommandHandlerTests
         VerifyNothingSaved();
     }
 
-    //The route key gives the name, so changing its case is an update; the references may be dropped
+    //The route key gives the name, so changing its case is an update; the references may be dropped, and a
+    //decommissioned server may be taken back into use
     [Fact]
     public async Task Handle_UpdatesTheStoredRecordAndReturnsItsNextVersion()
     {
-        Server stored = TestData.NewServer("dl360", _webAgent, _webAgentInstaller, _runtime, 3);
+        Server stored = TestData.NewServer("dl360", _webAgent, _webAgentInstaller, _runtime, 3, true);
         GivenStored("DL360", stored);
         StsServerDataModel model = TestData.ServerModel("DL360", "Dl360.Installer", null, null, 3);
         model.FilesUserName = "admin";
@@ -211,6 +213,7 @@ public sealed class UpdateServerCommandHandlerTests
         Assert.Equal("deployers", stored.FilesUsersGroupName);
         Assert.Equal("/home/deployer/Download", stored.ServerSideDownloadFolder);
         Assert.Null(stored.ServerSideDeployFolder);
+        Assert.False(stored.IsDecommissioned);
         Assert.Equal(4, stored.Version);
         _servers.Verify(r => r.Add(It.IsAny<Server>()), Times.Never);
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);

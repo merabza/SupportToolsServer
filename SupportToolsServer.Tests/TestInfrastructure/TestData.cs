@@ -390,10 +390,10 @@ internal static class TestData
     }
 
     public static Server NewServer(string name, ApiClient? webAgent = null, ApiClient? webAgentInstaller = null,
-        Runtime? runtime = null, int version = EntityVersion.Initial)
+        Runtime? runtime = null, int version = EntityVersion.Initial, bool isDecommissioned = false)
     {
         return new Server(ServerId.CreateUnique(), name, webAgent?.Id, webAgentInstaller?.Id, "deployer", "deployers",
-            runtime?.Id, "/home/deployer/Download", "/opt/apps", version);
+            runtime?.Id, "/home/deployer/Download", "/opt/apps", isDecommissioned, version);
     }
 
     //version is the expected version of an upsert: 0 creates the record
