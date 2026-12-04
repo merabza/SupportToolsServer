@@ -183,9 +183,10 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.Equal((_prod.Id, _webAgent.Id, 5022), (pazisi.EnvironmentId, pazisi.WebAgentForCheckId,
             pazisi.ServerSidePort));
         Assert.Equal(("v1", @"D:\1WorkSecurity\App\PAZISI\appsettings.json",
-                @"D:\1WorkSecurity\App\PAZISI\appsettingsEncoded.json", "deployer", true, "staging"),
+                @"D:\1WorkSecurity\App\PAZISI\appsettingsEncoded.json", "deployer", true, "staging",
+                "/home/deployer/public_html"),
             (pazisi.ApiVersionId, pazisi.AppSettingsJsonSourceFileName, pazisi.AppSettingsEncodedJsonFileName,
-                pazisi.ServiceUserName, pazisi.OpenPort, pazisi.SpaEnvMode));
+                pazisi.ServiceUserName, pazisi.OpenPort, pazisi.SpaEnvMode, pazisi.HtmlDeployFolder));
         DatabaseParameters current = Assert.IsType<DatabaseParameters>(pazisi.CurrentDatabaseParameters);
         Assert.Equal((_connection.Id, _smartSchema.Id, _fileStorage.Id, "AppA"),
             (current.DbConnectionId, current.SmartSchemaId, current.FileStorageId, current.DatabaseName));
@@ -330,7 +331,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
                 "servertool" =>
                 [
                     ServerInfo.Create(_pazisi.Id, _prod.Id, null, 0, null, null, null, null, false, null, null, null,
-                        [ServerInfoAllowedTool.Create("a"), ServerInfoAllowedTool.Create("a")])
+                        null, [ServerInfoAllowedTool.Create("a"), ServerInfoAllowedTool.Create("a")])
                 ],
                 _ => []
             });
@@ -463,7 +464,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
                 read.RedundantFiles,
                 [
                     ServerInfo.Create(_pazisi.Id, _prod.Id, null, 6000, null, null, null, null, false, null, null,
-                        TestData.NewDatabaseParameters(databaseName: "Next"),
+                        null, TestData.NewDatabaseParameters(databaseName: "Next"),
                         [
                             ServerInfoAllowedTool.Create("ProgramUpdater"),
                             ServerInfoAllowedTool.Create("ServiceStarter")

@@ -208,6 +208,7 @@ public sealed class ProjectHandlersOnSqliteTests : IAsyncLifetime
         kept.AllowToolsList = ["ServiceStopper", "ServiceStarter"];
         kept.OpenPort = false;
         kept.SpaEnvMode = null;
+        kept.HtmlDeployFolder = null;
         changed.ServerInfos = [kept, TestData.ServerInfoModel("bee", "Prod", "PAZISI.WebAgent")];
 
         Result<int> updated = await Upsert(changed);
@@ -222,6 +223,8 @@ public sealed class ProjectHandlersOnSqliteTests : IAsyncLifetime
         Assert.True(read.ServerInfos[0].OpenPort);
         Assert.Null(pazisi.SpaEnvMode);
         Assert.Equal("staging", read.ServerInfos[0].SpaEnvMode);
+        Assert.Null(pazisi.HtmlDeployFolder);
+        Assert.Equal("/home/deployer/public_html", read.ServerInfos[0].HtmlDeployFolder);
         Assert.Equal(["ServiceStarter", "ServiceStopper"], pazisi.AllowToolsList);
         Assert.Null(pazisi.CurrentDatabaseParameters);
         Assert.Equal("Pc1.Sql", pazisi.NewDatabaseParameters!.DbConnectionName);

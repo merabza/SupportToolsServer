@@ -177,6 +177,7 @@ public sealed class UpdateProjectCommandHandlerTests
                     ServiceUserName = "ServiceUser",
                     OpenPort = true,
                     SpaEnvMode = "staging",
+                    HtmlDeployFolder = "HtmlDeployFolder",
                     AllowToolsList = ["ProgramUpdater", "ServiceStarter"],
                     CurrentDatabaseParameters =
                         TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups", "CurrentDb"),
@@ -258,10 +259,12 @@ public sealed class UpdateProjectCommandHandlerTests
         ServerInfo serverInfo = Assert.Single(added.ServerInfos);
         Assert.Equal((_pazisi.Id, _prod.Id, _webAgent.Id),
             (serverInfo.ServerId, serverInfo.EnvironmentId, serverInfo.WebAgentForCheckId));
-        Assert.Equal((5022, "ApiVersionId", "AppSettingsSource", "AppSettingsEncoded", "ServiceUser", true, "staging"),
+        Assert.Equal(
+            (5022, "ApiVersionId", "AppSettingsSource", "AppSettingsEncoded", "ServiceUser", true, "staging",
+                "HtmlDeployFolder"),
             (serverInfo.ServerSidePort, serverInfo.ApiVersionId, serverInfo.AppSettingsJsonSourceFileName,
                 serverInfo.AppSettingsEncodedJsonFileName, serverInfo.ServiceUserName, serverInfo.OpenPort,
-                serverInfo.SpaEnvMode));
+                serverInfo.SpaEnvMode, serverInfo.HtmlDeployFolder));
         Assert.Equal(["ProgramUpdater", "ServiceStarter"], serverInfo.AllowedTools.Select(x => x.ToolName));
         DatabaseParameters current = Assert.IsType<DatabaseParameters>(serverInfo.CurrentDatabaseParameters);
         Assert.Equal((_connection.Id, _smartSchema.Id, _fileStorage.Id, "CurrentDb"),

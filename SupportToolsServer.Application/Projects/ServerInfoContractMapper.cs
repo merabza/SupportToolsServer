@@ -44,6 +44,7 @@ internal static class ServerInfoContractMapper
             ServiceUserName = serverInfo.ServiceUserName,
             OpenPort = serverInfo.OpenPort,
             SpaEnvMode = serverInfo.SpaEnvMode,
+            HtmlDeployFolder = serverInfo.HtmlDeployFolder,
             AllowToolsList =
                 [.. serverInfo.AllowedTools.Select(x => x.ToolName).Order(StringComparer.OrdinalIgnoreCase)],
             CurrentDatabaseParameters = serverInfo.CurrentDatabaseParameters?.ToContractModel(

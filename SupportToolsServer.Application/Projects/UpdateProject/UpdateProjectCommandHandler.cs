@@ -245,7 +245,7 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
                 serverInfoModel.ServerSidePort, serverInfoModel.ApiVersionId,
                 serverInfoModel.AppSettingsJsonSourceFileName, serverInfoModel.AppSettingsEncodedJsonFileName,
                 serverInfoModel.ServiceUserName, serverInfoModel.OpenPort, serverInfoModel.SpaEnvMode,
-                currentDatabaseParameters, newDatabaseParameters,
+                serverInfoModel.HtmlDeployFolder, currentDatabaseParameters, newDatabaseParameters,
                 serverInfoModel.AllowToolsList.Select(ServerInfoAllowedTool.Create)));
         }
 
