@@ -82,8 +82,7 @@ public sealed class ApiClientValidatorsTests
     [Fact]
     public void ModelValidator_NamesOnlyTheValues_WhenTheNameIsMissing()
     {
-        ValidationResult result =
-            Validate(TestData.ApiClientModel(" ", new string('s', 257), new string('k', 257)));
+        ValidationResult result = Validate(TestData.ApiClientModel(" ", new string('s', 257), new string('k', 257)));
 
         Assert.Equal(3, result.Errors.Count);
         Assert.Contains(result.Errors, e => e.ErrorCode == "ValueRequired" && e.ErrorMessage == "Name Is Required");
@@ -101,7 +100,8 @@ public sealed class ApiClientValidatorsTests
         Assert.True(validator.Validate(new UpdateApiClientCommand(TestData.ApiClientModel("Pc1.WebAgent", version: 3)))
             .IsValid);
         AssertSingleError(
-            validator.Validate(new UpdateApiClientCommand(TestData.ApiClientModel("Pc1.WebAgent",
-                new string('s', 257)))), "ValueTooLong", "Pc1.WebAgent.Server Is Longer Than 256 Characters");
+            validator.Validate(
+                new UpdateApiClientCommand(TestData.ApiClientModel("Pc1.WebAgent", new string('s', 257)))),
+            "ValueTooLong", "Pc1.WebAgent.Server Is Longer Than 256 Characters");
     }
 }

@@ -46,15 +46,13 @@ public sealed class
     public async Task<Result<StsProjectCreatorSettingsDataModel>> Handle(GetProjectCreatorSettingsQuery query,
         CancellationToken cancellationToken)
     {
-        ProjectCreatorSettings? projectCreatorSettings =
-            await _projectCreatorSettingsRepository.Get(cancellationToken);
+        ProjectCreatorSettings? projectCreatorSettings = await _projectCreatorSettingsRepository.Get(cancellationToken);
         if (projectCreatorSettings is null)
         {
             return new StsProjectCreatorSettingsDataModel();
         }
 
-        return projectCreatorSettings.ToContractModel(
-            (await _serverRepository.GetAll(cancellationToken)).ToNamesById(),
+        return projectCreatorSettings.ToContractModel((await _serverRepository.GetAll(cancellationToken)).ToNamesById(),
             (await _environmentRepository.GetAll(cancellationToken)).ToNamesById(),
             (await _databaseServerConnectionRepository.GetAll(cancellationToken)).ToNamesById(),
             (await _fileStorageRepository.GetAll(cancellationToken)).ToNamesById(),

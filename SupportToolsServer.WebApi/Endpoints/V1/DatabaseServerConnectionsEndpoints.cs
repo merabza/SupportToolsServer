@@ -25,8 +25,7 @@ namespace SupportToolsServer.WebApi.Endpoints.V1;
 // ReSharper disable once UnusedType.Global
 public static class DatabaseServerConnectionsEndpoints
 {
-    public static bool UseDatabaseServerConnectionsEndpoints(this IEndpointRouteBuilder endpoints,
-        ILogger? debugLogger)
+    public static bool UseDatabaseServerConnectionsEndpoints(this IEndpointRouteBuilder endpoints, ILogger? debugLogger)
     {
         debugLogger?.Information("{MethodName} Started", nameof(UseDatabaseServerConnectionsEndpoints));
 
@@ -84,8 +83,8 @@ public static class DatabaseServerConnectionsEndpoints
 
     // POST api/v1/databaseserverconnections/update/{key}
     //ტანის Version მოსალოდნელი ვერსიაა (0 — შექმნა), პასუხი კი ჩანაწერის ახალი ვერსია
-    public static async Task<Results<Ok<int>, ProblemHttpResult>> UpdateDatabaseServerConnection(
-        [FromRoute] string key, [FromBody] StsDatabaseServerConnectionDataModel databaseServerConnection,
+    public static async Task<Results<Ok<int>, ProblemHttpResult>> UpdateDatabaseServerConnection([FromRoute] string key,
+        [FromBody] StsDatabaseServerConnectionDataModel databaseServerConnection,
         ICommandHandler<UpdateDatabaseServerConnectionCommand, int> handler,
         CancellationToken cancellationToken = default)
     {
@@ -94,9 +93,8 @@ public static class DatabaseServerConnectionsEndpoints
         Debug.WriteLine(
             $"Call {nameof(UpdateDatabaseServerConnectionCommandHandler)} for {databaseServerConnection.Name} from {nameof(UpdateDatabaseServerConnection)}");
 
-        Result<int> result =
-            await handler.Handle(new UpdateDatabaseServerConnectionCommand(databaseServerConnection),
-                cancellationToken);
+        Result<int> result = await handler.Handle(new UpdateDatabaseServerConnectionCommand(databaseServerConnection),
+            cancellationToken);
 
         return result.Match<int, Results<Ok<int>, ProblemHttpResult>>(version => TypedResults.Ok(version),
             errors => (ProblemHttpResult)CustomResults.Problem(errors));

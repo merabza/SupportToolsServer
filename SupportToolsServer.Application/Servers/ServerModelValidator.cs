@@ -23,8 +23,8 @@ public sealed class ServerModelValidator : AbstractValidator<StsServerDataModel>
         RuleFor(x => x.WebAgentInstallerName).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsServerDataModel.WebAgentInstallerName)), ApiClient.NameMaxLength);
 
-        RuleFor(x => x.FilesUserName).OptionalWithMaxLength(
-            x => ValueName(x, nameof(StsServerDataModel.FilesUserName)), Server.FilesUserNameMaxLength);
+        RuleFor(x => x.FilesUserName).OptionalWithMaxLength(x => ValueName(x, nameof(StsServerDataModel.FilesUserName)),
+            Server.FilesUserNameMaxLength);
 
         RuleFor(x => x.FilesUsersGroupName).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsServerDataModel.FilesUsersGroupName)), Server.FilesUsersGroupNameMaxLength);

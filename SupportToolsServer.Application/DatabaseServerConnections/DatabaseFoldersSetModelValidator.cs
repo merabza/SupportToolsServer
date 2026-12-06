@@ -13,8 +13,9 @@ public sealed class DatabaseFoldersSetModelValidator : AbstractValidator<StsData
 
     public DatabaseFoldersSetModelValidator()
     {
-        RuleFor(x => x.Name).RequiredWithMaxLength(_ => $"{FoldersSetsName}.{nameof(StsDatabaseFoldersSetDataModel.Name)}",
-            DatabaseFoldersSet.NameMaxLength);
+        RuleFor(x => x.Name)
+            .RequiredWithMaxLength(_ => $"{FoldersSetsName}.{nameof(StsDatabaseFoldersSetDataModel.Name)}",
+                DatabaseFoldersSet.NameMaxLength);
 
         RuleFor(x => x.Backup).OptionalWithMaxLength(x => ValueName(x, nameof(StsDatabaseFoldersSetDataModel.Backup)),
             DatabaseFoldersSet.FolderMaxLength);
@@ -22,8 +23,8 @@ public sealed class DatabaseFoldersSetModelValidator : AbstractValidator<StsData
         RuleFor(x => x.Data).OptionalWithMaxLength(x => ValueName(x, nameof(StsDatabaseFoldersSetDataModel.Data)),
             DatabaseFoldersSet.FolderMaxLength);
 
-        RuleFor(x => x.DataLog).OptionalWithMaxLength(
-            x => ValueName(x, nameof(StsDatabaseFoldersSetDataModel.DataLog)), DatabaseFoldersSet.FolderMaxLength);
+        RuleFor(x => x.DataLog).OptionalWithMaxLength(x => ValueName(x, nameof(StsDatabaseFoldersSetDataModel.DataLog)),
+            DatabaseFoldersSet.FolderMaxLength);
     }
 
     private static string ValueName(StsDatabaseFoldersSetDataModel foldersSet, string propertyName)

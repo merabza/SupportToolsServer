@@ -76,8 +76,7 @@ public sealed class ProjectTemplateRepositoryTests : IAsyncLifetime
         Assert.Equal("Api", found.SupportProjectType);
         Assert.Equal("ReactTest", found.TestProjectName);
         Assert.Equal("Rt", found.TestProjectShortName);
-        Assert.Equal([true, false, true, false, true, false, true, false, true, false],
-        [
+        Assert.Equal([true, false, true, false, true, false, true, false, true, false], [
             found.UseDatabase, found.UseDbPartFolderForDatabaseProjects, found.UseMenu, found.UseHttps,
             found.UseReact, found.UseCarcass, found.UseIdentity, found.UseReCounter, found.UseSignalR,
             found.UseFluentValidation
@@ -131,8 +130,8 @@ public sealed class ProjectTemplateRepositoryTests : IAsyncLifetime
     public async Task Add_IsRefusedOnSave_WhenTheReactTemplateIsNotStored()
     {
         await using SupportToolsServerDbContext context = _database.NewContext();
-        new ProjectTemplateRepository(context).Add(
-            TestData.NewProjectTemplate("Vue", TestData.NewReactAppTemplate("vue")));
+        new ProjectTemplateRepository(context).Add(TestData.NewProjectTemplate("Vue",
+            TestData.NewReactAppTemplate("vue")));
 
         await Assert.ThrowsAsync<DbUpdateException>(() => context.SaveChangesAsync());
     }
@@ -155,8 +154,7 @@ public sealed class ProjectTemplateRepositoryTests : IAsyncLifetime
         Assert.Equal("Razor", stored.SupportProjectType);
         Assert.Equal("Test", stored.TestProjectName);
         Assert.Null(stored.TestProjectShortName);
-        Assert.Equal([false, true, false, true, false, true, false, true, false, true],
-        [
+        Assert.Equal([false, true, false, true, false, true, false, true, false, true], [
             stored.UseDatabase, stored.UseDbPartFolderForDatabaseProjects, stored.UseMenu, stored.UseHttps,
             stored.UseReact, stored.UseCarcass, stored.UseIdentity, stored.UseReCounter, stored.UseSignalR,
             stored.UseFluentValidation
@@ -177,8 +175,8 @@ public sealed class ProjectTemplateRepositoryTests : IAsyncLifetime
             false, false, null);
         new ProjectTemplateRepository(first).Update(readFirst);
         await first.SaveChangesAsync();
-        readSecond.Update("Reactredux", "Api", "second", null, false, false, false, false, false, false, false,
-            false, false, false, null);
+        readSecond.Update("Reactredux", "Api", "second", null, false, false, false, false, false, false, false, false,
+            false, false, null);
         new ProjectTemplateRepository(second).Update(readSecond);
 
         await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => second.SaveChangesAsync());

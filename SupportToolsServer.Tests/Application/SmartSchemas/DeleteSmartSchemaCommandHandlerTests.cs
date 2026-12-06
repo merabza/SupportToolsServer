@@ -52,20 +52,15 @@ public sealed class DeleteSmartSchemaCommandHandlerTests
     public async Task Handle_ReturnsRecordIsInUseWithTheServerInfosThatUseTheSchema()
     {
         _smartSchemas.Setup(r => r.GetByName("Reduce", It.IsAny<CancellationToken>())).ReturnsAsync(_smartSchema);
-        _projectList.AddRange(
-            TestData.NewProject("AppB",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(_pazisi, _test, null, null,
-                        TestData.NewDatabaseParameters(smartSchema: _smartSchema))
-                ]),
-            TestData.NewProject("AppA",
-                devDatabaseParameters: TestData.NewDatabaseParameters(smartSchema: _smartSchema),
-                serverInfos:
-                [
-                    TestData.NewServerInfo(_pazisi, _prod, null,
-                        TestData.NewDatabaseParameters(smartSchema: _smartSchema))
-                ]));
+        _projectList.AddRange(TestData.NewProject("AppB", serverInfos:
+        [
+            TestData.NewServerInfo(_pazisi, _test, null, null,
+                TestData.NewDatabaseParameters(smartSchema: _smartSchema))
+        ]), TestData.NewProject("AppA",
+            devDatabaseParameters: TestData.NewDatabaseParameters(smartSchema: _smartSchema), serverInfos:
+            [
+                TestData.NewServerInfo(_pazisi, _prod, null, TestData.NewDatabaseParameters(smartSchema: _smartSchema))
+            ]));
 
         Result result = await Handle("Reduce", 3);
 
@@ -111,8 +106,7 @@ public sealed class DeleteSmartSchemaCommandHandlerTests
     [Fact]
     public async Task Handle_ReturnsRecordWithNameNotFound_WhenThereIsNoSuchName()
     {
-        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((SmartSchema?)null);
+        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>())).ReturnsAsync((SmartSchema?)null);
 
         Result result = await Handle("Hourly", 1);
 

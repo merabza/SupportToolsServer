@@ -73,8 +73,7 @@ public sealed class DeleteStoredFileCommandHandlerTests
 
         Assert.Equal("ConcurrencyConflict", result.Error.Code);
         Assert.Equal(ErrorType.Conflict, result.Error.Type);
-        Assert.Equal($"StoredFile {FilePath} Version Conflict: Expected {version}, Actual 3",
-            result.Error.Description);
+        Assert.Equal($"StoredFile {FilePath} Version Conflict: Expected {version}, Actual 3", result.Error.Description);
         VerifyNothingDeleted();
     }
 

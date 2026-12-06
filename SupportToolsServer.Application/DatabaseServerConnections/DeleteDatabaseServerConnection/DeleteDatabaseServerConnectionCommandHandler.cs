@@ -16,7 +16,8 @@ using SystemTools.SharedKernel;
 
 namespace SupportToolsServer.Application.DatabaseServerConnections.DeleteDatabaseServerConnection;
 
-public sealed class DeleteDatabaseServerConnectionCommandHandler : ICommandHandler<DeleteDatabaseServerConnectionCommand>
+public sealed class
+    DeleteDatabaseServerConnectionCommandHandler : ICommandHandler<DeleteDatabaseServerConnectionCommand>
 {
     private readonly IDatabaseServerConnectionRepository _databaseServerConnectionRepository;
     private readonly IDeploymentEnvironmentRepository _environmentRepository;
@@ -39,8 +40,7 @@ public sealed class DeleteDatabaseServerConnectionCommandHandler : ICommandHandl
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Result> Handle(DeleteDatabaseServerConnectionCommand command,
-        CancellationToken cancellationToken)
+    public async Task<Result> Handle(DeleteDatabaseServerConnectionCommand command, CancellationToken cancellationToken)
     {
         DatabaseServerConnection? connection =
             await _databaseServerConnectionRepository.GetByName(command.Name, cancellationToken);
@@ -79,8 +79,7 @@ public sealed class DeleteDatabaseServerConnectionCommandHandler : ICommandHandl
     private async Task<List<string>> GetUsages(DatabaseServerConnectionId connectionId,
         CancellationToken cancellationToken)
     {
-        ProjectCreatorSettings? projectCreatorSettings =
-            await _projectCreatorSettingsRepository.Get(cancellationToken);
+        ProjectCreatorSettings? projectCreatorSettings = await _projectCreatorSettingsRepository.Get(cancellationToken);
         List<Project> projects = await _projectRepository.GetAll(cancellationToken);
         ServerInfoKeyNames keyNames =
             await ServerInfoKeyNames.Read(_serverRepository, _environmentRepository, cancellationToken);

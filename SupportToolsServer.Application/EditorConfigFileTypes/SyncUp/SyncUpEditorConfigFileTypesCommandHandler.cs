@@ -40,8 +40,8 @@ public class SyncUpEditorConfigFileTypesCommandHandler : ICommandHandler<SyncUpE
         if (!request.Merge)
         {
             //სიაში არარსებული ჩანაწერები წაიშლება, ამიტომ არც ერთს არ უნდა იყენებდეს პროექტი
-            HashSet<string> uploadedNames = new(request.UploadEditorConfigFileTypes.Select(x => x.Name),
-                StringComparer.OrdinalIgnoreCase);
+            HashSet<string> uploadedNames =
+                [with(StringComparer.OrdinalIgnoreCase), .. request.UploadEditorConfigFileTypes.Select(x => x.Name)];
             Result notUsedResult = EditorConfigFileTypeDeletion.CheckNotUsed(
                 existingEditorConfigFileTypes.Where(x => !uploadedNames.Contains(x.Name)),
                 await _projectRepository.GetAll(cancellationToken));

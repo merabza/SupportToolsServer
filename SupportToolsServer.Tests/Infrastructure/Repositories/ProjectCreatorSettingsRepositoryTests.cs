@@ -106,8 +106,8 @@ public sealed class ProjectCreatorSettingsRepositoryTests : IAsyncLifetime
     [Fact]
     public async Task Add_IsRefusedOnSave_WhenTheKeyIsNotTheFixedOne()
     {
-        var other = new ProjectCreatorSettings(new ProjectCreatorSettingsId(Guid.NewGuid()), 4, null, null, null,
-            null, null, null, null, 1);
+        var other = new ProjectCreatorSettings(new ProjectCreatorSettingsId(Guid.NewGuid()), 4, null, null, null, null,
+            null, null, null, 1);
         await using SupportToolsServerDbContext context = _database.NewContext();
         new ProjectCreatorSettingsRepository(context).Add(other);
 

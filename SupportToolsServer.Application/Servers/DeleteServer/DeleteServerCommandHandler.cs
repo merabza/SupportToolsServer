@@ -68,8 +68,7 @@ public sealed class DeleteServerCommandHandler : ICommandHandler<DeleteServerCom
     //ServerInfo-ები ("Project <სახელი> / <სერვერი>|<გარემო>")
     private async Task<List<string>> GetUsages(ServerId serverId, CancellationToken cancellationToken)
     {
-        ProjectCreatorSettings? projectCreatorSettings =
-            await _projectCreatorSettingsRepository.Get(cancellationToken);
+        ProjectCreatorSettings? projectCreatorSettings = await _projectCreatorSettingsRepository.Get(cancellationToken);
         List<Project> projects = await _projectRepository.GetAll(cancellationToken);
         ServerInfoKeyNames keyNames =
             await ServerInfoKeyNames.Read(_serverRepository, _environmentRepository, cancellationToken);

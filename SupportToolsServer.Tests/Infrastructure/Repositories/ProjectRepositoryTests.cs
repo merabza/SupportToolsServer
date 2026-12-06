@@ -48,8 +48,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         _repoB = TestData.NewGitRepo("RepoB", _gitIgnoreFileType);
         _appA = TestData.NewProject("AppA", _editorConfig, TestData.NewDatabaseParameters(_connection),
             TestData.NewDatabaseParameters(_connection, _smartSchema, _fileStorage, "AppAProdCopy"), [_repoA, _repoB],
-            [_react],
-            [
+            [_react], [
                 TestData.NewServerInfo(_pazisi, _prod, _webAgent,
                     TestData.NewDatabaseParameters(_connection, _smartSchema, _fileStorage, "AppA")),
                 TestData.NewServerInfo(_dl360, _test, null, null, TestData.NewDatabaseParameters(databaseName: "New"),
@@ -106,8 +105,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
             .. await check.Set<ProjectAllowedTool>().AsNoTracking().Select(x => "tool " + x.ToolName).ToListAsync(),
             .. await check.Set<ProjectEndpoint>().AsNoTracking().Select(x => "endpoint " + x.Name).ToListAsync(),
             .. await check.Set<ProjectRouteClass>().AsNoTracking().Select(x => "route " + x.Name).ToListAsync(),
-            .. await check.Set<ServerInfo>().AsNoTracking().Select(x => "serverinfo " + x.ServerSidePort)
-                .ToListAsync(),
+            .. await check.Set<ServerInfo>().AsNoTracking().Select(x => "serverinfo " + x.ServerSidePort).ToListAsync(),
             .. await check.Set<ServerInfoAllowedTool>().AsNoTracking().Select(x => "servertool " + x.ToolName)
                 .ToListAsync()
         ];
@@ -118,11 +116,10 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         IEnumerable<ProjectGitRepo> gitRepos, IEnumerable<ProjectNpmPackage> npmPackages,
         IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ServerInfo>? serverInfos = null)
     {
-        project.Update(project.Name, project.ProjectType, null, null, 1, 0, false, false, true, null, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, dev, prodCopy, gitRepos,
-            npmPackages, redundantFiles,
-            [ProjectAllowedTool.Create("SeedData")], [], [ProjectRouteClass.Create("Main", "api", "v2", "/main")],
-            serverInfos ?? []);
+        project.Update(project.Name, project.ProjectType, null, null, 1, 0, false, false, true, null, null, null, null,
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, dev, prodCopy,
+            gitRepos, npmPackages, redundantFiles, [ProjectAllowedTool.Create("SeedData")], [],
+            [ProjectRouteClass.Create("Main", "api", "v2", "/main")], serverInfos ?? []);
     }
 
     [Fact]
@@ -166,7 +163,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.Equal("AppA", found.Name);
         Assert.Equal(TestData.MadeUpKeyGuidPart, found.KeyGuidPart);
         Assert.Equal(@"D:\1WorkDotnet\AppA\AppA.slnx", found.SolutionFileName);
-        DatabaseParameters prodCopy = Assert.IsType<DatabaseParameters>(found.ProdCopyDatabaseParameters);
+        var prodCopy = Assert.IsType<DatabaseParameters>(found.ProdCopyDatabaseParameters);
         Assert.Equal(_connection.Id, prodCopy.DbConnectionId);
         Assert.Equal(_smartSchema.Id, prodCopy.SmartSchemaId);
         Assert.Equal(_fileStorage.Id, prodCopy.FileStorageId);
@@ -180,14 +177,15 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.Equal("/upload", Assert.Single(found.Endpoints).EndpointRoute);
         Assert.Equal("v1", Assert.Single(found.RouteClasses).ApiVersion);
         ServerInfo pazisi = found.ServerInfos.Single(x => x.ServerId == _pazisi.Id);
-        Assert.Equal((_prod.Id, _webAgent.Id, 5022), (pazisi.EnvironmentId, pazisi.WebAgentForCheckId,
-            pazisi.ServerSidePort));
-        Assert.Equal(("v1", @"D:\1WorkSecurity\App\PAZISI\appsettings.json",
+        Assert.Equal((_prod.Id, _webAgent.Id, 5022),
+            (pazisi.EnvironmentId, pazisi.WebAgentForCheckId, pazisi.ServerSidePort));
+        Assert.Equal(
+            ("v1", @"D:\1WorkSecurity\App\PAZISI\appsettings.json",
                 @"D:\1WorkSecurity\App\PAZISI\appsettingsEncoded.json", "deployer", true, "staging",
                 "/home/deployer/public_html"),
             (pazisi.ApiVersionId, pazisi.AppSettingsJsonSourceFileName, pazisi.AppSettingsEncodedJsonFileName,
                 pazisi.ServiceUserName, pazisi.OpenPort, pazisi.SpaEnvMode, pazisi.HtmlDeployFolder));
-        DatabaseParameters current = Assert.IsType<DatabaseParameters>(pazisi.CurrentDatabaseParameters);
+        var current = Assert.IsType<DatabaseParameters>(pazisi.CurrentDatabaseParameters);
         Assert.Equal((_connection.Id, _smartSchema.Id, _fileStorage.Id, "AppA"),
             (current.DbConnectionId, current.SmartSchemaId, current.FileStorageId, current.DatabaseName));
         Assert.Null(pazisi.NewDatabaseParameters);
@@ -242,16 +240,16 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
     {
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
-            new ProjectRepository(context).Add(TestData.NewProject("AppC", prodCopyDatabaseParameters:
-                new DatabaseParameters(null, null, null, null, null, null, 0, false, null, null, null, null, null,
-                    null, null)));
+            new ProjectRepository(context).Add(TestData.NewProject("AppC",
+                prodCopyDatabaseParameters: new DatabaseParameters(null, null, null, null, null, null, 0, false, null,
+                    null, null, null, null, null, null)));
             await context.SaveChangesAsync();
         }
 
         Project? stored = await Stored("AppC");
         Assert.NotNull(stored);
         Assert.Null(stored.DevDatabaseParameters);
-        DatabaseParameters prodCopy = Assert.IsType<DatabaseParameters>(stored.ProdCopyDatabaseParameters);
+        var prodCopy = Assert.IsType<DatabaseParameters>(stored.ProdCopyDatabaseParameters);
         Assert.Null(prodCopy.DbConnectionId);
         Assert.Null(prodCopy.DatabaseName);
         Assert.Equal(0, prodCopy.CommandTimeOut);
@@ -307,12 +305,11 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
     {
         Project project = TestData.NewProject("AppC", gitRepos: child == "git" ? [_repoA, _repoA] : [],
             npmPackages: child == "npm" ? [_react, _react] : []);
-        project.Update("AppC", "Standard", null, null, 1, 0, false, false, true, null, null, null, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, project.GitRepos,
+        project.Update("AppC", "Standard", null, null, 1, 0, false, false, true, null, null, null, null, null, null,
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, project.GitRepos,
             project.NpmPackages,
             child == "file" ? [ProjectRedundantFile.Create("a"), ProjectRedundantFile.Create("a")] : [],
-            child == "tool" ? [ProjectAllowedTool.Create("a"), ProjectAllowedTool.Create("a")] : [],
-            child == "endpoint"
+            child == "tool" ? [ProjectAllowedTool.Create("a"), ProjectAllowedTool.Create("a")] : [], child == "endpoint"
                 ?
                 [
                     ProjectEndpoint.Create("a", null, null, false, "Get", "Query", null, false),
@@ -321,8 +318,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
                 : [],
             child == "route"
                 ? [ProjectRouteClass.Create("a", null, null, null), ProjectRouteClass.Create("a", null, null, null)]
-                : [],
-            child switch
+                : [], child switch
             {
                 "serverinfo" =>
                 [
@@ -347,12 +343,11 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
     {
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
-            new ProjectRepository(context).Add(TestData.NewProject("AppC",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(_pazisi, _prod), TestData.NewServerInfo(_pazisi, _test),
-                    TestData.NewServerInfo(_dl360, _prod)
-                ]));
+            new ProjectRepository(context).Add(TestData.NewProject("AppC", serverInfos:
+            [
+                TestData.NewServerInfo(_pazisi, _prod), TestData.NewServerInfo(_pazisi, _test),
+                TestData.NewServerInfo(_dl360, _prod)
+            ]));
             await context.SaveChangesAsync();
         }
 
@@ -367,20 +362,19 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
     {
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
-            new ProjectRepository(context).Add(TestData.NewProject("AppC",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(_pazisi, _prod, null,
-                        new DatabaseParameters(null, null, null, null, null, null, 0, false, null, null, null, null,
-                            null, null, null))
-                ]));
+            new ProjectRepository(context).Add(TestData.NewProject("AppC", serverInfos:
+            [
+                TestData.NewServerInfo(_pazisi, _prod, null,
+                    new DatabaseParameters(null, null, null, null, null, null, 0, false, null, null, null, null, null,
+                        null, null))
+            ]));
             await context.SaveChangesAsync();
         }
 
         Project? stored = await Stored("AppC");
         Assert.NotNull(stored);
         ServerInfo serverInfo = Assert.Single(stored.ServerInfos);
-        DatabaseParameters current = Assert.IsType<DatabaseParameters>(serverInfo.CurrentDatabaseParameters);
+        var current = Assert.IsType<DatabaseParameters>(serverInfo.CurrentDatabaseParameters);
         Assert.Null(current.DatabaseName);
         Assert.Equal(0, current.CommandTimeOut);
         Assert.Null(serverInfo.NewDatabaseParameters);
@@ -436,7 +430,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.NotNull(stored);
         Assert.Equal(_appA.Id, stored.Id);
         Assert.Null(stored.DevDatabaseParameters);
-        DatabaseParameters prodCopy = Assert.IsType<DatabaseParameters>(stored.ProdCopyDatabaseParameters);
+        var prodCopy = Assert.IsType<DatabaseParameters>(stored.ProdCopyDatabaseParameters);
         Assert.Null(prodCopy.DbConnectionId);
         Assert.Equal("Other", prodCopy.DatabaseName);
         Assert.Equal([_repoB.Id], stored.GitRepos.Select(x => x.GitRepoId));
@@ -445,8 +439,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.Empty(stored.Endpoints);
         Assert.Equal("v2", Assert.Single(stored.RouteClasses).ApiVersion);
         Assert.Equal(2, stored.Version);
-        Assert.Equal(
-        [
+        Assert.Equal([
             "endpoint Upload", "file *.pdb", "file *.pdb", "file *.xml", "git", "route Main", "route Main",
             "tool SeedData", "tool SeedData"
         ], await StoredChildRows());
@@ -461,11 +454,9 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         {
             Project read = await ReadForUpdate(context, "AppA");
             Update(read, read.DevDatabaseParameters, read.ProdCopyDatabaseParameters, read.GitRepos, read.NpmPackages,
-                read.RedundantFiles,
-                [
-                    ServerInfo.Create(_pazisi.Id, _prod.Id, null, 6000, null, null, null, null, false, null, null,
-                        null, TestData.NewDatabaseParameters(databaseName: "Next"),
-                        [
+                read.RedundantFiles, [
+                    ServerInfo.Create(_pazisi.Id, _prod.Id, null, 6000, null, null, null, null, false, null, null, null,
+                        TestData.NewDatabaseParameters(databaseName: "Next"), [
                             ServerInfoAllowedTool.Create("ProgramUpdater"),
                             ServerInfoAllowedTool.Create("ServiceStarter")
                         ]),
@@ -485,8 +476,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.Equal(["ProgramUpdater", "ServiceStarter"], prod.AllowedTools.Select(x => x.ToolName).Order());
         Assert.Equal(_pazisi.Id, stored.ServerInfos.Single(x => x.EnvironmentId == _test.Id).ServerId);
         Assert.Equal(2, stored.Version);
-        Assert.Equal(
-        [
+        Assert.Equal([
             "serverinfo 6000", "serverinfo 6001", "servertool ProgramUpdater", "servertool ProgramUpdater",
             "servertool ServiceStarter"
         ], (await StoredChildRows()).Where(x => x.StartsWith("server", StringComparison.Ordinal)));
@@ -506,7 +496,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
 
         Project? stored = await Stored("AppB");
         Assert.NotNull(stored);
-        DatabaseParameters dev = Assert.IsType<DatabaseParameters>(stored.DevDatabaseParameters);
+        var dev = Assert.IsType<DatabaseParameters>(stored.DevDatabaseParameters);
         Assert.Equal(_connection.Id, dev.DbConnectionId);
         Assert.Equal(_smartSchema.Id, dev.SmartSchemaId);
         Assert.Null(stored.ProdCopyDatabaseParameters);

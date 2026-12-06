@@ -130,8 +130,8 @@ public sealed class GlobalSettingsRepositoryTests : IAsyncLifetime
     [Fact]
     public async Task Add_IsRefusedOnSave_WhenTheKeyIsNotTheFixedOne()
     {
-        var other = new GlobalSettings(new GlobalSettingsId(Guid.NewGuid()), null, null, null, null, null, null,
-            null, null, null, null, null, new DatabasesBackupFilesExchange(null, null, null, null, null), 1);
+        var other = new GlobalSettings(new GlobalSettingsId(Guid.NewGuid()), null, null, null, null, null, null, null,
+            null, null, null, null, new DatabasesBackupFilesExchange(null, null, null, null, null), 1);
         await using SupportToolsServerDbContext context = _database.NewContext();
         new GlobalSettingsRepository(context).Add(other);
 
@@ -158,8 +158,8 @@ public sealed class GlobalSettingsRepositoryTests : IAsyncLifetime
             missingReference == 0 ? missingFileStorage : _exchange,
             missingReference == 1 ? missingSmartSchema : _reduce, missingReference == 2 ? missingSmartSchema : _keep,
             missingReference == 3 ? TestData.NewApiClient("Pc9.Packages") : _packages,
-            missingReference == 4 ? missingFileStorage : _backups,
-            missingReference == 5 ? missingSmartSchema : _keep, missingReference == 6 ? missingSmartSchema : _reduce);
+            missingReference == 4 ? missingFileStorage : _backups, missingReference == 5 ? missingSmartSchema : _keep,
+            missingReference == 6 ? missingSmartSchema : _reduce);
         await using SupportToolsServerDbContext context = _database.NewContext();
         new GlobalSettingsRepository(context).Add(globalSettings);
 

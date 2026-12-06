@@ -41,8 +41,7 @@ public sealed class DatabaseServerConnectionRepositoryTests : IAsyncLifetime
         return Assert.IsType<DatabaseServerConnection>(connection);
     }
 
-    private static async Task<DatabaseServerConnection> ReadForUpdate(SupportToolsServerDbContext context,
-        string name)
+    private static async Task<DatabaseServerConnection> ReadForUpdate(SupportToolsServerDbContext context, string name)
     {
         DatabaseServerConnection? connection =
             await new DatabaseServerConnectionRepository(context).GetByNameForUpdate(name, CancellationToken.None);
@@ -156,8 +155,8 @@ public sealed class DatabaseServerConnectionRepositoryTests : IAsyncLifetime
     {
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
-            new DatabaseServerConnectionRepository(context).Add(DatabaseServerConnection.Create("Pc3.Sql",
-                "WebAgent", _webAgent.Id, null, null, false, null, null, false, 15, false, "Pc3Db",
+            new DatabaseServerConnectionRepository(context).Add(DatabaseServerConnection.Create("Pc3.Sql", "WebAgent",
+                _webAgent.Id, null, null, false, null, null, false, 15, false, "Pc3Db",
                 [DatabaseFoldersSet.Create("Default", @"E:\Bak", null, null)]));
             await context.SaveChangesAsync();
         }
@@ -214,8 +213,7 @@ public sealed class DatabaseServerConnectionRepositoryTests : IAsyncLifetime
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
             DatabaseServerConnection read = await ReadForUpdate(context, "Pc1.Sql");
-            read.Update("PC1.SQL", "SqlServer", null, null, "pc9", false, null, null, false, 60, false, null,
-            [
+            read.Update("PC1.SQL", "SqlServer", null, null, "pc9", false, null, null, false, 60, false, null, [
                 DatabaseFoldersSet.Create("Default", @"E:\NewBak", null, null),
                 DatabaseFoldersSet.Create("Third", @"F:\Bak", null, null)
             ]);
@@ -233,8 +231,7 @@ public sealed class DatabaseServerConnectionRepositoryTests : IAsyncLifetime
         Assert.Equal(60, stored.ConnectionTimeOut);
         Assert.Equal(["Default", "Third"], FoldersSetsOf(stored));
         Assert.Equal(2, stored.Version);
-        Assert.Equal([@"Default:D:\Default\Bak", @"Default:E:\NewBak", @"Third:F:\Bak"],
-            await StoredFoldersSetRows());
+        Assert.Equal([@"Default:D:\Default\Bak", @"Default:E:\NewBak", @"Third:F:\Bak"], await StoredFoldersSetRows());
     }
 
     //The version is the concurrency token: the update of a stale read writes nothing, neither the connection nor its

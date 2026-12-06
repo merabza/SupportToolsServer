@@ -74,8 +74,7 @@ public sealed class UpdateServerCommandHandler : ICommandHandler<UpdateServerCom
         }
 
         Result saveResult = await RecordVersions.SaveChanges(_unitOfWork, ServerContractMapper.EntityName, model.Name,
-            model.Version, async ct => (await _serverRepository.GetByName(model.Name, ct))?.Version,
-            cancellationToken);
+            model.Version, async ct => (await _serverRepository.GetByName(model.Name, ct))?.Version, cancellationToken);
         if (saveResult.IsFailure)
         {
             return saveResult.Error;

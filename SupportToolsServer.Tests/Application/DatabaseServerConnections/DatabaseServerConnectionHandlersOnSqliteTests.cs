@@ -95,8 +95,7 @@ public sealed class DatabaseServerConnectionHandlersOnSqliteTests : IAsyncLifeti
     private async Task<List<DatabaseServerConnection>> Stored()
     {
         await using SupportToolsServerDbContext context = _database.NewContext();
-        return await context.DatabaseServerConnections.AsNoTracking().Include(x => x.DatabaseFoldersSets)
-            .ToListAsync();
+        return await context.DatabaseServerConnections.AsNoTracking().Include(x => x.DatabaseFoldersSets).ToListAsync();
     }
 
     //Every folders set row of the database, so that orphans would show
@@ -210,8 +209,7 @@ public sealed class DatabaseServerConnectionHandlersOnSqliteTests : IAsyncLifeti
         Result deleted = await DeleteApiClient("Pc1.WebAgent", 1);
 
         Assert.Equal("RecordIsInUse", refused.Error.Code);
-        Assert.Equal("ApiClient pc1.webagent Is Used By: DatabaseServerConnection Pc1.Sql",
-            refused.Error.Description);
+        Assert.Equal("ApiClient pc1.webagent Is Used By: DatabaseServerConnection Pc1.Sql", refused.Error.Description);
         Assert.True(deleted.IsSuccess);
         Assert.Equal("RecordWithNameNotFound", (await DeleteApiClient("Pc1.WebAgent", null)).Error.Code);
     }

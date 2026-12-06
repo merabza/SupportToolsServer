@@ -42,8 +42,7 @@ internal static class ProjectCreatorSettingsContractMapper
 
     //ველი, რომელიც სერვერს მიმართავს, კონტრაქტის სახელით: მომხმარებელი სერვერის წაშლისას (409 RecordIsInUse). სანამ
     //ჩანაწერი შეიქმნება, მომხმარებელი არ არის. დანარჩენი მითითებული ტიპებიც ასევეა
-    public static IEnumerable<string> GetUsages(this ProjectCreatorSettings? projectCreatorSettings,
-        ServerId serverId)
+    public static IEnumerable<string> GetUsages(this ProjectCreatorSettings? projectCreatorSettings, ServerId serverId)
     {
         return projectCreatorSettings is null
             ? []

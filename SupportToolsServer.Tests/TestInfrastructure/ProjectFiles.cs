@@ -11,8 +11,7 @@ internal static class ProjectFiles
     //An SDK project with the given project references in one ItemGroup
     public static string Project(params string[] projectReferences)
     {
-        string references =
-            string.Concat(projectReferences.Select(x => $"    <ProjectReference Include=\"{x}\" />\n"));
+        string references = string.Concat(projectReferences.Select(x => $"    <ProjectReference Include=\"{x}\" />\n"));
         return $"<Project Sdk=\"Microsoft.NET.Sdk\">\n  <ItemGroup>\n{references}  </ItemGroup>\n</Project>\n";
     }
 

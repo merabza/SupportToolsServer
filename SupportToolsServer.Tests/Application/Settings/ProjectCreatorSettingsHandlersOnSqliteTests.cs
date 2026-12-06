@@ -109,8 +109,8 @@ public sealed class ProjectCreatorSettingsHandlersOnSqliteTests : IAsyncLifetime
         await using SupportToolsServerDbContext context = _database.NewContext();
         var handler = new DeleteFileStorageCommandHandler(new FileStorageRepository(context),
             new GlobalSettingsRepository(context), new ProjectCreatorSettingsRepository(context),
-            new ProjectRepository(context), new ServerRepository(context),
-            new DeploymentEnvironmentRepository(context), new SupportToolsServerUnitOfWork(context));
+            new ProjectRepository(context), new ServerRepository(context), new DeploymentEnvironmentRepository(context),
+            new SupportToolsServerUnitOfWork(context));
         return await handler.Handle(new DeleteFileStorageCommand(name, null), CancellationToken.None);
     }
 
@@ -119,8 +119,8 @@ public sealed class ProjectCreatorSettingsHandlersOnSqliteTests : IAsyncLifetime
         await using SupportToolsServerDbContext context = _database.NewContext();
         var handler = new DeleteSmartSchemaCommandHandler(new SmartSchemaRepository(context),
             new GlobalSettingsRepository(context), new ProjectCreatorSettingsRepository(context),
-            new ProjectRepository(context), new ServerRepository(context),
-            new DeploymentEnvironmentRepository(context), new SupportToolsServerUnitOfWork(context));
+            new ProjectRepository(context), new ServerRepository(context), new DeploymentEnvironmentRepository(context),
+            new SupportToolsServerUnitOfWork(context));
         return await handler.Handle(new DeleteSmartSchemaCommand(name, null), CancellationToken.None);
     }
 
@@ -151,8 +151,7 @@ public sealed class ProjectCreatorSettingsHandlersOnSqliteTests : IAsyncLifetime
     public async Task Upsert_CreatesTheSingletonAndUpdatesItWithTheVersionsItReturns()
     {
         Assert.Equal(1,
-            (await Upsert(TestData.ProjectCreatorSettingsModel("DL360", "prod", "PAZISI", "backups", "REDUCE")))
-            .Value);
+            (await Upsert(TestData.ProjectCreatorSettingsModel("DL360", "prod", "PAZISI", "backups", "REDUCE"))).Value);
         Assert.Equal(2, (await Upsert(TestData.ProjectCreatorSettingsModel("PAZISI", "Stage", version: 1))).Value);
 
         ProjectCreatorSettings stored = Assert.Single(await Stored());
@@ -204,10 +203,11 @@ public sealed class ProjectCreatorSettingsHandlersOnSqliteTests : IAsyncLifetime
             await Upsert(TestData.ProjectCreatorSettingsModel("guria", "Prod", "Pc9.Sql", "Missing", "Hourly"));
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
-        Assert.Equal("Referenced Server Records Not Found: guria; " +
-                     "Referenced DatabaseServerConnection Records Not Found: Pc9.Sql; " +
-                     "Referenced FileStorage Records Not Found: Missing; " +
-                     "Referenced SmartSchema Records Not Found: Hourly", result.Error.Description);
+        Assert.Equal(
+            "Referenced Server Records Not Found: guria; " +
+            "Referenced DatabaseServerConnection Records Not Found: Pc9.Sql; " +
+            "Referenced FileStorage Records Not Found: Missing; " + "Referenced SmartSchema Records Not Found: Hourly",
+            result.Error.Description);
         Assert.Empty(await Stored());
     }
 

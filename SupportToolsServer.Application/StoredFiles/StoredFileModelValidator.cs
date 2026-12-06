@@ -15,8 +15,7 @@ public sealed class StoredFileModelValidator : AbstractValidator<StsStoredFileDa
 {
     public StoredFileModelValidator()
     {
-        RuleFor(x => x.Path)
-            .RequiredWithMaxLength(_ => nameof(StsStoredFileDataModel.Path), StoredFile.PathMaxLength)
+        RuleFor(x => x.Path).RequiredWithMaxLength(_ => nameof(StsStoredFileDataModel.Path), StoredFile.PathMaxLength)
             .ValidAbsoluteFilePath(_ => nameof(StsStoredFileDataModel.Path));
 
         //შიგთავსი შეიძლება ცარიელი იყოს, მაგრამ არა null

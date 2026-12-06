@@ -77,8 +77,7 @@ public sealed class DeleteFileStorageCommandHandler : ICommandHandler<DeleteFile
     private async Task<List<string>> GetUsages(FileStorageId fileStorageId, CancellationToken cancellationToken)
     {
         GlobalSettings? globalSettings = await _globalSettingsRepository.Get(cancellationToken);
-        ProjectCreatorSettings? projectCreatorSettings =
-            await _projectCreatorSettingsRepository.Get(cancellationToken);
+        ProjectCreatorSettings? projectCreatorSettings = await _projectCreatorSettingsRepository.Get(cancellationToken);
         List<Project> projects = await _projectRepository.GetAll(cancellationToken);
         ServerInfoKeyNames keyNames =
             await ServerInfoKeyNames.Read(_serverRepository, _environmentRepository, cancellationToken);

@@ -56,9 +56,8 @@ public static class ServersEndpoints
     }
 
     // GET api/v1/servers/{key}
-    public static async Task<Results<Ok<StsServerDataModel>, ProblemHttpResult>> GetServerByName(
-        [FromRoute] string key, IQueryHandler<GetServerByNameQuery, StsServerDataModel> handler,
-        CancellationToken cancellationToken = default)
+    public static async Task<Results<Ok<StsServerDataModel>, ProblemHttpResult>> GetServerByName([FromRoute] string key,
+        IQueryHandler<GetServerByNameQuery, StsServerDataModel> handler, CancellationToken cancellationToken = default)
     {
         string name = RouteKeys.Decode(key);
         Debug.WriteLine($"Call {nameof(GetServerByNameQueryHandler)} for {name} from {nameof(GetServerByName)}");

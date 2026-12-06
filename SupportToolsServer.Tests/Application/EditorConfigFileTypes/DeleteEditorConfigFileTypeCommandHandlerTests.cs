@@ -46,8 +46,7 @@ public sealed class DeleteEditorConfigFileTypeCommandHandlerTests
 
         Assert.Equal("RecordIsInUse", result.Error.Code);
         Assert.Equal(ErrorType.Conflict, result.Error.Type);
-        Assert.Equal("EditorConfigFileType BaGetter Is Used By: Project AppA, Project AppB",
-            result.Error.Description);
+        Assert.Equal("EditorConfigFileType BaGetter Is Used By: Project AppA, Project AppB", result.Error.Description);
         _editorConfigFileTypes.Verify(r => r.Delete(It.IsAny<EditorConfigFileType>()), Times.Never);
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
     }

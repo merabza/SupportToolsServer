@@ -26,8 +26,8 @@ public sealed class ProjectModelValidator : AbstractValidator<StsProjectDataMode
     {
         RuleFor(x => x.Name).RequiredWithMaxLength(_ => nameof(StsProjectDataModel.Name), Project.NameMaxLength);
 
-        RuleFor(x => x.ProjectType).RequiredWithMaxLength(
-            x => ValueName(x, nameof(StsProjectDataModel.ProjectType)), Project.ProjectTypeMaxLength);
+        RuleFor(x => x.ProjectType).RequiredWithMaxLength(x => ValueName(x, nameof(StsProjectDataModel.ProjectType)),
+            Project.ProjectTypeMaxLength);
 
         OptionalText(x => x.ProjectGroupName, nameof(StsProjectDataModel.ProjectGroupName),
             Project.ProjectGroupNameMaxLength);
@@ -87,8 +87,8 @@ public sealed class ProjectModelValidator : AbstractValidator<StsProjectDataMode
         //key-ები კლიენტის dictionary-ის key-ებია, ამიტომ პროექტში ერთხელ უნდა შეგვხვდეს
         RecordList(x => x.Endpoints, nameof(StsProjectDataModel.Endpoints), new ProjectEndpointModelValidator(),
             nameof(StsProjectEndpointDataModel.Name), x => x.Name);
-        RecordList(x => x.RouteClasses, nameof(StsProjectDataModel.RouteClasses),
-            new ProjectRouteClassModelValidator(), nameof(StsProjectRouteClassDataModel.Name), x => x.Name);
+        RecordList(x => x.RouteClasses, nameof(StsProjectDataModel.RouteClasses), new ProjectRouteClassModelValidator(),
+            nameof(StsProjectRouteClassDataModel.Name), x => x.Name);
 
         //ServerInfo-ს key სერვერისა და გარემოს სახელების წყვილია (კლიენტის dictionary-ის key სერვერზე არ მოდის).
         //წყვილი, რომლის რომელიმე სახელიც ცარიელია, ServerInfo-ს საკუთარი წესით იჭერება
@@ -127,9 +127,8 @@ public sealed class ProjectModelValidator : AbstractValidator<StsProjectDataMode
 
     //ჩანაწერების სია (კლიენტის dictionary): ჩანაწერი null ვერ იქნება, key კი სიაში ერთხელ გვხვდება, რეგისტრის გარეშე.
     //keyName შეტყობინებაში key-ს ასახელებს
-    private void RecordList<TRecord>(Expression<Func<StsProjectDataModel, IEnumerable<TRecord>>> list,
-        string listName, IValidator<TRecord> recordValidator, string keyName, Func<TRecord, string?> keyOf)
-        where TRecord : class
+    private void RecordList<TRecord>(Expression<Func<StsProjectDataModel, IEnumerable<TRecord>>> list, string listName,
+        IValidator<TRecord> recordValidator, string keyName, Func<TRecord, string?> keyOf) where TRecord : class
     {
         ListRequired(list, listName);
 
@@ -142,10 +141,9 @@ public sealed class ProjectModelValidator : AbstractValidator<StsProjectDataMode
                 SupportToolsServerApiClientErrors.ValuesNotUnique(ValueName(x, $"{listName}.{keyName}")).Description);
     }
 
-    private void ListRequired<TItem>(Expression<Func<StsProjectDataModel, IEnumerable<TItem>>> list,
-        string listName)
+    private void ListRequired<TItem>(Expression<Func<StsProjectDataModel, IEnumerable<TItem>>> list, string listName)
     {
-        RuleFor(list).NotNull().WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValueRequired))
-            .WithMessage(x => SupportToolsServerApiClientErrors.ValueRequired(ValueName(x, listName)).Description);
+        RuleFor(list).NotNull().WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValueRequired)).WithMessage(x =>
+            SupportToolsServerApiClientErrors.ValueRequired(ValueName(x, listName)).Description);
     }
 }

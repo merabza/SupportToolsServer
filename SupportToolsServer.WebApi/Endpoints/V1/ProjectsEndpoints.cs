@@ -64,8 +64,7 @@ public static class ProjectsEndpoints
         string name = RouteKeys.Decode(key);
         Debug.WriteLine($"Call {nameof(GetProjectByNameQueryHandler)} for {name} from {nameof(GetProjectByName)}");
 
-        Result<StsProjectDataModel> result =
-            await handler.Handle(new GetProjectByNameQuery(name), cancellationToken);
+        Result<StsProjectDataModel> result = await handler.Handle(new GetProjectByNameQuery(name), cancellationToken);
 
         return result.Match<StsProjectDataModel, Results<Ok<StsProjectDataModel>, ProblemHttpResult>>(
             project => TypedResults.Ok(project), errors => (ProblemHttpResult)CustomResults.Problem(errors));

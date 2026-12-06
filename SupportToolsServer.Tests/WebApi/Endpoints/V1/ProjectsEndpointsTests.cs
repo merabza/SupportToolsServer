@@ -174,8 +174,7 @@ public sealed class ProjectsEndpointsTests
     [Fact]
     public async Task UpdateProject_UpsertsTheBodyUnderTheRouteKeyAndReturnsTheNewVersion()
     {
-        StsProjectDataModel project = TestData.ProjectModel("Other", "default", gitProjectNames: ["RepoA"],
-            version: 3);
+        StsProjectDataModel project = TestData.ProjectModel("Other", "default", gitProjectNames: ["RepoA"], version: 3);
         Mock<ICommandHandler<UpdateProjectCommand, int>> handler = UpdateHandler(4);
         using var cancellation = new CancellationTokenSource();
 
@@ -295,8 +294,7 @@ public sealed class ProjectsEndpointsTests
         get.Verify(h => h.Handle(It.Is<GetProjectByNameQuery>(q => q.Name == "App/A"), It.IsAny<CancellationToken>()),
             Times.Once);
         Assert.Equal("App/A", body.Name);
-        delete.Verify(
-            h => h.Handle(It.Is<DeleteProjectCommand>(c => c.Name == "App/A"), It.IsAny<CancellationToken>()),
+        delete.Verify(h => h.Handle(It.Is<DeleteProjectCommand>(c => c.Name == "App/A"), It.IsAny<CancellationToken>()),
             Times.Once);
     }
 }

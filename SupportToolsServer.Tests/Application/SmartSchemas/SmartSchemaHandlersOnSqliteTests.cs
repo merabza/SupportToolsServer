@@ -34,8 +34,7 @@ public sealed class SmartSchemaHandlersOnSqliteTests : IAsyncLifetime
     }
 
     private async Task<Result<int>> Upsert(string name, int lastPreserveCount,
-        IEnumerable<(string PeriodType, int PreserveCount)> details, int version,
-        Func<Task>? concurrentChange = null)
+        IEnumerable<(string PeriodType, int PreserveCount)> details, int version, Func<Task>? concurrentChange = null)
     {
         await using SupportToolsServerDbContext context = _database.NewContext();
         var handler = new UpdateSmartSchemaCommandHandler(new SmartSchemaRepository(context),
@@ -50,8 +49,8 @@ public sealed class SmartSchemaHandlersOnSqliteTests : IAsyncLifetime
         await using SupportToolsServerDbContext context = _database.NewContext();
         var handler = new DeleteSmartSchemaCommandHandler(new SmartSchemaRepository(context),
             new GlobalSettingsRepository(context), new ProjectCreatorSettingsRepository(context),
-            new ProjectRepository(context), new ServerRepository(context),
-            new DeploymentEnvironmentRepository(context), UnitOfWork(context, concurrentChange));
+            new ProjectRepository(context), new ServerRepository(context), new DeploymentEnvironmentRepository(context),
+            UnitOfWork(context, concurrentChange));
         return await handler.Handle(new DeleteSmartSchemaCommand(name, version), CancellationToken.None);
     }
 

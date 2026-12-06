@@ -68,8 +68,7 @@ public sealed class DeleteReactAppTemplateCommandHandler : ICommandHandler<Delet
         return
         [
             .. projectTemplates.Where(x => reactAppTemplateId.Equals(x.ReactTemplateId)).Select(x => x.Name)
-                .Order(StringComparer.OrdinalIgnoreCase)
-                .Select(x => $"{ProjectTemplateContractMapper.EntityName} {x}")
+                .Order(StringComparer.OrdinalIgnoreCase).Select(x => $"{ProjectTemplateContractMapper.EntityName} {x}")
         ];
     }
 }

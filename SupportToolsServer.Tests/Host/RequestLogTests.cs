@@ -98,8 +98,8 @@ public sealed class RequestLogTests
         Assert.Equal(HttpStatusCode.BadRequest, update);
         Assert.Equal(HttpStatusCode.OK, content);
         Assert.Contains("POST http://localhost/api/v1/files/update?apikey=***", log, StringComparison.Ordinal);
-        Assert.Contains("GET http://localhost/api/v1/files/content?path=D%3A%5C1WorkSecurity%5Ca.json&apikey=***",
-            log, StringComparison.Ordinal);
+        Assert.Contains("GET http://localhost/api/v1/files/content?path=D%3A%5C1WorkSecurity%5Ca.json&apikey=***", log,
+            StringComparison.Ordinal);
         Assert.Contains("Completed command UpdateStoredFileCommand with error", log, StringComparison.Ordinal);
         Assert.DoesNotContain(TestData.MadeUpFileContent, log, StringComparison.Ordinal);
         Assert.DoesNotContain("made-up-connection-string", log, StringComparison.Ordinal);

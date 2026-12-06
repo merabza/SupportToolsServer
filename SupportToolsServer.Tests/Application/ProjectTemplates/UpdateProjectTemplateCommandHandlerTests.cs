@@ -16,8 +16,8 @@ namespace SupportToolsServer.Tests.Application.ProjectTemplates;
 public sealed class UpdateProjectTemplateCommandHandlerTests
 {
     private readonly Mock<IProjectTemplateRepository> _projectTemplates = new();
-    private readonly ReactAppTemplate _reactTemplate = TestData.NewReactAppTemplate("redux-typescript");
     private readonly Mock<IReactAppTemplateRepository> _reactAppTemplates = new();
+    private readonly ReactAppTemplate _reactTemplate = TestData.NewReactAppTemplate("redux-typescript");
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
 
     public UpdateProjectTemplateCommandHandlerTests()
@@ -55,8 +55,8 @@ public sealed class UpdateProjectTemplateCommandHandlerTests
         _projectTemplates.Setup(r => r.Add(It.IsAny<ProjectTemplate>())).Callback<ProjectTemplate>(x => added = x);
         using var cancellation = new CancellationTokenSource();
 
-        Result<int> result =
-            await Handle(TestData.ProjectTemplateModel("Reactredux", "redux-typescript"), cancellation.Token);
+        Result<int> result = await Handle(TestData.ProjectTemplateModel("Reactredux", "redux-typescript"),
+            cancellation.Token);
 
         Assert.Equal(1, result.Value);
         Assert.NotNull(added);

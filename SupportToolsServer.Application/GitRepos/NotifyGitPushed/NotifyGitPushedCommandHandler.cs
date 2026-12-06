@@ -17,8 +17,8 @@ public sealed class NotifyGitPushedCommandHandler : ICommandHandler<NotifyGitPus
     private readonly IGitRemoteHeadsCache _gitRemoteHeadsCache;
     private readonly IGitRepoRepository _gitRepoRepository;
 
-    public NotifyGitPushedCommandHandler(IGitRepoRepository gitRepoRepository,
-        IGitRemoteHeadsCache gitRemoteHeadsCache, IGitProjectUpdateQueue gitProjectUpdateQueue)
+    public NotifyGitPushedCommandHandler(IGitRepoRepository gitRepoRepository, IGitRemoteHeadsCache gitRemoteHeadsCache,
+        IGitProjectUpdateQueue gitProjectUpdateQueue)
     {
         _gitRepoRepository = gitRepoRepository;
         _gitRemoteHeadsCache = gitRemoteHeadsCache;

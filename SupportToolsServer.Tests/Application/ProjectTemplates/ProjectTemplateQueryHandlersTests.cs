@@ -18,8 +18,8 @@ namespace SupportToolsServer.Tests.Application.ProjectTemplates;
 public sealed class ProjectTemplateQueryHandlersTests
 {
     private readonly Mock<IProjectTemplateRepository> _projectTemplates = new();
-    private readonly ReactAppTemplate _reactTemplate = TestData.NewReactAppTemplate("redux-typescript");
     private readonly Mock<IReactAppTemplateRepository> _reactAppTemplates = new();
+    private readonly ReactAppTemplate _reactTemplate = TestData.NewReactAppTemplate("redux-typescript");
 
     public ProjectTemplateQueryHandlersTests()
     {
@@ -94,8 +94,7 @@ public sealed class ProjectTemplateQueryHandlersTests
         Assert.Equal("Api", model.SupportProjectType);
         Assert.Equal("ReactTest", model.TestProjectName);
         Assert.Equal("Rt", model.TestProjectShortName);
-        Assert.Equal([true, false, true, false, true, false, true, false, true, false],
-        [
+        Assert.Equal([true, false, true, false, true, false, true, false, true, false], [
             model.UseDatabase, model.UseDbPartFolderForDatabaseProjects, model.UseMenu, model.UseHttps,
             model.UseReact, model.UseCarcass, model.UseIdentity, model.UseReCounter, model.UseSignalR,
             model.UseFluentValidation

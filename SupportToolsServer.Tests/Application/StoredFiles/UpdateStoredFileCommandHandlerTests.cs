@@ -39,8 +39,7 @@ public sealed class UpdateStoredFileCommandHandlerTests
     private Task<Result<int>> Handle(string path, string content, int version,
         CancellationToken cancellationToken = default)
     {
-        var handler =
-            new UpdateStoredFileCommandHandler(_storedFiles.Object, _timeProvider.Object, _unitOfWork.Object);
+        var handler = new UpdateStoredFileCommandHandler(_storedFiles.Object, _timeProvider.Object, _unitOfWork.Object);
         return handler.Handle(new UpdateStoredFileCommand(TestData.StoredFileModel(path, content, version)),
             cancellationToken);
     }

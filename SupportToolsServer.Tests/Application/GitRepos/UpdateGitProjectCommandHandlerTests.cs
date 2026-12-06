@@ -100,8 +100,9 @@ public sealed class UpdateGitProjectCommandHandlerTests
         Assert.Equal(["Scan", $"Replace {RepoAId.Value}", "Save"], _calls);
         Assert.NotNull(_storedProjects);
         Assert.All(_storedProjects, x => Assert.Equal(RepoAId, x.GitRepoId));
-        Assert.Equal(ScannedProjects.Select(x => (x.ProjectRelativePath, x.ProjectFileName,
-                string.Join(",", x.DependsOnProjectNames))),
+        Assert.Equal(
+            ScannedProjects.Select(x =>
+                (x.ProjectRelativePath, x.ProjectFileName, string.Join(",", x.DependsOnProjectNames))),
             _storedProjects.Select(x => (x.ProjectRelativePath, x.ProjectFileName,
                 string.Join(",", x.Dependencies.Select(d => d.ProjectName)))));
     }
@@ -439,8 +440,9 @@ public sealed class UpdateGitProjectCommandHandlerTests
         UpdateGitProjectCommandHandler handler =
             CreateHandler(NewGitsWorkFolder(workFolder), new GitProjectFilesScanner());
 
-        Result result = await handler.Handle(new UpdateGitProjectCommand(RepoAId, "RepoA", Address,
-            gitProjectFolderName), CancellationToken.None);
+        Result result =
+            await handler.Handle(new UpdateGitProjectCommand(RepoAId, "RepoA", Address, gitProjectFolderName),
+                CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal(

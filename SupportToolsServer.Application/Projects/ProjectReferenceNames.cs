@@ -37,8 +37,7 @@ internal sealed class ProjectReferenceNames
     public required IReadOnlyDictionary<DeploymentEnvironmentId, string> Environments { get; init; }
     public required IReadOnlyDictionary<ApiClientId, string> ApiClients { get; init; }
 
-    public static async Task<ProjectReferenceNames> Read(
-        IEditorConfigFileTypeRepository editorConfigFileTypeRepository,
+    public static async Task<ProjectReferenceNames> Read(IEditorConfigFileTypeRepository editorConfigFileTypeRepository,
         IDatabaseServerConnectionRepository databaseServerConnectionRepository,
         ISmartSchemaRepository smartSchemaRepository, IFileStorageRepository fileStorageRepository,
         IGitRepoRepository gitRepoRepository, INpmPackageRepository npmPackageRepository,

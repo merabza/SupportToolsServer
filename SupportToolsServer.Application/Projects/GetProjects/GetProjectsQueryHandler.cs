@@ -59,8 +59,7 @@ public sealed class GetProjectsQueryHandler : IQueryHandler<GetProjectsQuery, Li
         List<Project> projects = await _projectRepository.GetAll(cancellationToken);
         ProjectReferenceNames names = await ProjectReferenceNames.Read(_editorConfigFileTypeRepository,
             _databaseServerConnectionRepository, _smartSchemaRepository, _fileStorageRepository, _gitRepoRepository,
-            _npmPackageRepository, _serverRepository, _environmentRepository, _apiClientRepository,
-            cancellationToken);
+            _npmPackageRepository, _serverRepository, _environmentRepository, _apiClientRepository, cancellationToken);
 
         List<StsProjectDataModel> projectModels =
         [

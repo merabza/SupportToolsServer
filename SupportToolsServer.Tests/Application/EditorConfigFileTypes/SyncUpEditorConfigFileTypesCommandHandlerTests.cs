@@ -57,8 +57,9 @@ public sealed class SyncUpEditorConfigFileTypesCommandHandlerTests
 
         Assert.Equal("RecordIsInUse", result.Error.Code);
         Assert.Equal(ErrorType.Conflict, result.Error.Type);
-        Assert.Equal("EditorConfigFileType BaGetter Is Used By: Project AppA; " +
-                     "EditorConfigFileType default Is Used By: Project AppB, Project AppC", result.Error.Description);
+        Assert.Equal(
+            "EditorConfigFileType BaGetter Is Used By: Project AppA; " +
+            "EditorConfigFileType default Is Used By: Project AppB, Project AppC", result.Error.Description);
         Assert.Empty(_deleted);
         Assert.Empty(_updated);
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);

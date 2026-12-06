@@ -67,8 +67,7 @@ public sealed class ProjectHandlersOnSqliteTests : IAsyncLifetime
     {
         return TestData.ProjectModel("AppA", "default", TestData.DatabaseParametersModel("Pc1.Sql", "Reduce"),
             TestData.DatabaseParametersModel("Pc1.Sql", null, "Backups", "AppAProdCopy"), ["RepoA", "RepoB"],
-            ["@reduxjs/toolkit", "react"],
-            [
+            ["@reduxjs/toolkit", "react"], [
                 TestData.ServerInfoModel("PAZISI", "Prod", "PAZISI.WebAgent",
                     TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups", "AppA")),
                 TestData.ServerInfoModel("dl360", "Test")
@@ -277,9 +276,7 @@ public sealed class ProjectHandlersOnSqliteTests : IAsyncLifetime
     public async Task Upsert_ReturnsEveryMissingReferenceInOneError_AndWritesNothing()
     {
         StsProjectDataModel model = TestData.ProjectModel("AppA", "none",
-            TestData.DatabaseParametersModel("Pc2.Sql", "Daily", "Exchange"), null, ["RepoA", "RepoZ"],
-            ["left-pad"],
-            [
+            TestData.DatabaseParametersModel("Pc2.Sql", "Daily", "Exchange"), null, ["RepoA", "RepoZ"], ["left-pad"], [
                 TestData.ServerInfoModel("srv9", "Prod", "srv9.WebAgent"),
                 TestData.ServerInfoModel("PAZISI", "Stage", null, TestData.DatabaseParametersModel("Pc3.Sql"))
             ]);
@@ -402,8 +399,7 @@ public sealed class ProjectHandlersOnSqliteTests : IAsyncLifetime
         await Upsert(TestData.ProjectModel("AppB", version: 1));
         List<Result> deleted = await DeleteEveryReferencedRecord();
 
-        Assert.Equal(
-        [
+        Assert.Equal([
             "GitRepo RepoA Is Used By: Project AppA, Project AppB", "GitRepo RepoB Is Used By: Project AppA",
             "NpmPackage react Is Used By: Project AppA, Project AppB",
             "NpmPackage @reduxjs/toolkit Is Used By: Project AppA",

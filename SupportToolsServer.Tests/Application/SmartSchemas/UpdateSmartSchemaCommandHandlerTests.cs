@@ -170,8 +170,7 @@ public sealed class UpdateSmartSchemaCommandHandlerTests
     public async Task Handle_ReturnsRecordWithNameNotFound_WhenTheRecordIsDeletedBeforeTheSave()
     {
         GivenStored("Reduce", TestData.NewSmartSchema("Reduce"));
-        _smartSchemas.Setup(r => r.GetByName("Reduce", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((SmartSchema?)null);
+        _smartSchemas.Setup(r => r.GetByName("Reduce", It.IsAny<CancellationToken>())).ReturnsAsync((SmartSchema?)null);
         _unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new DbUpdateConcurrencyException());
 

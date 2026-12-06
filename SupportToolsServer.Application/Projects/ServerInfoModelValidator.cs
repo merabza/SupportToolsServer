@@ -36,8 +36,9 @@ public sealed class ServerInfoModelValidator : AbstractValidator<StsServerInfoDa
         RuleFor(x => x.ServerSidePort).InclusiveBetween(IPEndPoint.MinPort, IPEndPoint.MaxPort)
             .WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValueOutOfRange)).WithMessage(x =>
                 SupportToolsServerApiClientErrors.ValueOutOfRange(
-                    ValueName(x, nameof(StsServerInfoDataModel.ServerSidePort)), IPEndPoint.MinPort,
-                    IPEndPoint.MaxPort).Description);
+                        ValueName(x, nameof(StsServerInfoDataModel.ServerSidePort)), IPEndPoint.MinPort,
+                        IPEndPoint.MaxPort)
+                    .Description);
 
         RuleFor(x => x.ApiVersionId).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsServerInfoDataModel.ApiVersionId)), ServerInfo.ApiVersionIdMaxLength);
@@ -46,14 +47,13 @@ public sealed class ServerInfoModelValidator : AbstractValidator<StsServerInfoDa
             x => ValueName(x, nameof(StsServerInfoDataModel.AppSettingsJsonSourceFileName)), ServerInfo.PathMaxLength);
 
         RuleFor(x => x.AppSettingsEncodedJsonFileName).OptionalWithMaxLength(
-            x => ValueName(x, nameof(StsServerInfoDataModel.AppSettingsEncodedJsonFileName)),
-            ServerInfo.PathMaxLength);
+            x => ValueName(x, nameof(StsServerInfoDataModel.AppSettingsEncodedJsonFileName)), ServerInfo.PathMaxLength);
 
         RuleFor(x => x.ServiceUserName).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsServerInfoDataModel.ServiceUserName)), ServerInfo.ServiceUserNameMaxLength);
 
-        RuleFor(x => x.SpaEnvMode).OptionalWithMaxLength(
-            x => ValueName(x, nameof(StsServerInfoDataModel.SpaEnvMode)), ServerInfo.SpaEnvModeMaxLength);
+        RuleFor(x => x.SpaEnvMode).OptionalWithMaxLength(x => ValueName(x, nameof(StsServerInfoDataModel.SpaEnvMode)),
+            ServerInfo.SpaEnvModeMaxLength);
 
         //სამიზნე სერვერის გზა (კანონიკური არ არის), ისიც მხოლოდ სიგრძით მოწმდება
         RuleFor(x => x.HtmlDeployFolder).OptionalWithMaxLength(
@@ -61,8 +61,8 @@ public sealed class ServerInfoModelValidator : AbstractValidator<StsServerInfoDa
 
         //ინსტრუმენტების სია (სიმრავლე): ცარიელი სია დასაშვებია, მაგრამ არა null. ყოველი სახელი შევსებულია, სვეტზე
         //გრძელი არ არის და სიაში ერთხელ გვხვდება, რეგისტრის გარეშე
-        RuleFor(x => x.AllowToolsList).NotNull()
-            .WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValueRequired)).WithMessage(x =>
+        RuleFor(x => x.AllowToolsList).NotNull().WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValueRequired))
+            .WithMessage(x =>
                 SupportToolsServerApiClientErrors.ValueRequired(
                     ValueName(x, nameof(StsServerInfoDataModel.AllowToolsList))).Description);
 

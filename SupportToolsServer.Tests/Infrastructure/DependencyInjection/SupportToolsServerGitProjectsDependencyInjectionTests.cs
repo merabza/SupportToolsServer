@@ -95,8 +95,7 @@ public sealed class SupportToolsServerGitProjectsDependencyInjectionTests
         using ServiceProvider defaultProvider = BuildProvider("Work");
         using ServiceProvider provider = BuildProvider("Work", remoteHeadsCacheMinutes: "3");
 
-        Assert.Equal(10,
-            defaultProvider.GetRequiredService<IOptions<AppOptions>>().Value.GitRemoteHeadsCacheMinutes);
+        Assert.Equal(10, defaultProvider.GetRequiredService<IOptions<AppOptions>>().Value.GitRemoteHeadsCacheMinutes);
         Assert.Equal(3, provider.GetRequiredService<IOptions<AppOptions>>().Value.GitRemoteHeadsCacheMinutes);
     }
 
@@ -213,7 +212,8 @@ public sealed class SupportToolsServerGitProjectsDependencyInjectionTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    public async Task AddSupportToolsServerGitProjects_FailsTheStartupValidation_WhenTheWorkFolderIsEmpty(string? workFolder)
+    public async Task AddSupportToolsServerGitProjects_FailsTheStartupValidation_WhenTheWorkFolderIsEmpty(
+        string? workFolder)
     {
         using ServiceProvider provider = BuildProvider(workFolder);
 

@@ -37,10 +37,8 @@ public sealed class UpdateGlobalSettingsCommandHandlerTests
             .ReturnsAsync((FileStorage?)null);
         _smartSchemas.Setup(r => r.GetByName("Reduce", It.IsAny<CancellationToken>())).ReturnsAsync(_reduce);
         _smartSchemas.Setup(r => r.GetByName("Keep", It.IsAny<CancellationToken>())).ReturnsAsync(_keep);
-        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((SmartSchema?)null);
-        _smartSchemas.Setup(r => r.GetByName("Weekly", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((SmartSchema?)null);
+        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>())).ReturnsAsync((SmartSchema?)null);
+        _smartSchemas.Setup(r => r.GetByName("Weekly", It.IsAny<CancellationToken>())).ReturnsAsync((SmartSchema?)null);
         _apiClients.Setup(r => r.GetByName("Bagetter", It.IsAny<CancellationToken>())).ReturnsAsync(_packages);
         _apiClients.Setup(r => r.GetByName("Pc9.Packages", It.IsAny<CancellationToken>()))
             .ReturnsAsync((ApiClient?)null);
@@ -150,9 +148,10 @@ public sealed class UpdateGlobalSettingsCommandHandlerTests
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
         Assert.Equal(ErrorType.NotFound, result.Error.Type);
-        Assert.Equal("Referenced FileStorage Records Not Found: Missing; " +
-                     "Referenced SmartSchema Records Not Found: Hourly, Weekly; " +
-                     "Referenced ApiClient Records Not Found: Pc9.Packages", result.Error.Description);
+        Assert.Equal(
+            "Referenced FileStorage Records Not Found: Missing; " +
+            "Referenced SmartSchema Records Not Found: Hourly, Weekly; " +
+            "Referenced ApiClient Records Not Found: Pc9.Packages", result.Error.Description);
         VerifyNothingSaved();
     }
 
@@ -274,8 +273,8 @@ public sealed class UpdateGlobalSettingsCommandHandlerTests
     [Fact]
     public async Task Handle_ReturnsConcurrencyConflict_WhenTheSingletonIsCreatedBeforeTheSave()
     {
-        _globalSettings.SetupSequence(r => r.Get(It.IsAny<CancellationToken>()))
-            .ReturnsAsync((GlobalSettings?)null).ReturnsAsync(TestData.NewGlobalSettings());
+        _globalSettings.SetupSequence(r => r.Get(It.IsAny<CancellationToken>())).ReturnsAsync((GlobalSettings?)null)
+            .ReturnsAsync(TestData.NewGlobalSettings());
         _unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new DbUpdateException("primary key"));
 

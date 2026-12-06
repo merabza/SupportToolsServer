@@ -52,9 +52,8 @@ public static class ApiClientsEndpoints
 
         Result<List<StsApiClientDataModel>> result = await handler.Handle(new GetApiClientsQuery(), cancellationToken);
 
-        return result
-            .Match<List<StsApiClientDataModel>, Results<Ok<List<StsApiClientDataModel>>, ProblemHttpResult>>(
-                apiClients => TypedResults.Ok(apiClients), errors => (ProblemHttpResult)CustomResults.Problem(errors));
+        return result.Match<List<StsApiClientDataModel>, Results<Ok<List<StsApiClientDataModel>>, ProblemHttpResult>>(
+            apiClients => TypedResults.Ok(apiClients), errors => (ProblemHttpResult)CustomResults.Problem(errors));
     }
 
     // GET api/v1/apiclients/{key}

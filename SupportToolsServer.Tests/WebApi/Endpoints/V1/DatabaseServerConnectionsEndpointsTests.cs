@@ -33,8 +33,7 @@ public sealed class DatabaseServerConnectionsEndpointsTests
     private static Mock<IQueryHandler<GetDatabaseServerConnectionByNameQuery, StsDatabaseServerConnectionDataModel>>
         GetHandler(Result<StsDatabaseServerConnectionDataModel> result)
     {
-        return HandlerMocks.Query<GetDatabaseServerConnectionByNameQuery, StsDatabaseServerConnectionDataModel>(
-            result);
+        return HandlerMocks.Query<GetDatabaseServerConnectionByNameQuery, StsDatabaseServerConnectionDataModel>(result);
     }
 
     private static async Task<IReadOnlyCollection<string>> TraceOf(Func<Task> call)
@@ -87,8 +86,7 @@ public sealed class DatabaseServerConnectionsEndpointsTests
         await MappedRoutes.Of(app => app.UseDatabaseServerConnectionsEndpoints(logger.Object));
 
         logger.Verify(l => l.Information("{MethodName} Started", "UseDatabaseServerConnectionsEndpoints"), Times.Once);
-        logger.Verify(l => l.Information("{MethodName} Finished", "UseDatabaseServerConnectionsEndpoints"),
-            Times.Once);
+        logger.Verify(l => l.Information("{MethodName} Finished", "UseDatabaseServerConnectionsEndpoints"), Times.Once);
     }
 
     [Fact]
@@ -116,17 +114,15 @@ public sealed class DatabaseServerConnectionsEndpointsTests
         Results<Ok<List<StsDatabaseServerConnectionDataModel>>, ProblemHttpResult> result =
             await DatabaseServerConnectionsEndpoints.GetDatabaseServerConnections(handler.Object, cancellation.Token);
 
-        Assert.Same(connections,
-            Assert.IsType<Ok<List<StsDatabaseServerConnectionDataModel>>>(result.Result).Value);
+        Assert.Same(connections, Assert.IsType<Ok<List<StsDatabaseServerConnectionDataModel>>>(result.Result).Value);
         handler.Verify(h => h.Handle(It.IsAny<GetDatabaseServerConnectionsQuery>(), cancellation.Token), Times.Once);
     }
 
     [Fact]
     public async Task GetDatabaseServerConnections_ReturnsTheErrorAsAProblem()
     {
-        var handler =
-            HandlerMocks.Query<GetDatabaseServerConnectionsQuery, List<StsDatabaseServerConnectionDataModel>>(
-                Result.Failure<List<StsDatabaseServerConnectionDataModel>>(Error.Failure("Db", "Database failure")));
+        var handler = HandlerMocks.Query<GetDatabaseServerConnectionsQuery, List<StsDatabaseServerConnectionDataModel>>(
+            Result.Failure<List<StsDatabaseServerConnectionDataModel>>(Error.Failure("Db", "Database failure")));
 
         Results<Ok<List<StsDatabaseServerConnectionDataModel>>, ProblemHttpResult> result =
             await DatabaseServerConnectionsEndpoints.GetDatabaseServerConnections(handler.Object);
@@ -147,8 +143,7 @@ public sealed class DatabaseServerConnectionsEndpointsTests
     [Fact]
     public async Task GetDatabaseServerConnectionByName_ReturnsTheRecordOfTheRouteKey()
     {
-        StsDatabaseServerConnectionDataModel connection =
-            TestData.DatabaseServerConnectionModel("Pc1.Sql", version: 4);
+        StsDatabaseServerConnectionDataModel connection = TestData.DatabaseServerConnectionModel("Pc1.Sql", version: 4);
         var handler = GetHandler(connection);
         using var cancellation = new CancellationTokenSource();
 
@@ -158,8 +153,8 @@ public sealed class DatabaseServerConnectionsEndpointsTests
 
         Assert.Same(connection, Assert.IsType<Ok<StsDatabaseServerConnectionDataModel>>(result.Result).Value);
         handler.Verify(
-            h => h.Handle(It.Is<GetDatabaseServerConnectionByNameQuery>(q => q.Name == "Pc1.Sql"),
-                cancellation.Token), Times.Once);
+            h => h.Handle(It.Is<GetDatabaseServerConnectionByNameQuery>(q => q.Name == "Pc1.Sql"), cancellation.Token),
+            Times.Once);
     }
 
     [Fact]
@@ -272,8 +267,8 @@ public sealed class DatabaseServerConnectionsEndpointsTests
         using var cancellation = new CancellationTokenSource();
 
         Results<Ok, ProblemHttpResult> result =
-            await DatabaseServerConnectionsEndpoints.DeleteDatabaseServerConnection("Pc1.Sql", version,
-                handler.Object, cancellation.Token);
+            await DatabaseServerConnectionsEndpoints.DeleteDatabaseServerConnection("Pc1.Sql", version, handler.Object,
+                cancellation.Token);
 
         Assert.IsType<Ok>(result.Result);
         handler.Verify(
@@ -285,8 +280,8 @@ public sealed class DatabaseServerConnectionsEndpointsTests
     [Fact]
     public async Task DeleteDatabaseServerConnection_ReturnsConcurrencyConflictAsAProblem()
     {
-        var handler = HandlerMocks.Command<DeleteDatabaseServerConnectionCommand>(Error.Conflict(
-            "ConcurrencyConflict", "DatabaseServerConnection Pc1.Sql Version Conflict: Expected 1, Actual 2"));
+        var handler = HandlerMocks.Command<DeleteDatabaseServerConnectionCommand>(Error.Conflict("ConcurrencyConflict",
+            "DatabaseServerConnection Pc1.Sql Version Conflict: Expected 1, Actual 2"));
 
         Results<Ok, ProblemHttpResult> result =
             await DatabaseServerConnectionsEndpoints.DeleteDatabaseServerConnection("Pc1.Sql", 1, handler.Object);

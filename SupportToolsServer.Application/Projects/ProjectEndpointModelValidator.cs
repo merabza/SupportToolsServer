@@ -15,12 +15,11 @@ public sealed class ProjectEndpointModelValidator : AbstractValidator<StsProject
 
     public ProjectEndpointModelValidator()
     {
-        RuleFor(x => x.Name).RequiredWithMaxLength(
-            _ => $"{EndpointsName}.{nameof(StsProjectEndpointDataModel.Name)}", ProjectEndpoint.NameMaxLength);
+        RuleFor(x => x.Name).RequiredWithMaxLength(_ => $"{EndpointsName}.{nameof(StsProjectEndpointDataModel.Name)}",
+            ProjectEndpoint.NameMaxLength);
 
         RuleFor(x => x.EndpointName).OptionalWithMaxLength(
-            x => ValueName(x, nameof(StsProjectEndpointDataModel.EndpointName)),
-            ProjectEndpoint.EndpointNameMaxLength);
+            x => ValueName(x, nameof(StsProjectEndpointDataModel.EndpointName)), ProjectEndpoint.EndpointNameMaxLength);
 
         RuleFor(x => x.EndpointRoute).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsProjectEndpointDataModel.EndpointRoute)),
@@ -30,8 +29,7 @@ public sealed class ProjectEndpointModelValidator : AbstractValidator<StsProject
             x => ValueName(x, nameof(StsProjectEndpointDataModel.HttpMethod)), ProjectEndpoint.HttpMethodMaxLength);
 
         RuleFor(x => x.EndpointType).RequiredWithMaxLength(
-            x => ValueName(x, nameof(StsProjectEndpointDataModel.EndpointType)),
-            ProjectEndpoint.EndpointTypeMaxLength);
+            x => ValueName(x, nameof(StsProjectEndpointDataModel.EndpointType)), ProjectEndpoint.EndpointTypeMaxLength);
 
         RuleFor(x => x.ReturnType).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsProjectEndpointDataModel.ReturnType)), ProjectEndpoint.ReturnTypeMaxLength);

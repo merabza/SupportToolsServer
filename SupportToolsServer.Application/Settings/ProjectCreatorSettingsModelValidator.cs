@@ -39,8 +39,7 @@ public sealed class ProjectCreatorSettingsModelValidator : AbstractValidator<Sts
             DatabaseServerConnection.NameMaxLength);
 
         RuleFor(x => x.DatabaseExchangeFileStorageName).OptionalWithMaxLength(
-            _ => nameof(StsProjectCreatorSettingsDataModel.DatabaseExchangeFileStorageName),
-            FileStorage.NameMaxLength);
+            _ => nameof(StsProjectCreatorSettingsDataModel.DatabaseExchangeFileStorageName), FileStorage.NameMaxLength);
 
         RuleFor(x => x.UseSmartSchema).OptionalWithMaxLength(
             _ => nameof(StsProjectCreatorSettingsDataModel.UseSmartSchema), SmartSchema.NameMaxLength);

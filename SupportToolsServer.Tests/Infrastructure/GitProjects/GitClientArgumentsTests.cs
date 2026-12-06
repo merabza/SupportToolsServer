@@ -76,9 +76,9 @@ public sealed class GitClientArgumentsTests
     [Fact]
     public void GetRemoteHead_ReadsTheBranchAndTheCommitOfHead()
     {
-        Result<GitRemoteHead> result = CreateClient(
-                "ref: refs/heads/master\tHEAD\r\n1dfa466db703de783bc9929e9bd765f2c870a1f2\tHEAD\r\n")
-            .GetRemoteHead("git@github.com:test/a.git");
+        Result<GitRemoteHead> result =
+            CreateClient("ref: refs/heads/master\tHEAD\r\n1dfa466db703de783bc9929e9bd765f2c870a1f2\tHEAD\r\n")
+                .GetRemoteHead("git@github.com:test/a.git");
 
         Assert.Equal(new GitRemoteHead("master", "1dfa466db703de783bc9929e9bd765f2c870a1f2"), result.Value);
     }

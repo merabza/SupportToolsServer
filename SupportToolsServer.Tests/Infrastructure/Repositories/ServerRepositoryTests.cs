@@ -99,8 +99,8 @@ public sealed class ServerRepositoryTests : IAsyncLifetime
     {
         await using (SupportToolsServerDbContext context = _database.NewContext())
         {
-            new ServerRepository(context).Add(Server.Create("guria", null, _webAgent.Id, null, null, _runtime.Id,
-                null, @"D:\Apps", true));
+            new ServerRepository(context).Add(Server.Create("guria", null, _webAgent.Id, null, null, _runtime.Id, null,
+                @"D:\Apps", true));
             await context.SaveChangesAsync();
         }
 

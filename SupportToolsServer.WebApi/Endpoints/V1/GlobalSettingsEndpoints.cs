@@ -57,8 +57,8 @@ public static class GlobalSettingsEndpoints
     // POST api/v1/settings/global/update
     //ტანის Version მოსალოდნელი ვერსიაა (0 — პირველი შექმნა), პასუხი კი ჩანაწერის ახალი ვერსია
     public static async Task<Results<Ok<int>, ProblemHttpResult>> UpdateGlobalSettings(
-        [FromBody] StsGlobalSettingsDataModel globalSettings,
-        ICommandHandler<UpdateGlobalSettingsCommand, int> handler, CancellationToken cancellationToken = default)
+        [FromBody] StsGlobalSettingsDataModel globalSettings, ICommandHandler<UpdateGlobalSettingsCommand, int> handler,
+        CancellationToken cancellationToken = default)
     {
         Debug.WriteLine($"Call {nameof(UpdateGlobalSettingsCommandHandler)} from {nameof(UpdateGlobalSettings)}");
 

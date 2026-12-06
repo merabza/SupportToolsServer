@@ -48,8 +48,8 @@ public sealed class ServerHandlersOnSqliteTests : IAsyncLifetime
         var handler = new UpdateServerCommandHandler(new ServerRepository(context), new ApiClientRepository(context),
             new RuntimeRepository(context), UnitOfWork(context, concurrentChange));
         return await handler.Handle(
-            new UpdateServerCommand(TestData.ServerModel(name, webAgentName, webAgentInstallerName, runtime,
-                version)), CancellationToken.None);
+            new UpdateServerCommand(TestData.ServerModel(name, webAgentName, webAgentInstallerName, runtime, version)),
+            CancellationToken.None);
     }
 
     private async Task<Result> Delete(string name, int? version, Func<Task>? concurrentChange = null)
@@ -152,8 +152,9 @@ public sealed class ServerHandlersOnSqliteTests : IAsyncLifetime
         Result<int> result = await Upsert("dl360", "Pc9.WebAgent", "Dl360.Installer", "osx-arm64", 0);
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
-        Assert.Equal("Referenced ApiClient Records Not Found: Pc9.WebAgent; " +
-                     "Referenced Runtime Records Not Found: osx-arm64", result.Error.Description);
+        Assert.Equal(
+            "Referenced ApiClient Records Not Found: Pc9.WebAgent; " +
+            "Referenced Runtime Records Not Found: osx-arm64", result.Error.Description);
         Assert.Empty(await Stored());
     }
 

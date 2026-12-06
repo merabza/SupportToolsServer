@@ -31,8 +31,8 @@ public sealed class DeleteProjectCommandHandler : ICommandHandler<DeleteProjectC
 
         if (command.Version is not null && command.Version.Value != project.Version)
         {
-            return SupportToolsServerApiClientErrors.ConcurrencyConflict(ProjectContractMapper.EntityName,
-                command.Name, command.Version.Value, project.Version);
+            return SupportToolsServerApiClientErrors.ConcurrencyConflict(ProjectContractMapper.EntityName, command.Name,
+                command.Version.Value, project.Version);
         }
 
         //პროექტს სხვა აგრეგატი არ მიმართავს, ამიტომ გამოყენების შემოწმება არ სჭირდება. შვილები და ბაზის პარამეტრები

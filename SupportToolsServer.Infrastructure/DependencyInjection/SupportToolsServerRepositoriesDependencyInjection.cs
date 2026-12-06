@@ -13,6 +13,7 @@ using SupportToolsServerCore.Domain.GitIgnoreFileTypes;
 using SupportToolsServerCore.Domain.GitRepoProjects;
 using SupportToolsServerCore.Domain.GitRepos;
 using SupportToolsServerCore.Domain.NpmPackages;
+using SupportToolsServerCore.Domain.ProjectModelTemplates;
 using SupportToolsServerCore.Domain.Projects;
 using SupportToolsServerCore.Domain.ProjectTemplates;
 using SupportToolsServerCore.Domain.ReactAppTemplates;
@@ -50,6 +51,7 @@ public static class SupportToolsServerRepositoriesDependencyInjection
         services.AddScoped<IProjectTemplateRepository, ProjectTemplateRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IStoredFileRepository, StoredFileRepository>();
+        services.AddScoped<IProjectModelTemplateRepository, ProjectModelTemplateRepository>();
         services.AddScoped<IGitRepoProjectRepository, GitRepoProjectRepository>();
 
         //საიდუმლო ფაილის UpdatedAtUtc-ის საათი (UpdateStoredFile). ჰოსტში მას ავთენტიფიკაციაც ამატებს, ამიტომ TryAdd

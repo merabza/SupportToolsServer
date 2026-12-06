@@ -33,14 +33,14 @@ public sealed class UpdateProjectCommandHandlerTests
     private readonly Mock<IDeploymentEnvironmentRepository> _environments = new();
     private readonly FileStorage _fileStorage = TestData.NewFileStorage("Backups");
     private readonly Mock<IFileStorageRepository> _fileStorages = new();
-    private readonly GitRepo _repoA;
-    private readonly GitRepo _repoB;
     private readonly Mock<IGitRepoRepository> _gitRepos = new();
-    private readonly NpmPackage _react = TestData.NewNpmPackage("react");
     private readonly Mock<INpmPackageRepository> _npmPackages = new();
     private readonly Server _pazisi = TestData.NewServer("PAZISI");
     private readonly DeploymentEnvironment _prod = TestData.NewEnvironment("Prod");
     private readonly Mock<IProjectRepository> _projects = new();
+    private readonly NpmPackage _react = TestData.NewNpmPackage("react");
+    private readonly GitRepo _repoA;
+    private readonly GitRepo _repoB;
     private readonly Mock<IServerRepository> _servers = new();
     private readonly SmartSchema _smartSchema = TestData.NewSmartSchema("Reduce");
     private readonly Mock<ISmartSchemaRepository> _smartSchemas = new();
@@ -227,7 +227,7 @@ public sealed class UpdateProjectCommandHandlerTests
         Assert.Equal("AppSetEnKeys", added.AppSetEnKeysJsonFileName);
         Assert.Equal("PairedDbObjects", added.PairedDbObjectsResultFileName);
         Assert.Equal(TestData.MadeUpKeyGuidPart, added.KeyGuidPart);
-        DatabaseParameters dev = Assert.IsType<DatabaseParameters>(added.DevDatabaseParameters);
+        var dev = Assert.IsType<DatabaseParameters>(added.DevDatabaseParameters);
         Assert.Equal(_connection.Id, dev.DbConnectionId);
         Assert.Equal("Simple", dev.DatabaseRecoveryModel);
         Assert.Equal("Second", dev.DbServerFoldersSetName);
@@ -249,8 +249,7 @@ public sealed class UpdateProjectCommandHandlerTests
         Assert.Equal(["*.pdb", "*.xml"], added.RedundantFiles.Select(x => x.FileName));
         Assert.Equal(["SeedData"], added.AllowedTools.Select(x => x.ToolName));
         ProjectEndpoint endpoint = Assert.Single(added.Endpoints);
-        Assert.Equal(
-            ("Key", "EndpointName", "Route", true, "Patch", "Query", "ReturnType", true),
+        Assert.Equal(("Key", "EndpointName", "Route", true, "Patch", "Query", "ReturnType", true),
             (endpoint.Name, endpoint.EndpointName, endpoint.EndpointRoute, endpoint.RequireAuthorization,
                 endpoint.HttpMethod, endpoint.EndpointType, endpoint.ReturnType, endpoint.SendMessageToCurrentUser));
         ProjectRouteClass routeClass = Assert.Single(added.RouteClasses);
@@ -266,10 +265,10 @@ public sealed class UpdateProjectCommandHandlerTests
                 serverInfo.AppSettingsEncodedJsonFileName, serverInfo.ServiceUserName, serverInfo.OpenPort,
                 serverInfo.SpaEnvMode, serverInfo.HtmlDeployFolder));
         Assert.Equal(["ProgramUpdater", "ServiceStarter"], serverInfo.AllowedTools.Select(x => x.ToolName));
-        DatabaseParameters current = Assert.IsType<DatabaseParameters>(serverInfo.CurrentDatabaseParameters);
+        var current = Assert.IsType<DatabaseParameters>(serverInfo.CurrentDatabaseParameters);
         Assert.Equal((_connection.Id, _smartSchema.Id, _fileStorage.Id, "CurrentDb"),
             (current.DbConnectionId, current.SmartSchemaId, current.FileStorageId, current.DatabaseName));
-        DatabaseParameters next = Assert.IsType<DatabaseParameters>(serverInfo.NewDatabaseParameters);
+        var next = Assert.IsType<DatabaseParameters>(serverInfo.NewDatabaseParameters);
         Assert.Equal((null, null, null, "NewDb"),
             (next.DbConnectionId, next.SmartSchemaId, next.FileStorageId, next.DatabaseName));
         Assert.Equal(1, added.Version);
@@ -307,19 +306,17 @@ public sealed class UpdateProjectCommandHandlerTests
         Project? added = null;
         _projects.Setup(r => r.Add(It.IsAny<Project>())).Callback<Project>(x => added = x);
         using var cancellation = new CancellationTokenSource();
-        StsProjectDataModel model = TestData.ProjectModel("AppA",
-            serverInfos:
-            [
-                TestData.ServerInfoModel("PAZISI", "Prod", "PAZISI.WEBAGENT"),
-                TestData.ServerInfoModel("dl360", "test"), TestData.ServerInfoModel("Dl360", "PROD", "dl360.WebAgent")
-            ]);
+        StsProjectDataModel model = TestData.ProjectModel("AppA", serverInfos:
+        [
+            TestData.ServerInfoModel("PAZISI", "Prod", "PAZISI.WEBAGENT"),
+            TestData.ServerInfoModel("dl360", "test"), TestData.ServerInfoModel("Dl360", "PROD", "dl360.WebAgent")
+        ]);
 
         Result<int> result = await Handle(model, cancellation.Token);
 
         Assert.Equal(1, result.Value);
         Assert.NotNull(added);
-        Assert.Equal(
-            [(_pazisi.Id, _prod.Id, true), (_dl360.Id, _test.Id, false), (_dl360.Id, _prod.Id, true)],
+        Assert.Equal([(_pazisi.Id, _prod.Id, true), (_dl360.Id, _test.Id, false), (_dl360.Id, _prod.Id, true)],
             added.ServerInfos.Select(x => (x.ServerId, x.EnvironmentId, x.WebAgentForCheckId is not null)));
         Assert.Equal(_webAgent.Id, added.ServerInfos[0].WebAgentForCheckId);
         Assert.All(added.ServerInfos, x =>
@@ -342,8 +339,7 @@ public sealed class UpdateProjectCommandHandlerTests
         StsProjectDataModel model = TestData.ProjectModel("AppA", "strict",
             TestData.DatabaseParametersModel("Pc9.Sql", "Hourly", "Backups"),
             TestData.DatabaseParametersModel("Pc8.Sql", "Reduce", "Exchange"), ["RepoA", "RepoX", "RepoY"],
-            ["react", "left-pad"],
-            [
+            ["react", "left-pad"], [
                 TestData.ServerInfoModel("bee", "Stage", "bee.WebAgent", TestData.DatabaseParametersModel("Pc7.Sql")),
                 TestData.ServerInfoModel("PAZISI", "Stage", "PAZISI.WebAgent", null,
                     TestData.DatabaseParametersModel("Pc9.Sql", "Daily"))
@@ -383,8 +379,8 @@ public sealed class UpdateProjectCommandHandlerTests
     [Fact]
     public async Task Handle_ReplacesTheStoredProjectWithItsChildrenAndReturnsItsNextVersion()
     {
-        Project stored = TestData.NewProject("AppA", _editorConfig, TestData.NewDatabaseParameters(_connection),
-            null, [_repoA], [_react], [TestData.NewServerInfo(_pazisi, _prod, _webAgent)], 3);
+        Project stored = TestData.NewProject("AppA", _editorConfig, TestData.NewDatabaseParameters(_connection), null,
+            [_repoA], [_react], [TestData.NewServerInfo(_pazisi, _prod, _webAgent)], 3);
         GivenStored("APPA", stored);
         StsProjectDataModel model = TestData.ProjectModel("APPA", null, null,
             TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", null, "AppAProdCopy"), ["RepoB"], [],
@@ -399,7 +395,7 @@ public sealed class UpdateProjectCommandHandlerTests
         Assert.Equal("APPA", stored.Name);
         Assert.Null(stored.EditorConfigFileTypeId);
         Assert.Null(stored.DevDatabaseParameters);
-        DatabaseParameters prodCopy = Assert.IsType<DatabaseParameters>(stored.ProdCopyDatabaseParameters);
+        var prodCopy = Assert.IsType<DatabaseParameters>(stored.ProdCopyDatabaseParameters);
         Assert.Equal(_connection.Id, prodCopy.DbConnectionId);
         Assert.Equal(_smartSchema.Id, prodCopy.SmartSchemaId);
         Assert.Null(prodCopy.FileStorageId);

@@ -56,8 +56,7 @@ public static class StoredFilesEndpoints
             await handler.Handle(new GetStoredFilesQuery(), cancellationToken);
 
         return result
-            .Match<List<StsStoredFileInfoDataModel>,
-                Results<Ok<List<StsStoredFileInfoDataModel>>, ProblemHttpResult>>(
+            .Match<List<StsStoredFileInfoDataModel>, Results<Ok<List<StsStoredFileInfoDataModel>>, ProblemHttpResult>>(
                 storedFiles => TypedResults.Ok(storedFiles),
                 errors => (ProblemHttpResult)CustomResults.Problem(errors));
     }

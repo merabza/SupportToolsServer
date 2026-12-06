@@ -140,14 +140,14 @@ public sealed class GitProjectFilesScannerTests : IDisposable
     [Fact]
     public void Scan_GivesTheFileNameWithoutExtensionOfEveryReferenceOnce()
     {
-        Write(Path.Combine("AppA", "AppA.csproj"), ProjectFiles.Project(@"..\LibA\LibA.csproj", "../LibB/LibB.csproj",
-            @"..\LibC\Old\..\LibC.csproj", @"..\..\..\Other\LibD\LibD.csproj", @"..\LibA\LibA.csproj",
-            @"..\liba\LIBA.csproj", Path.Combine(_temp.Path, "Elsewhere", "LibE.csproj"), @"..\Front\front.esproj"));
+        Write(Path.Combine("AppA", "AppA.csproj"),
+            ProjectFiles.Project(@"..\LibA\LibA.csproj", "../LibB/LibB.csproj", @"..\LibC\Old\..\LibC.csproj",
+                @"..\..\..\Other\LibD\LibD.csproj", @"..\LibA\LibA.csproj", @"..\liba\LIBA.csproj",
+                Path.Combine(_temp.Path, "Elsewhere", "LibE.csproj"), @"..\Front\front.esproj"));
 
         List<ScannedGitProject> scanned = Scan();
 
-        Assert.Equal(["LibA", "LibB", "LibC", "LibD", "LibE", "front"],
-            Assert.Single(scanned).DependsOnProjectNames);
+        Assert.Equal(["LibA", "LibB", "LibC", "LibD", "LibE", "front"], Assert.Single(scanned).DependsOnProjectNames);
     }
 
     //Like the client's Descendants("ItemGroup").Descendants("ProjectReference"): a reference outside an ItemGroup is
@@ -156,26 +156,26 @@ public sealed class GitProjectFilesScannerTests : IDisposable
     public void Scan_ReadsTheProjectReferencesOfItemGroupsOnly()
     {
         Write(Path.Combine("AppA", "AppA.csproj"), """
-            <Project Sdk="Microsoft.NET.Sdk">
-              <ProjectReference Include="..\NotInItemGroup\NotInItemGroup.csproj" />
-              <ItemGroup>
-                <PackageReference Include="Serilog" />
-                <ProjectReference Include="..\LibA\LibA.csproj" />
-              </ItemGroup>
-              <Choose>
-                <When Condition="'$(Configuration)' == 'Debug'">
-                  <ItemGroup>
-                    <ProjectReference Include="..\LibB\LibB.csproj" />
-                  </ItemGroup>
-                </When>
-              </Choose>
-              <Target Name="Extra">
-                <ItemGroup>
-                  <ProjectReference Include="..\LibC\LibC.csproj" />
-                </ItemGroup>
-              </Target>
-            </Project>
-            """);
+                                                   <Project Sdk="Microsoft.NET.Sdk">
+                                                     <ProjectReference Include="..\NotInItemGroup\NotInItemGroup.csproj" />
+                                                     <ItemGroup>
+                                                       <PackageReference Include="Serilog" />
+                                                       <ProjectReference Include="..\LibA\LibA.csproj" />
+                                                     </ItemGroup>
+                                                     <Choose>
+                                                       <When Condition="'$(Configuration)' == 'Debug'">
+                                                         <ItemGroup>
+                                                           <ProjectReference Include="..\LibB\LibB.csproj" />
+                                                         </ItemGroup>
+                                                       </When>
+                                                     </Choose>
+                                                     <Target Name="Extra">
+                                                       <ItemGroup>
+                                                         <ProjectReference Include="..\LibC\LibC.csproj" />
+                                                       </ItemGroup>
+                                                     </Target>
+                                                   </Project>
+                                                   """);
 
         List<ScannedGitProject> scanned = Scan();
 
@@ -188,13 +188,13 @@ public sealed class GitProjectFilesScannerTests : IDisposable
     public void Scan_FindsNoDependencies_InAProjectOfTheMsBuildNamespace()
     {
         Write(Path.Combine("OldApp", "OldApp.csproj"), """
-            <?xml version="1.0" encoding="utf-8"?>
-            <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-              <ItemGroup>
-                <ProjectReference Include="..\LibA\LibA.csproj" />
-              </ItemGroup>
-            </Project>
-            """);
+                                                       <?xml version="1.0" encoding="utf-8"?>
+                                                       <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                                                         <ItemGroup>
+                                                           <ProjectReference Include="..\LibA\LibA.csproj" />
+                                                         </ItemGroup>
+                                                       </Project>
+                                                       """);
 
         List<ScannedGitProject> scanned = Scan();
 
@@ -207,10 +207,10 @@ public sealed class GitProjectFilesScannerTests : IDisposable
     {
         string filePath = Path.Combine(_clonePath, "AppA", "AppA.csproj");
         Write(Path.Combine("AppA", "AppA.csproj"), """
-            <?xml version="1.0"?>
-            <!DOCTYPE Project [<!ENTITY lib "..\LibA\LibA.csproj">]>
-            <Project><ItemGroup><ProjectReference Include="&lib;" /></ItemGroup></Project>
-            """);
+                                                   <?xml version="1.0"?>
+                                                   <!DOCTYPE Project [<!ENTITY lib "..\LibA\LibA.csproj">]>
+                                                   <Project><ItemGroup><ProjectReference Include="&lib;" /></ItemGroup></Project>
+                                                   """);
 
         Result<List<ScannedGitProject>> result = _sut.Scan(_clonePath);
 
@@ -230,8 +230,7 @@ public sealed class GitProjectFilesScannerTests : IDisposable
         Result<List<ScannedGitProject>> result = _sut.Scan(_clonePath);
 
         Assert.True(result.IsFailure);
-        Assert.StartsWith(
-            $"Project file {Path.Combine(_clonePath, "Broken", "Broken.csproj")} cannot be read: ",
+        Assert.StartsWith($"Project file {Path.Combine(_clonePath, "Broken", "Broken.csproj")} cannot be read: ",
             result.Error.Description, StringComparison.Ordinal);
     }
 
@@ -244,7 +243,6 @@ public sealed class GitProjectFilesScannerTests : IDisposable
 
         Assert.True(result.IsFailure);
         Assert.Equal(nameof(GitProjectsErrors.FolderCannotBeScanned), result.Error.Code);
-        Assert.StartsWith($"Folder {missing} cannot be scanned: ", result.Error.Description,
-            StringComparison.Ordinal);
+        Assert.StartsWith($"Folder {missing} cannot be scanned: ", result.Error.Description, StringComparison.Ordinal);
     }
 }

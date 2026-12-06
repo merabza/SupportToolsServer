@@ -10,8 +10,8 @@ using SystemTools.SharedKernel;
 
 namespace SupportToolsServer.Application.DatabaseServerConnections.GetDatabaseServerConnectionByName;
 
-public sealed class GetDatabaseServerConnectionByNameQueryHandler : IQueryHandler<
-    GetDatabaseServerConnectionByNameQuery, StsDatabaseServerConnectionDataModel>
+public sealed class GetDatabaseServerConnectionByNameQueryHandler : IQueryHandler<GetDatabaseServerConnectionByNameQuery
+    , StsDatabaseServerConnectionDataModel>
 {
     private readonly IApiClientRepository _apiClientRepository;
     private readonly IDatabaseServerConnectionRepository _databaseServerConnectionRepository;
@@ -24,8 +24,8 @@ public sealed class GetDatabaseServerConnectionByNameQueryHandler : IQueryHandle
         _apiClientRepository = apiClientRepository;
     }
 
-    public async Task<Result<StsDatabaseServerConnectionDataModel>> Handle(
-        GetDatabaseServerConnectionByNameQuery query, CancellationToken cancellationToken)
+    public async Task<Result<StsDatabaseServerConnectionDataModel>> Handle(GetDatabaseServerConnectionByNameQuery query,
+        CancellationToken cancellationToken)
     {
         DatabaseServerConnection? connection =
             await _databaseServerConnectionRepository.GetByName(query.Name, cancellationToken);

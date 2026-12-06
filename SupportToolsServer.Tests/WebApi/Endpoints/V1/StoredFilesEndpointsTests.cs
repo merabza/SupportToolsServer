@@ -52,8 +52,7 @@ public sealed class StoredFilesEndpointsTests
 #else
         Assert.DoesNotContain(expectedLine, trace.Lines);
 #endif
-        Assert.DoesNotContain(trace.Lines,
-            line => line.Contains(TestData.MadeUpFileContent, StringComparison.Ordinal));
+        Assert.DoesNotContain(trace.Lines, line => line.Contains(TestData.MadeUpFileContent, StringComparison.Ordinal));
     }
 
     [Fact]
@@ -172,8 +171,7 @@ public sealed class StoredFilesEndpointsTests
     {
         await AssertDebugTrace($"Call GetStoredFileByPathQueryHandler for {FilePath} from GetStoredFileByPath",
             () => StoredFilesEndpoints.GetStoredFileByPath(FilePath,
-                HandlerMocks
-                    .Query<GetStoredFileByPathQuery, StsStoredFileDataModel>(TestData.StoredFileModel(FilePath))
+                HandlerMocks.Query<GetStoredFileByPathQuery, StsStoredFileDataModel>(TestData.StoredFileModel(FilePath))
                     .Object));
     }
 
@@ -203,8 +201,7 @@ public sealed class StoredFilesEndpointsTests
             "ConcurrencyConflict", $"StoredFile {FilePath} Version Conflict: Expected 2, Actual 3"));
 
         Results<Ok<int>, ProblemHttpResult> result =
-            await StoredFilesEndpoints.UpdateStoredFile(TestData.StoredFileModel(FilePath, version: 2),
-                handler.Object);
+            await StoredFilesEndpoints.UpdateStoredFile(TestData.StoredFileModel(FilePath, version: 2), handler.Object);
 
         var problem = Assert.IsType<ProblemHttpResult>(result.Result);
         Assert.Equal(StatusCodes.Status409Conflict, problem.StatusCode);
@@ -217,8 +214,7 @@ public sealed class StoredFilesEndpointsTests
     public async Task UpdateStoredFile_WritesTheHandlerAndOnlyThePathToTheDebugTrace()
     {
         await AssertDebugTrace($"Call UpdateStoredFileCommandHandler for {FilePath} from UpdateStoredFile",
-            () => StoredFilesEndpoints.UpdateStoredFile(TestData.StoredFileModel(FilePath),
-                UpdateHandler(1).Object));
+            () => StoredFilesEndpoints.UpdateStoredFile(TestData.StoredFileModel(FilePath), UpdateHandler(1).Object));
     }
 
     [Theory]

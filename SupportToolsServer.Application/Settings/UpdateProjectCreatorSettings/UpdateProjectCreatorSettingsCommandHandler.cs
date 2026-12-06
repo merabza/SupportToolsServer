@@ -72,8 +72,8 @@ public sealed class
             cancellationToken);
         FileStorage? databaseExchangeFileStorage = await references.Find(model.DatabaseExchangeFileStorageName,
             FileStorageContractMapper.EntityName, _fileStorageRepository.GetByName, cancellationToken);
-        SmartSchema? useSmartSchema = await references.Find(model.UseSmartSchema,
-            SmartSchemaContractMapper.EntityName, _smartSchemaRepository.GetByName, cancellationToken);
+        SmartSchema? useSmartSchema = await references.Find(model.UseSmartSchema, SmartSchemaContractMapper.EntityName,
+            _smartSchemaRepository.GetByName, cancellationToken);
         if (!references.AreAllFound)
         {
             return references.MissingError();
@@ -83,8 +83,8 @@ public sealed class
         if (stored is null)
         {
             projectCreatorSettings = ProjectCreatorSettings.Create(model.IndentSize, model.ProjectsFolderPathReal,
-                model.SecretsFolderPathReal, productionServer?.Id, productionEnvironment?.Id,
-                developerDbConnection?.Id, databaseExchangeFileStorage?.Id, useSmartSchema?.Id);
+                model.SecretsFolderPathReal, productionServer?.Id, productionEnvironment?.Id, developerDbConnection?.Id,
+                databaseExchangeFileStorage?.Id, useSmartSchema?.Id);
             _projectCreatorSettingsRepository.Add(projectCreatorSettings);
         }
         else

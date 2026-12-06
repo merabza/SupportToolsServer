@@ -12,6 +12,7 @@ using SupportToolsServerCore.Domain.GitIgnoreFileTypes;
 using SupportToolsServerCore.Domain.GitRepos;
 using SupportToolsServerCore.Domain.NpmPackages;
 using SupportToolsServerCore.Domain.Primitives;
+using SupportToolsServerCore.Domain.ProjectModelTemplates;
 using SupportToolsServerCore.Domain.Projects;
 using SupportToolsServerCore.Domain.ProjectTemplates;
 using SupportToolsServerCore.Domain.ReactAppTemplates;
@@ -44,11 +45,11 @@ internal static class TestData
         IEnumerable<GitRepo>? gitRepos = null, IEnumerable<NpmPackage>? npmPackages = null,
         IEnumerable<ServerInfo>? serverInfos = null, int version = EntityVersion.Initial)
     {
-        var project = new Project(ProjectId.CreateUnique(), name, "Standard", null, null, 1, 0, false, false, true, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-            version - 1);
-        project.Update(name, "IsService", "Apps", "Application", 2, 1, false, true, false, editorConfigFileType?.Id, name,
-            $"{name}ApiContracts", null, $"{name}DbContext", "yyyyMMddHHmmss", ".zip", "yyyyMMdd", ".json",
+        var project = new Project(ProjectId.CreateUnique(), name, "Standard", null, null, 1, 0, false, false, true,
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            null, version - 1);
+        project.Update(name, "IsService", "Apps", "Application", 2, 1, false, true, false, editorConfigFileType?.Id,
+            name, $"{name}ApiContracts", null, $"{name}DbContext", "yyyyMMddHHmmss", ".zip", "yyyyMMdd", ".json",
             $@"D:\1WorkDotnet\{name}", $@"D:\1WorkDotnet\{name}\{name}.slnx", $@"D:\1WorkSecurity\{name}", null,
             $@"D:\1WorkDotnet\{name}\{name}Db\{name}Db.csproj", null, null, null, null, MadeUpKeyGuidPart,
             devDatabaseParameters, prodCopyDatabaseParameters,
@@ -99,8 +100,8 @@ internal static class TestData
     public static DatabaseParameters NewDatabaseParameters(DatabaseServerConnection? connection = null,
         SmartSchema? smartSchema = null, FileStorage? fileStorage = null, string databaseName = "AppDev")
     {
-        return new DatabaseParameters(connection?.Id, "Full", "Default", databaseName, smartSchema?.Id,
-            fileStorage?.Id, 120, false, "dev", "yyyyMMddHHmmss", ".bak", "_FullDb_", true, null, "Full");
+        return new DatabaseParameters(connection?.Id, "Full", "Default", databaseName, smartSchema?.Id, fileStorage?.Id,
+            120, false, "dev", "yyyyMMddHHmmss", ".bak", "_FullDb_", true, null, "Full");
     }
 
     //The values of NewProject. version is the expected version of an upsert: 0 creates the record
@@ -318,8 +319,7 @@ internal static class TestData
         return new FileStorage(FileStorageId.CreateUnique(), name, fileStoragePath, userName, password,
             //255, 
             //4,
-            1,
-            version);
+            1, version);
     }
 
     public static StsFileStorageDataModel FileStorageModel(string name,
@@ -358,8 +358,9 @@ internal static class TestData
         var connection = new DatabaseServerConnection(DatabaseServerConnectionId.CreateUnique(), name, "SqlServer",
             null, null, null, false, null, null, false, 0, false, null, version - 1);
         connection.Update(name, "SqlServer", dbWebAgent?.Id, "Main", "pc1", true, MadeUpUser, MadeUpPassword, true, 30,
-            true, "AppDb", (foldersSetNames ?? []).Select(x => DatabaseFoldersSet.Create(x, $@"D:\{x}\Bak",
-                $@"D:\{x}\Data", $@"D:\{x}\Log")));
+            true, "AppDb",
+            (foldersSetNames ?? []).Select(x =>
+                DatabaseFoldersSet.Create(x, $@"D:\{x}\Bak", $@"D:\{x}\Data", $@"D:\{x}\Log")));
         return connection;
     }
 
@@ -484,6 +485,19 @@ internal static class TestData
         return new StsReactAppTemplateDataModel { Name = name, Template = template, Version = version };
     }
 
+    public static ProjectModelTemplate NewProjectModelTemplate(string name,
+        string content = """{"ProjectType":"IsService","MainProjectName":"{ProjectName}"}""",
+        int version = EntityVersion.Initial)
+    {
+        return new ProjectModelTemplate(ProjectModelTemplateId.CreateUnique(), name, content, version);
+    }
+
+    public static StsProjectModelTemplateDataModel ProjectModelTemplateModel(string name,
+        string content = """{"ProjectType":"IsService","MainProjectName":"{ProjectName}"}""", int version = 0)
+    {
+        return new StsProjectModelTemplateDataModel { Name = name, Content = content, Version = version };
+    }
+
     public static DotnetTool NewDotnetTool(string name, string packageId = "dotnet-ef", string? maxVersion = null,
         string? description = null, int version = EntityVersion.Initial)
     {
@@ -528,7 +542,7 @@ internal static class TestData
     public static StoredFile NewStoredFile(string path, string content = MadeUpFileContent,
         int version = EntityVersion.Initial)
     {
-        StoredFile created = StoredFile.Create(path, content, StoredFileTime);
+        var created = StoredFile.Create(path, content, StoredFileTime);
         return new StoredFile(created.Id, path, content, created.Sha256, created.Length, StoredFileTime, version);
     }
 

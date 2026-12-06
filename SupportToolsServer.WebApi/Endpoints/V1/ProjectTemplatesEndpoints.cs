@@ -53,8 +53,9 @@ public static class ProjectTemplatesEndpoints
             await handler.Handle(new GetProjectTemplatesQuery(), cancellationToken);
 
         return result
-            .Match<List<StsProjectTemplateDataModel>, Results<Ok<List<StsProjectTemplateDataModel>>,
-                ProblemHttpResult>>(projectTemplates => TypedResults.Ok(projectTemplates),
+            .Match<List<StsProjectTemplateDataModel>,
+                Results<Ok<List<StsProjectTemplateDataModel>>, ProblemHttpResult>>(
+                projectTemplates => TypedResults.Ok(projectTemplates),
                 errors => (ProblemHttpResult)CustomResults.Problem(errors));
     }
 

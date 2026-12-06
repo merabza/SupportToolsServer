@@ -17,25 +17,23 @@ public sealed class DatabasesBackupFilesExchangeModelValidator :
     public DatabasesBackupFilesExchangeModelValidator()
     {
         RuleFor(x => x.DownloadTempExtension).OptionalWithMaxLength(
-            _ => GlobalSettingsContractMapper.ExchangeFieldName(
-                nameof(StsDatabasesBackupFilesExchangeDataModel.DownloadTempExtension)),
-            DatabasesBackupFilesExchange.DownloadTempExtensionMaxLength);
+            _ => GlobalSettingsContractMapper.ExchangeFieldName(nameof(StsDatabasesBackupFilesExchangeDataModel
+                .DownloadTempExtension)), DatabasesBackupFilesExchange.DownloadTempExtensionMaxLength);
 
         RuleFor(x => x.UploadTempExtension).OptionalWithMaxLength(
-            _ => GlobalSettingsContractMapper.ExchangeFieldName(
-                nameof(StsDatabasesBackupFilesExchangeDataModel.UploadTempExtension)),
-            DatabasesBackupFilesExchange.UploadTempExtensionMaxLength);
+            _ => GlobalSettingsContractMapper.ExchangeFieldName(nameof(StsDatabasesBackupFilesExchangeDataModel
+                .UploadTempExtension)), DatabasesBackupFilesExchange.UploadTempExtensionMaxLength);
 
         RuleFor(x => x.ExchangeFileStorageName).OptionalWithMaxLength(
-            _ => GlobalSettingsContractMapper.ExchangeFieldName(
-                nameof(StsDatabasesBackupFilesExchangeDataModel.ExchangeFileStorageName)), FileStorage.NameMaxLength);
+            _ => GlobalSettingsContractMapper.ExchangeFieldName(nameof(StsDatabasesBackupFilesExchangeDataModel
+                .ExchangeFileStorageName)), FileStorage.NameMaxLength);
 
         RuleFor(x => x.ExchangeSmartSchemaName).OptionalWithMaxLength(
-            _ => GlobalSettingsContractMapper.ExchangeFieldName(
-                nameof(StsDatabasesBackupFilesExchangeDataModel.ExchangeSmartSchemaName)), SmartSchema.NameMaxLength);
+            _ => GlobalSettingsContractMapper.ExchangeFieldName(nameof(StsDatabasesBackupFilesExchangeDataModel
+                .ExchangeSmartSchemaName)), SmartSchema.NameMaxLength);
 
         RuleFor(x => x.LocalSmartSchemaName).OptionalWithMaxLength(
-            _ => GlobalSettingsContractMapper.ExchangeFieldName(
-                nameof(StsDatabasesBackupFilesExchangeDataModel.LocalSmartSchemaName)), SmartSchema.NameMaxLength);
+            _ => GlobalSettingsContractMapper.ExchangeFieldName(nameof(StsDatabasesBackupFilesExchangeDataModel
+                .LocalSmartSchemaName)), SmartSchema.NameMaxLength);
     }
 }

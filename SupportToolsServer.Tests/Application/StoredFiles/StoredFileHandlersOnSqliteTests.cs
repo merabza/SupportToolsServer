@@ -133,8 +133,8 @@ public sealed class StoredFileHandlersOnSqliteTests : IAsyncLifetime
     {
         await Upsert(FilePath, "abc", 0);
 
-        Result<int> result =
-            await Upsert(FilePath, "mine", 1, async () => Assert.True((await Delete(FilePath, 1)).IsSuccess));
+        Result<int> result = await Upsert(FilePath, "mine", 1,
+            async () => Assert.True((await Delete(FilePath, 1)).IsSuccess));
 
         Assert.Equal("RecordWithNameNotFound", result.Error.Code);
         Assert.Empty(await Stored());

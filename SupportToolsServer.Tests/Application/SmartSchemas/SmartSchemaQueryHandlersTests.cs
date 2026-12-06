@@ -66,8 +66,7 @@ public sealed class SmartSchemaQueryHandlersTests
     [Fact]
     public async Task GetSmartSchemaByName_ReturnsRecordWithNameNotFound_WhenThereIsNoSuchName()
     {
-        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((SmartSchema?)null);
+        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>())).ReturnsAsync((SmartSchema?)null);
 
         Result<StsSmartSchemaDataModel> result = await GetByName("Hourly");
 

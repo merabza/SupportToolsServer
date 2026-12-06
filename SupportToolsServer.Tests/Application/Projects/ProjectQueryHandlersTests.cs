@@ -75,21 +75,25 @@ public sealed class ProjectQueryHandlersTests
     {
         return new ProjectReferenceNames
         {
-            EditorConfigFileTypes = new Dictionary<EditorConfigFileTypeId, string> { [_editorConfig.Id] = "default" },
+            EditorConfigFileTypes =
+                new Dictionary<EditorConfigFileTypeId, string> { [_editorConfig.Id] = "default" },
             DatabaseServerConnections =
                 new Dictionary<DatabaseServerConnectionId, string> { [_connection.Id] = "Pc1.Sql" },
             SmartSchemas = new Dictionary<SmartSchemaId, string> { [_smartSchema.Id] = "Reduce" },
             FileStorages = new Dictionary<FileStorageId, string> { [_fileStorage.Id] = "Backups" },
-            GitRepos = new Dictionary<GitRepoId, string>
-            {
-                [_repoA.Id] = "repoA", [_repoB.Id] = "RepoB", [_seeder.Id] = "Seeder"
-            },
+            GitRepos =
+                new Dictionary<GitRepoId, string>
+                {
+                    [_repoA.Id] = "repoA", [_repoB.Id] = "RepoB", [_seeder.Id] = "Seeder"
+                },
             NpmPackages = new Dictionary<NpmPackageId, string> { [_react.Id] = "react", [_yup.Id] = "Yup" },
-            Servers = new Dictionary<ServerId, string>
-            {
-                [_pazisi.Id] = "PAZISI", [_dl360.Id] = "dl360", [_bee.Id] = "bee"
-            },
-            Environments = new Dictionary<DeploymentEnvironmentId, string> { [_prod.Id] = "Prod", [_test.Id] = "Test" },
+            Servers =
+                new Dictionary<ServerId, string>
+                {
+                    [_pazisi.Id] = "PAZISI", [_dl360.Id] = "dl360", [_bee.Id] = "bee"
+                },
+            Environments =
+                new Dictionary<DeploymentEnvironmentId, string> { [_prod.Id] = "Prod", [_test.Id] = "Test" },
             ApiClients = new Dictionary<ApiClientId, string> { [_webAgent.Id] = "PAZISI.WebAgent" }
         };
     }
@@ -113,10 +117,11 @@ public sealed class ProjectQueryHandlersTests
         ]);
         using var cancellation = new CancellationTokenSource();
 
-        Result<List<StsProjectDataModel>> result =
-            await new GetProjectsQueryHandler(_projects.Object, _editorConfigs.Object, _connections.Object,
-                _smartSchemas.Object, _fileStorages.Object, _gitRepos.Object, _npmPackages.Object, _servers.Object,
-                _environments.Object, _apiClients.Object).Handle(new GetProjectsQuery(), cancellation.Token);
+        Result<List<StsProjectDataModel>> result = await new GetProjectsQueryHandler(_projects.Object,
+                _editorConfigs.Object, _connections.Object, _smartSchemas.Object, _fileStorages.Object,
+                _gitRepos.Object,
+                _npmPackages.Object, _servers.Object, _environments.Object, _apiClients.Object)
+            .Handle(new GetProjectsQuery(), cancellation.Token);
 
         Assert.Equal(["appA", "AppB", "AppC"], result.Value.Select(x => x.Name));
         Assert.Equal(["default", null, null], result.Value.Select(x => x.EditorConfigPatternName));
@@ -187,8 +192,7 @@ public sealed class ProjectQueryHandlersTests
     public void ToContractModel_CopiesEveryField()
     {
         Project project = TestData.NewProject("AppA", _editorConfig, TestData.NewDatabaseParameters(_connection),
-            TestData.NewDatabaseParameters(_connection, _smartSchema, _fileStorage, "AppAProdCopy"), [_repoA],
-            [_react],
+            TestData.NewDatabaseParameters(_connection, _smartSchema, _fileStorage, "AppAProdCopy"), [_repoA], [_react],
             [
                 TestData.NewServerInfo(_pazisi, _prod, _webAgent,
                     TestData.NewDatabaseParameters(_connection, _smartSchema, _fileStorage, "AppA"),
@@ -197,9 +201,7 @@ public sealed class ProjectQueryHandlersTests
             ], 7);
         StsProjectDataModel expected = TestData.ProjectModel("AppA", "default",
             TestData.DatabaseParametersModel("Pc1.Sql"),
-            TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups", "AppAProdCopy"), ["repoA"],
-            ["react"],
-            [
+            TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups", "AppAProdCopy"), ["repoA"], ["react"], [
                 TestData.ServerInfoModel("PAZISI", "Prod", "PAZISI.WebAgent",
                     TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups", "AppA"), serverSidePort: 5050),
                 TestData.ServerInfoModel("PAZISI", "Test", null, null,
@@ -208,8 +210,7 @@ public sealed class ProjectQueryHandlersTests
 
         StsProjectDataModel model = project.ToContractModel(Names());
 
-        Assert.Equal(JsonSerializer.Serialize(expected),
-            JsonSerializer.Serialize(model));
+        Assert.Equal(JsonSerializer.Serialize(expected), JsonSerializer.Serialize(model));
     }
 
     //The lists of the client are sets or dictionaries, so the contract sorts them, ignoring case, for a stable hash on
@@ -219,27 +220,25 @@ public sealed class ProjectQueryHandlersTests
     public void ToContractModel_SortsEveryListByNameIgnoringCase()
     {
         Project project = TestData.NewProject("AppA", gitRepos: [_repoB, _seeder, _repoA], npmPackages: [_yup, _react]);
-        project.Update(project.Name, project.ProjectType, null, null, 1, 0, false, false, true, null, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, project.GitRepos,
-            project.NpmPackages,
+        project.Update(project.Name, project.ProjectType, null, null, 1, 0, false, false, true, null, null, null, null,
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+            project.GitRepos, project.NpmPackages,
             [ProjectRedundantFile.Create("web.config"), ProjectRedundantFile.Create("*.PDB")],
-            [ProjectAllowedTool.Create("SeedData"), ProjectAllowedTool.Create("CorrectNewDatabase")],
-            [
+            [ProjectAllowedTool.Create("SeedData"), ProjectAllowedTool.Create("CorrectNewDatabase")], [
                 ProjectEndpoint.Create("upload", null, null, false, "Post", "Command", null, false),
                 ProjectEndpoint.Create("Get", null, null, false, "Get", "Query", null, false)
             ], [ProjectRouteClass.Create("main", null, null, null), ProjectRouteClass.Create("Git", null, null, null)],
             [
                 ServerInfo.Create(_pazisi.Id, _test.Id, null, 0, null, null, null, null, false, null, null, null, null,
-                    [
-                        ServerInfoAllowedTool.Create("VersionChecker"), ServerInfoAllowedTool.Create("programUpdater"),
-                        ServerInfoAllowedTool.Create("AppSettingsEncoder")
-                    ]),
+                [
+                    ServerInfoAllowedTool.Create("VersionChecker"), ServerInfoAllowedTool.Create("programUpdater"),
+                    ServerInfoAllowedTool.Create("AppSettingsEncoder")
+                ]),
                 ServerInfo.Create(_dl360.Id, _prod.Id, null, 0, null, null, null, null, false, null, null, null, null,
                     []),
                 ServerInfo.Create(_pazisi.Id, _prod.Id, null, 0, null, null, null, null, false, null, null, null, null,
                     []),
-                ServerInfo.Create(_bee.Id, _test.Id, null, 0, null, null, null, null, false, null, null, null, null,
-                    [])
+                ServerInfo.Create(_bee.Id, _test.Id, null, 0, null, null, null, null, false, null, null, null, null, [])
             ]);
 
         StsProjectDataModel model = project.ToContractModel(Names());

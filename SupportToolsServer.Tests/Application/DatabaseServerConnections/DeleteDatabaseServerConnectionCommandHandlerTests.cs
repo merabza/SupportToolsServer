@@ -58,13 +58,11 @@ public sealed class DeleteDatabaseServerConnectionCommandHandlerTests
         _projectList.AddRange(
             TestData.NewProject("AppC",
                 serverInfos: [TestData.NewServerInfo(_pazisi, _prod, null, TestData.NewDatabaseParameters(other))]),
-            TestData.NewProject("AppB",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(_dl360, _test, null, null, TestData.NewDatabaseParameters(_connection)),
-                    TestData.NewServerInfo(_pazisi, _test)
-                ]),
-            TestData.NewProject("AppA", devDatabaseParameters: TestData.NewDatabaseParameters(_connection),
+            TestData.NewProject("AppB", serverInfos:
+            [
+                TestData.NewServerInfo(_dl360, _test, null, null, TestData.NewDatabaseParameters(_connection)),
+                TestData.NewServerInfo(_pazisi, _test)
+            ]), TestData.NewProject("AppA", devDatabaseParameters: TestData.NewDatabaseParameters(_connection),
                 serverInfos:
                 [
                     TestData.NewServerInfo(_pazisi, _prod, null, TestData.NewDatabaseParameters(_connection),
@@ -158,8 +156,7 @@ public sealed class DeleteDatabaseServerConnectionCommandHandlerTests
 
         Assert.Equal("RecordIsInUse", result.Error.Code);
         Assert.Equal(ErrorType.Conflict, result.Error.Type);
-        Assert.Equal(
-            "DatabaseServerConnection Pc1.Sql Is Used By: ProjectCreatorSettings.DeveloperDbConnectionName",
+        Assert.Equal("DatabaseServerConnection Pc1.Sql Is Used By: ProjectCreatorSettings.DeveloperDbConnectionName",
             result.Error.Description);
         VerifyNothingDeleted();
     }
@@ -198,8 +195,8 @@ public sealed class DeleteDatabaseServerConnectionCommandHandlerTests
     [Fact]
     public async Task Handle_ReturnsConcurrencyConflict_WhenTheRecordChangesBeforeTheSave()
     {
-        _connections.SetupSequence(r => r.GetByName("Pc1.Sql", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(_connection).ReturnsAsync(TestData.NewDatabaseServerConnection("Pc1.Sql", version: 4));
+        _connections.SetupSequence(r => r.GetByName("Pc1.Sql", It.IsAny<CancellationToken>())).ReturnsAsync(_connection)
+            .ReturnsAsync(TestData.NewDatabaseServerConnection("Pc1.Sql", version: 4));
         _unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new DbUpdateConcurrencyException());
 
@@ -213,8 +210,8 @@ public sealed class DeleteDatabaseServerConnectionCommandHandlerTests
     [Fact]
     public async Task Handle_ReturnsRecordWithNameNotFound_WhenTheRecordIsDeletedBeforeTheSave()
     {
-        _connections.SetupSequence(r => r.GetByName("Pc1.Sql", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(_connection).ReturnsAsync((DatabaseServerConnection?)null);
+        _connections.SetupSequence(r => r.GetByName("Pc1.Sql", It.IsAny<CancellationToken>())).ReturnsAsync(_connection)
+            .ReturnsAsync((DatabaseServerConnection?)null);
         _unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new DbUpdateConcurrencyException());
 

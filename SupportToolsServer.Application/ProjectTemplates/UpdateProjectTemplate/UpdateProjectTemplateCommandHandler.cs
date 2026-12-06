@@ -31,8 +31,8 @@ public sealed class UpdateProjectTemplateCommandHandler : ICommandHandler<Update
 
         //Version 0 — შექმნა, N — განახლება მხოლოდ მაშინ, თუ შენახული ვერსია N-ია
         ProjectTemplate? stored = await _projectTemplateRepository.GetByName(model.Name, cancellationToken);
-        Result versionResult = RecordVersions.Check(ProjectTemplateContractMapper.EntityName, model.Name,
-            model.Version, stored?.Version);
+        Result versionResult = RecordVersions.Check(ProjectTemplateContractMapper.EntityName, model.Name, model.Version,
+            stored?.Version);
         if (versionResult.IsFailure)
         {
             return versionResult.Error;
@@ -51,9 +51,9 @@ public sealed class UpdateProjectTemplateCommandHandler : ICommandHandler<Update
         if (stored is null)
         {
             projectTemplate = ProjectTemplate.Create(model.Name, model.SupportProjectType, model.TestProjectName,
-                model.TestProjectShortName, model.UseDatabase, model.UseDbPartFolderForDatabaseProjects,
-                model.UseMenu, model.UseHttps, model.UseReact, model.UseCarcass, model.UseIdentity,
-                model.UseReCounter, model.UseSignalR, model.UseFluentValidation, reactTemplate?.Id);
+                model.TestProjectShortName, model.UseDatabase, model.UseDbPartFolderForDatabaseProjects, model.UseMenu,
+                model.UseHttps, model.UseReact, model.UseCarcass, model.UseIdentity, model.UseReCounter,
+                model.UseSignalR, model.UseFluentValidation, reactTemplate?.Id);
             _projectTemplateRepository.Add(projectTemplate);
         }
         else

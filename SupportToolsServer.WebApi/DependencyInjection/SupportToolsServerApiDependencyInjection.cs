@@ -28,6 +28,7 @@ public static class SupportToolsServerApiDependencyInjection
         endpoints.UseProjectTemplatesEndpoints(debugLogger);
         endpoints.UseProjectsEndpoints(debugLogger);
         endpoints.UseStoredFilesEndpoints(debugLogger);
+        endpoints.UseProjectModelTemplatesEndpoints(debugLogger);
 
         debugLogger?.Information("{MethodName} Finished", nameof(UseSupportToolsServerApi));
 

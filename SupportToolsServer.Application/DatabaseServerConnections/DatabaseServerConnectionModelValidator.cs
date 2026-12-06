@@ -59,7 +59,7 @@ public sealed class DatabaseServerConnectionModelValidator : AbstractValidator<S
         RuleFor(x => x.DatabaseFoldersSets).Must(x => x is null || UniqueValues.AreUnique(x.Select(y => y.Name)))
             .WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValuesNotUnique)).WithMessage(x =>
                 SupportToolsServerApiClientErrors.ValuesNotUnique(ValueName(x,
-                    $"{nameof(StsDatabaseServerConnectionDataModel.DatabaseFoldersSets)}.{nameof(StsDatabaseFoldersSetDataModel.Name)}"))
+                        $"{nameof(StsDatabaseServerConnectionDataModel.DatabaseFoldersSets)}.{nameof(StsDatabaseFoldersSetDataModel.Name)}"))
                     .Description);
     }
 

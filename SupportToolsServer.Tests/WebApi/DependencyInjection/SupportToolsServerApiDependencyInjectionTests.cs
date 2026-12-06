@@ -22,7 +22,8 @@ public sealed class SupportToolsServerApiDependencyInjectionTests
             "DELETE api/v1/files/delete", "DELETE api/v1/filestorages/delete/{key}",
             "DELETE api/v1/git/deleteeditorconfigfiletype/{key}",
             "DELETE api/v1/git/deletegitignorefiletype/{key}", "DELETE api/v1/git/deletegitrepo/{key}",
-            "DELETE api/v1/npmpackages/delete/{key}", "DELETE api/v1/projects/delete/{key}",
+            "DELETE api/v1/npmpackages/delete/{key}", "DELETE api/v1/projectmodeltemplates/delete/{key}",
+            "DELETE api/v1/projects/delete/{key}",
             "DELETE api/v1/projecttemplates/delete/{key}",
             "DELETE api/v1/reactapptemplates/delete/{key}", "DELETE api/v1/runtimes/delete/{key}",
             "DELETE api/v1/servers/delete/{key}", "DELETE api/v1/smartschemas/delete/{key}",
@@ -33,7 +34,8 @@ public sealed class SupportToolsServerApiDependencyInjectionTests
             "GET api/v1/filestorages/{key}", "GET api/v1/git/editorconfigfiletypeslist",
             "GET api/v1/git/gitignorefiletypeslist", "GET api/v1/git/gitprojects",
             "GET api/v1/git/gitremoteheads", "GET api/v1/git/gitrepo/{key}", "GET api/v1/git/gitrepos",
-            "GET api/v1/npmpackages", "GET api/v1/npmpackages/{key}", "GET api/v1/projects",
+            "GET api/v1/npmpackages", "GET api/v1/npmpackages/{key}", "GET api/v1/projectmodeltemplates",
+            "GET api/v1/projectmodeltemplates/{key}", "GET api/v1/projects",
             "GET api/v1/projects/{key}", "GET api/v1/projecttemplates",
             "GET api/v1/projecttemplates/{key}", "GET api/v1/reactapptemplates", "GET api/v1/reactapptemplates/{key}",
             "GET api/v1/runtimes", "GET api/v1/runtimes/{key}", "GET api/v1/servers", "GET api/v1/servers/{key}",
@@ -45,7 +47,8 @@ public sealed class SupportToolsServerApiDependencyInjectionTests
             "POST api/v1/git/syncupeditorconfigfiletypes/{merge?}",
             "POST api/v1/git/syncupgitignorefiletypes/{merge?}", "POST api/v1/git/updategitignorefiletype/{key}",
             "POST api/v1/git/updategitrepo/{key}", "POST api/v1/git/uploadgitrepos",
-            "POST api/v1/npmpackages/update/{key}", "POST api/v1/projects/update/{key}",
+            "POST api/v1/npmpackages/update/{key}", "POST api/v1/projectmodeltemplates/update/{key}",
+            "POST api/v1/projects/update/{key}",
             "POST api/v1/projecttemplates/update/{key}",
             "POST api/v1/reactapptemplates/update/{key}", "POST api/v1/runtimes/update/{key}",
             "POST api/v1/servers/update/{key}", "POST api/v1/settings/global/update",
@@ -69,12 +72,12 @@ public sealed class SupportToolsServerApiDependencyInjectionTests
         logger.Verify(l => l.Information("{MethodName} Started", "UseRuntimesEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseNpmPackagesEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseReactAppTemplatesEndpoints"), Times.Once);
+        logger.Verify(l => l.Information("{MethodName} Started", "UseProjectModelTemplatesEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseDotnetToolsEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseSmartSchemasEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseFileStoragesEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseApiClientsEndpoints"), Times.Once);
-        logger.Verify(l => l.Information("{MethodName} Started", "UseDatabaseServerConnectionsEndpoints"),
-            Times.Once);
+        logger.Verify(l => l.Information("{MethodName} Started", "UseDatabaseServerConnectionsEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseServersEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseGlobalSettingsEndpoints"), Times.Once);
         logger.Verify(l => l.Information("{MethodName} Started", "UseProjectCreatorSettingsEndpoints"), Times.Once);

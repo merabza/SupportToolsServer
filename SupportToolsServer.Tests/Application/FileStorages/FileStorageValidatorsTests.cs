@@ -40,8 +40,8 @@ public sealed class FileStorageValidatorsTests
     [Fact]
     public void ModelValidator_AcceptsTheMaximumLengths()
     {
-        Assert.True(Validate(TestData.FileStorageModel(new string('n', 100), new string('p', 260),
-            new string('u', 128), new string('s', 256))).IsValid);
+        Assert.True(Validate(TestData.FileStorageModel(new string('n', 100), new string('p', 260), new string('u', 128),
+            new string('s', 256))).IsValid);
     }
 
     [Theory]
@@ -86,8 +86,7 @@ public sealed class FileStorageValidatorsTests
         ValidationResult result = Validate(TestData.FileStorageModel("Exchange", password: password));
 
         AssertSingleError(result, "ValueTooLong", "Exchange.Password Is Longer Than 256 Characters");
-        Assert.DoesNotContain(TestData.MadeUpPassword, result.Errors[0].ErrorMessage,
-            StringComparison.Ordinal);
+        Assert.DoesNotContain(TestData.MadeUpPassword, result.Errors[0].ErrorMessage, StringComparison.Ordinal);
     }
 
     //Without a name the messages of the other values cannot name the file storage
@@ -115,7 +114,8 @@ public sealed class FileStorageValidatorsTests
         Assert.True(validator.Validate(new UpdateFileStorageCommand(TestData.FileStorageModel("Exchange", version: 3)))
             .IsValid);
         AssertSingleError(
-            validator.Validate(new UpdateFileStorageCommand(TestData.FileStorageModel("Exchange",
-                new string('p', 261)))), "ValueTooLong", "Exchange.FileStoragePath Is Longer Than 260 Characters");
+            validator.Validate(
+                new UpdateFileStorageCommand(TestData.FileStorageModel("Exchange", new string('p', 261)))),
+            "ValueTooLong", "Exchange.FileStoragePath Is Longer Than 260 Characters");
     }
 }

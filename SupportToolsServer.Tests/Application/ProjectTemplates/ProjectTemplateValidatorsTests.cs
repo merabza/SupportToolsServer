@@ -45,8 +45,7 @@ public sealed class ProjectTemplateValidatorsTests
     [Fact]
     public void ModelValidator_AcceptsTheMaximumLengths()
     {
-        StsProjectTemplateDataModel model =
-            TestData.ProjectTemplateModel(new string('n', 100), new string('r', 50));
+        StsProjectTemplateDataModel model = TestData.ProjectTemplateModel(new string('n', 100), new string('r', 50));
         model.SupportProjectType = new string('s', 50);
         model.TestProjectName = new string('t', 100);
         model.TestProjectShortName = new string('h', 100);
@@ -89,8 +88,7 @@ public sealed class ProjectTemplateValidatorsTests
     public void ModelValidator_RejectsALongerValueNamingTheTemplate(string propertyName, int maxLength)
     {
         StsProjectTemplateDataModel model = TestData.ProjectTemplateModel("Console");
-        typeof(StsProjectTemplateDataModel).GetProperty(propertyName)!.SetValue(model,
-            new string('x', maxLength + 1));
+        typeof(StsProjectTemplateDataModel).GetProperty(propertyName)!.SetValue(model, new string('x', maxLength + 1));
 
         AssertSingleError(Validate(model), "ValueTooLong",
             $"Console.{propertyName} Is Longer Than {maxLength} Characters");

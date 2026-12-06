@@ -62,7 +62,6 @@ public sealed class GetProjectByNameQueryHandler : IQueryHandler<GetProjectByNam
 
         return project.ToContractModel(await ProjectReferenceNames.Read(_editorConfigFileTypeRepository,
             _databaseServerConnectionRepository, _smartSchemaRepository, _fileStorageRepository, _gitRepoRepository,
-            _npmPackageRepository, _serverRepository, _environmentRepository, _apiClientRepository,
-            cancellationToken));
+            _npmPackageRepository, _serverRepository, _environmentRepository, _apiClientRepository, cancellationToken));
     }
 }

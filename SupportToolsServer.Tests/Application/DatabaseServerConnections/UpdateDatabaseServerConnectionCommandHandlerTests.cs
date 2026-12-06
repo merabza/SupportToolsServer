@@ -170,8 +170,7 @@ public sealed class UpdateDatabaseServerConnectionCommandHandlerTests
     {
         GivenStored("Pc1.Sql", TestData.NewDatabaseServerConnection("Pc1.Sql", version: 3));
 
-        Result<int> result =
-            await Handle(TestData.DatabaseServerConnectionModel("Pc1.Sql", version: expectedVersion));
+        Result<int> result = await Handle(TestData.DatabaseServerConnectionModel("Pc1.Sql", version: expectedVersion));
 
         Assert.Equal("ConcurrencyConflict", result.Error.Code);
         Assert.Equal($"DatabaseServerConnection Pc1.Sql Version Conflict: Expected {expectedVersion}, Actual 3",

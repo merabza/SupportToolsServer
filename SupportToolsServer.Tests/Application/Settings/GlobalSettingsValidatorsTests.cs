@@ -25,8 +25,8 @@ public sealed class GlobalSettingsValidatorsTests
     [Fact]
     public void ModelValidator_AcceptsSettingsWithEveryValue()
     {
-        Assert.True(Validate(TestData.GlobalSettingsModel("Exchange", "Reduce", "Keep", "Bagetter", "Backups",
-            "Reduce", "Keep", 3)).IsValid);
+        Assert.True(Validate(TestData.GlobalSettingsModel("Exchange", "Reduce", "Keep", "Bagetter", "Backups", "Reduce",
+            "Keep", 3)).IsValid);
     }
 
     //The client model allows every value to be missing; it stores empty strings as well
@@ -95,8 +95,7 @@ public sealed class GlobalSettingsValidatorsTests
     public void ModelValidator_RejectsALongerValue(string propertyName, int maxLength)
     {
         StsGlobalSettingsDataModel model = TestData.GlobalSettingsModel();
-        typeof(StsGlobalSettingsDataModel).GetProperty(propertyName)!.SetValue(model,
-            new string('x', maxLength + 1));
+        typeof(StsGlobalSettingsDataModel).GetProperty(propertyName)!.SetValue(model, new string('x', maxLength + 1));
 
         AssertSingleError(Validate(model), "ValueTooLong", $"{propertyName} Is Longer Than {maxLength} Characters");
     }

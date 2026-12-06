@@ -16,9 +16,8 @@ public sealed class FileStorageModelValidator : AbstractValidator<StsFileStorage
         RuleFor(x => x.Name).RequiredWithMaxLength(_ => nameof(StsFileStorageDataModel.Name),
             FileStorage.NameMaxLength);
 
-        RuleFor(x => x.FileStoragePath)
-            .OptionalWithMaxLength(x => ValueName(x, nameof(StsFileStorageDataModel.FileStoragePath)),
-                FileStorage.FileStoragePathMaxLength);
+        RuleFor(x => x.FileStoragePath).OptionalWithMaxLength(
+            x => ValueName(x, nameof(StsFileStorageDataModel.FileStoragePath)), FileStorage.FileStoragePathMaxLength);
 
         RuleFor(x => x.UserName).OptionalWithMaxLength(x => ValueName(x, nameof(StsFileStorageDataModel.UserName)),
             FileStorage.UserNameMaxLength);

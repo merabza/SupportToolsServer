@@ -82,7 +82,8 @@ public sealed class DeleteApiClientCommandHandler : ICommandHandler<DeleteApiCli
     //შესამოწმებლად ("Project <სახელი> / <სერვერი>|<გარემო>")
     private async Task<List<string>> GetUsages(ApiClientId apiClientId, CancellationToken cancellationToken)
     {
-        List<DatabaseServerConnection> connections = await _databaseServerConnectionRepository.GetAll(cancellationToken);
+        List<DatabaseServerConnection>
+            connections = await _databaseServerConnectionRepository.GetAll(cancellationToken);
         List<Server> servers = await _serverRepository.GetAll(cancellationToken);
         GlobalSettings? globalSettings = await _globalSettingsRepository.Get(cancellationToken);
         List<Project> projects = await _projectRepository.GetAll(cancellationToken);

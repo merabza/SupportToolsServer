@@ -255,13 +255,15 @@ public sealed class GitReposEndpointsTests
     [Fact]
     public async Task GetGitRemoteHeads_AsksForEveryGit_WhenNoNameIsGiven()
     {
-        var handler = HandlerMocks.Query<GetGitRemoteHeadsQuery, List<StsGitRemoteHeadDataModel>>(
-            new List<StsGitRemoteHeadDataModel>());
+        var handler =
+            HandlerMocks.Query<GetGitRemoteHeadsQuery, List<StsGitRemoteHeadDataModel>>(
+                new List<StsGitRemoteHeadDataModel>());
 
         await GitReposEndpoints.GetGitRemoteHeads(null, handler.Object);
 
-        handler.Verify(h => h.Handle(It.Is<GetGitRemoteHeadsQuery>(q => q.GitNames.Count == 0),
-            It.IsAny<CancellationToken>()), Times.Once);
+        handler.Verify(
+            h => h.Handle(It.Is<GetGitRemoteHeadsQuery>(q => q.GitNames.Count == 0), It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]
@@ -327,9 +329,10 @@ public sealed class GitReposEndpointsTests
             await GitReposEndpoints.GetGitProjects(HandlerMocks
                 .Query<GetGitProjectsQuery, List<StsGitProjectDataModel>>(
                     Result.Failure<List<StsGitProjectDataModel>>(DbFailure)).Object);
-            await GitReposEndpoints.GetGitRemoteHeads(null, HandlerMocks
-                .Query<GetGitRemoteHeadsQuery, List<StsGitRemoteHeadDataModel>>(
-                    Result.Failure<List<StsGitRemoteHeadDataModel>>(DbFailure)).Object);
+            await GitReposEndpoints.GetGitRemoteHeads(null,
+                HandlerMocks
+                    .Query<GetGitRemoteHeadsQuery, List<StsGitRemoteHeadDataModel>>(
+                        Result.Failure<List<StsGitRemoteHeadDataModel>>(DbFailure)).Object);
             await GitReposEndpoints.NotifyGitPushed("RepoA",
                 HandlerMocks.Command<NotifyGitPushedCommand>(DbFailure).Object);
         }

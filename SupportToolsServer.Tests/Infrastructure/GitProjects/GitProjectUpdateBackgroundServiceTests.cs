@@ -18,6 +18,9 @@ public sealed class GitProjectUpdateBackgroundServiceTests : IAsyncDisposable
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(10);
 
+    //One id per name, so that a command made again for a name equals the handled one
+    private static readonly ConcurrentDictionary<string, GitRepoId> GitRepoIds = new();
+
     private readonly CollectingLogger<GitProjectUpdateBackgroundService> _logger = new();
     private readonly ServiceProvider _provider;
     private readonly GitProjectUpdateQueue _queue = new();
@@ -40,9 +43,6 @@ public sealed class GitProjectUpdateBackgroundServiceTests : IAsyncDisposable
         _recorder.Dispose();
         await _provider.DisposeAsync();
     }
-
-    //One id per name, so that a command made again for a name equals the handled one
-    private static readonly ConcurrentDictionary<string, GitRepoId> GitRepoIds = new();
 
     private static UpdateGitProjectCommand Command(string name)
     {

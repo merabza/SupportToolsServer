@@ -20,8 +20,7 @@ public sealed class GetGitRemoteHeadsQueryHandler : IQueryHandler<GetGitRemoteHe
     private readonly IGitRemoteHeadsCache _gitRemoteHeadsCache;
     private readonly IGitRepoRepository _gitRepoRepository;
 
-    public GetGitRemoteHeadsQueryHandler(IGitRepoRepository gitRepoRepository,
-        IGitRemoteHeadsCache gitRemoteHeadsCache)
+    public GetGitRemoteHeadsQueryHandler(IGitRepoRepository gitRepoRepository, IGitRemoteHeadsCache gitRemoteHeadsCache)
     {
         _gitRepoRepository = gitRepoRepository;
         _gitRemoteHeadsCache = gitRemoteHeadsCache;
@@ -31,9 +30,12 @@ public sealed class GetGitRemoteHeadsQueryHandler : IQueryHandler<GetGitRemoteHe
         CancellationToken cancellationToken)
     {
         var gitNames = new HashSet<string>(query.GitNames, StringComparer.OrdinalIgnoreCase);
-        List<GitRepo> gitRepos = [.. (await _gitRepoRepository.GetAll(cancellationToken))
+        List<GitRepo> gitRepos =
+        [
+            .. (await _gitRepoRepository.GetAll(cancellationToken))
             .Where(x => gitNames.Count == 0 || gitNames.Contains(x.Name))
-            .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)];
+            .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+        ];
         return await _gitRemoteHeadsCache.GetHeads(gitRepos, cancellationToken);
     }
 }

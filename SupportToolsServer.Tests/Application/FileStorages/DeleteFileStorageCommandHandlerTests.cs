@@ -51,14 +51,10 @@ public sealed class DeleteFileStorageCommandHandlerTests
     public async Task Handle_ReturnsRecordIsInUseWithTheServerInfosThatUseTheFileStorage()
     {
         _fileStorages.Setup(r => r.GetByName("Exchange", It.IsAny<CancellationToken>())).ReturnsAsync(_fileStorage);
-        _projectList.AddRange(
-            TestData.NewProject("AppB",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(_dl360, _prod, null, null,
-                        TestData.NewDatabaseParameters(fileStorage: _fileStorage))
-                ]),
-            TestData.NewProject("AppA", serverInfos: [TestData.NewServerInfo(_dl360, _prod)]));
+        _projectList.AddRange(TestData.NewProject("AppB", serverInfos:
+        [
+            TestData.NewServerInfo(_dl360, _prod, null, null, TestData.NewDatabaseParameters(fileStorage: _fileStorage))
+        ]), TestData.NewProject("AppA", serverInfos: [TestData.NewServerInfo(_dl360, _prod)]));
 
         Result result = await Handle("Exchange", 3);
 

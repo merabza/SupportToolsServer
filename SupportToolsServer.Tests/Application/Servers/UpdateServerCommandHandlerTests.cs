@@ -135,28 +135,26 @@ public sealed class UpdateServerCommandHandlerTests
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
         Assert.Equal(ErrorType.NotFound, result.Error.Type);
-        Assert.Equal("Referenced ApiClient Records Not Found: Pc9.WebAgent, Pc9.Installer; " +
-                     "Referenced Runtime Records Not Found: osx-arm64", result.Error.Description);
+        Assert.Equal(
+            "Referenced ApiClient Records Not Found: Pc9.WebAgent, Pc9.Installer; " +
+            "Referenced Runtime Records Not Found: osx-arm64", result.Error.Description);
         VerifyNothingSaved();
     }
 
     //A missing web agent named in both fields is named once
     [Theory]
-    [InlineData("Pc9.WebAgent", "Dl360.Installer", "linux-x64",
-        "Referenced ApiClient Records Not Found: Pc9.WebAgent")]
+    [InlineData("Pc9.WebAgent", "Dl360.Installer", "linux-x64", "Referenced ApiClient Records Not Found: Pc9.WebAgent")]
     [InlineData("Dl360.WebAgent", "Pc9.Installer", "linux-x64",
         "Referenced ApiClient Records Not Found: Pc9.Installer")]
     [InlineData("Pc9.WebAgent", "Pc9.WebAgent", null, "Referenced ApiClient Records Not Found: Pc9.WebAgent")]
-    [InlineData("Dl360.WebAgent", "Dl360.Installer", "osx-arm64",
-        "Referenced Runtime Records Not Found: osx-arm64")]
+    [InlineData("Dl360.WebAgent", "Dl360.Installer", "osx-arm64", "Referenced Runtime Records Not Found: osx-arm64")]
     [InlineData(null, null, "osx-arm64", "Referenced Runtime Records Not Found: osx-arm64")]
     public async Task Handle_ReturnsReferencedRecordsNotFound_NamingOnlyTheMissingRecords(string? webAgentName,
         string? webAgentInstallerName, string? runtime, string description)
     {
         GivenStored("dl360", null);
 
-        Result<int> result =
-            await Handle(TestData.ServerModel("dl360", webAgentName, webAgentInstallerName, runtime));
+        Result<int> result = await Handle(TestData.ServerModel("dl360", webAgentName, webAgentInstallerName, runtime));
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
         Assert.Equal(description, result.Error.Description);
@@ -266,8 +264,8 @@ public sealed class UpdateServerCommandHandlerTests
     [Fact]
     public async Task Handle_ReturnsConcurrencyConflict_WhenTheSameNameIsCreatedBeforeTheSave()
     {
-        _servers.SetupSequence(r => r.GetByName("dl360", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Server?)null).ReturnsAsync(TestData.NewServer("dl360"));
+        _servers.SetupSequence(r => r.GetByName("dl360", It.IsAny<CancellationToken>())).ReturnsAsync((Server?)null)
+            .ReturnsAsync(TestData.NewServer("dl360"));
         _unitOfWork.Setup(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new DbUpdateException("unique index"));
 

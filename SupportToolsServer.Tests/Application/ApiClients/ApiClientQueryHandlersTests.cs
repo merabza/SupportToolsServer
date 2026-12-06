@@ -77,8 +77,8 @@ public sealed class ApiClientQueryHandlersTests
     [Fact]
     public void ToContractModel_CopiesEveryField()
     {
-        StsApiClientDataModel model =
-            TestData.NewApiClient("Pc1.WebAgent", "https://pc1.example.com/api/v1/", "key-a", 7).ToContractModel();
+        StsApiClientDataModel model = TestData
+            .NewApiClient("Pc1.WebAgent", "https://pc1.example.com/api/v1/", "key-a", 7).ToContractModel();
 
         Assert.Equal("Pc1.WebAgent", model.Name);
         Assert.Equal("https://pc1.example.com/api/v1/", model.Server);

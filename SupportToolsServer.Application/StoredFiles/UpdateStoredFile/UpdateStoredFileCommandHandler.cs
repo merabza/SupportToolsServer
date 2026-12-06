@@ -53,8 +53,8 @@ public sealed class UpdateStoredFileCommandHandler : ICommandHandler<UpdateStore
         }
 
         Result saveResult = await RecordVersions.SaveChanges(_unitOfWork, StoredFileContractMapper.EntityName,
-            model.Path, model.Version,
-            async ct => (await _storedFileRepository.GetByPath(model.Path, ct))?.Version, cancellationToken);
+            model.Path, model.Version, async ct => (await _storedFileRepository.GetByPath(model.Path, ct))?.Version,
+            cancellationToken);
         if (saveResult.IsFailure)
         {
             return saveResult.Error;

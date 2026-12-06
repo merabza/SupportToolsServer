@@ -37,8 +37,8 @@ public sealed class DeleteServerCommandHandlerTests
 
     private Task<Result> Handle(string name, int? version, CancellationToken cancellationToken = default)
     {
-        var handler = new DeleteServerCommandHandler(_servers.Object, _projectCreatorSettings.Object,
-            _projects.Object, _environments.Object, _unitOfWork.Object);
+        var handler = new DeleteServerCommandHandler(_servers.Object, _projectCreatorSettings.Object, _projects.Object,
+            _environments.Object, _unitOfWork.Object);
         return handler.Handle(new DeleteServerCommand(name, version), cancellationToken);
     }
 

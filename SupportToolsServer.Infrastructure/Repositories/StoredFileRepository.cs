@@ -33,8 +33,8 @@ public sealed class StoredFileRepository : IStoredFileRepository
     {
         var paths = await _dbContext.StoredFiles.AsNoTracking().Select(x => new { x.Id, x.Path })
             .ToListAsync(cancellationToken);
-        StoredFileId? id = paths
-            .SingleOrDefault(x => string.Equals(x.Path, path, StringComparison.OrdinalIgnoreCase))?.Id;
+        StoredFileId? id = paths.SingleOrDefault(x => string.Equals(x.Path, path, StringComparison.OrdinalIgnoreCase))
+            ?.Id;
         if (id is null)
         {
             return null;

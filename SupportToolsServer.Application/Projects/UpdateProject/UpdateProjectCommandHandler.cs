@@ -82,9 +82,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
         EditorConfigFileType? editorConfigFileType = await references.Find(model.EditorConfigPatternName,
             EditorConfigFileTypeContractMapper.EntityName, _editorConfigFileTypeRepository.GetByName,
             cancellationToken);
-        DatabaseParameters? devDatabaseParameters = await references.FindDatabaseParameters(
-            model.DevDatabaseParameters, _databaseServerConnectionRepository, _smartSchemaRepository,
-            _fileStorageRepository, cancellationToken);
+        DatabaseParameters? devDatabaseParameters = await references.FindDatabaseParameters(model.DevDatabaseParameters,
+            _databaseServerConnectionRepository, _smartSchemaRepository, _fileStorageRepository, cancellationToken);
         DatabaseParameters? prodCopyDatabaseParameters = await references.FindDatabaseParameters(
             model.ProdCopyDatabaseParameters, _databaseServerConnectionRepository, _smartSchemaRepository,
             _fileStorageRepository, cancellationToken);
@@ -113,9 +112,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
         {
             project = Project.Create(model.Name, model.ProjectType, model.ProjectGroupName, model.ProjectDescription,
                 model.MajorVersion, model.MinorVersion, model.UseAlternativeWebAgent, model.UseLocalPackages,
-                model.UsesDatabase, editorConfigFileType?.Id,
-                model.MainProjectName, model.ApiContractsProjectName, model.SpaProjectName, model.DbContextName,
-                model.ProgramArchiveDateMask, model.ProgramArchiveExtension,
+                model.UsesDatabase, editorConfigFileType?.Id, model.MainProjectName, model.ApiContractsProjectName,
+                model.SpaProjectName, model.DbContextName, model.ProgramArchiveDateMask, model.ProgramArchiveExtension,
                 model.ParametersFileDateMask, model.ParametersFileExtension, model.ProjectFolderName,
                 model.SolutionFileName, model.ProjectSecurityFolderPath, model.MigrationStartupProjectFilePath,
                 model.MigrationProjectFilePath, model.DataSeederRulesByTableStartupProjectFilePath,
@@ -129,9 +127,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
         {
             stored.Update(model.Name, model.ProjectType, model.ProjectGroupName, model.ProjectDescription,
                 model.MajorVersion, model.MinorVersion, model.UseAlternativeWebAgent, model.UseLocalPackages,
-                model.UsesDatabase, editorConfigFileType?.Id,
-                model.MainProjectName, model.ApiContractsProjectName, model.SpaProjectName, model.DbContextName,
-                model.ProgramArchiveDateMask, model.ProgramArchiveExtension,
+                model.UsesDatabase, editorConfigFileType?.Id, model.MainProjectName, model.ApiContractsProjectName,
+                model.SpaProjectName, model.DbContextName, model.ProgramArchiveDateMask, model.ProgramArchiveExtension,
                 model.ParametersFileDateMask, model.ParametersFileExtension, model.ProjectFolderName,
                 model.SolutionFileName, model.ProjectSecurityFolderPath, model.MigrationStartupProjectFilePath,
                 model.MigrationProjectFilePath, model.DataSeederRulesByTableStartupProjectFilePath,
@@ -145,8 +142,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
 
         //შენახვის ჩავარდნისას ვერსია თავიდან თვალყურის დევნების გარეშე იკითხება, რომ ბაზის მნიშვნელობა მივიღოთ და არა
         //ამ მოთხოვნის მიერ შეცვლილი პროექტისა
-        Result saveResult = await RecordVersions.SaveChanges(_unitOfWork, ProjectContractMapper.EntityName,
-            model.Name, model.Version, async ct => (await _projectRepository.GetByName(model.Name, ct))?.Version,
+        Result saveResult = await RecordVersions.SaveChanges(_unitOfWork, ProjectContractMapper.EntityName, model.Name,
+            model.Version, async ct => (await _projectRepository.GetByName(model.Name, ct))?.Version,
             cancellationToken);
         if (saveResult.IsFailure)
         {
@@ -182,8 +179,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
     }
 
     //npm პაკეტები ერთხელ იკითხება (თუ პროექტს ისინი აქვს) და სახელით რეგისტრის გარეშე ედრება
-    private async Task<List<ProjectNpmPackage>> FindNpmPackages(StsProjectDataModel model,
-        ReferencedRecords references, CancellationToken cancellationToken)
+    private async Task<List<ProjectNpmPackage>> FindNpmPackages(StsProjectDataModel model, ReferencedRecords references,
+        CancellationToken cancellationToken)
     {
         List<ProjectNpmPackage> npmPackages = [];
         if (model.FrontNpmPackageNames.Count == 0)
@@ -231,8 +228,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
             ApiClient? webAgentForCheck = references.Find(serverInfoModel.WebAgentNameForCheck,
                 ApiClientContractMapper.EntityName, x => allApiClients.Find(y => SameName(y.Name, x)));
             DatabaseParameters? currentDatabaseParameters = await references.FindDatabaseParameters(
-                serverInfoModel.CurrentDatabaseParameters, _databaseServerConnectionRepository,
-                _smartSchemaRepository, _fileStorageRepository, cancellationToken);
+                serverInfoModel.CurrentDatabaseParameters, _databaseServerConnectionRepository, _smartSchemaRepository,
+                _fileStorageRepository, cancellationToken);
             DatabaseParameters? newDatabaseParameters = await references.FindDatabaseParameters(
                 serverInfoModel.NewDatabaseParameters, _databaseServerConnectionRepository, _smartSchemaRepository,
                 _fileStorageRepository, cancellationToken);

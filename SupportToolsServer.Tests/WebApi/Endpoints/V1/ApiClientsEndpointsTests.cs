@@ -119,8 +119,7 @@ public sealed class ApiClientsEndpointsTests
     {
         await AssertDebugTrace("Call GetApiClientsQueryHandler from GetApiClients",
             () => ApiClientsEndpoints.GetApiClients(HandlerMocks
-                .Query<GetApiClientsQuery, List<StsApiClientDataModel>>(new List<StsApiClientDataModel>())
-                .Object));
+                .Query<GetApiClientsQuery, List<StsApiClientDataModel>>(new List<StsApiClientDataModel>()).Object));
     }
 
     [Fact]
@@ -186,8 +185,8 @@ public sealed class ApiClientsEndpointsTests
     [Fact]
     public async Task UpdateApiClient_ReturnsConcurrencyConflictAsAProblem()
     {
-        Mock<ICommandHandler<UpdateApiClientCommand, int>> handler = UpdateHandler(Error.Conflict(
-            "ConcurrencyConflict", "ApiClient Pc1.WebAgent Version Conflict: Expected 2, Actual 3"));
+        Mock<ICommandHandler<UpdateApiClientCommand, int>> handler = UpdateHandler(Error.Conflict("ConcurrencyConflict",
+            "ApiClient Pc1.WebAgent Version Conflict: Expected 2, Actual 3"));
 
         Results<Ok<int>, ProblemHttpResult> result = await ApiClientsEndpoints.UpdateApiClient("Pc1.WebAgent",
             TestData.ApiClientModel("Pc1.WebAgent", version: 2), handler.Object);
@@ -298,11 +297,11 @@ public sealed class ApiClientsEndpointsTests
         await ApiClientsEndpoints.DeleteApiClient(key, 1, delete.Object);
 
         get.Verify(
-            h => h.Handle(It.Is<GetApiClientByNameQuery>(q => q.Name == "Pc1/WebAgent"),
-                It.IsAny<CancellationToken>()), Times.Once);
+            h => h.Handle(It.Is<GetApiClientByNameQuery>(q => q.Name == "Pc1/WebAgent"), It.IsAny<CancellationToken>()),
+            Times.Once);
         Assert.Equal("Pc1/WebAgent", body.Name);
         delete.Verify(
-            h => h.Handle(It.Is<DeleteApiClientCommand>(c => c.Name == "Pc1/WebAgent"),
-                It.IsAny<CancellationToken>()), Times.Once);
+            h => h.Handle(It.Is<DeleteApiClientCommand>(c => c.Name == "Pc1/WebAgent"), It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 }

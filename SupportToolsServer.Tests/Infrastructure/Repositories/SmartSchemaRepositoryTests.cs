@@ -53,8 +53,8 @@ public sealed class SmartSchemaRepositoryTests : IAsyncLifetime
     private async Task<List<string>> StoredDetailRows()
     {
         await using SupportToolsServerDbContext check = _database.NewContext();
-        return await check.Set<SmartSchemaDetail>().AsNoTracking()
-            .OrderBy(x => x.PeriodType).Select(x => x.PeriodType + "=" + x.PreserveCount).ToListAsync();
+        return await check.Set<SmartSchemaDetail>().AsNoTracking().OrderBy(x => x.PeriodType)
+            .Select(x => x.PeriodType + "=" + x.PreserveCount).ToListAsync();
     }
 
     private static List<string> DetailsOf(SmartSchema smartSchema)

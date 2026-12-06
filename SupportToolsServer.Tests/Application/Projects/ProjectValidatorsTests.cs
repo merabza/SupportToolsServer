@@ -25,7 +25,8 @@ public sealed class ProjectValidatorsTests
 
     private static StsProjectDataModel ModelWithReferences()
     {
-        return TestData.ProjectModel("AppA", "default", TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups"),
+        return TestData.ProjectModel("AppA", "default",
+            TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups"),
             TestData.DatabaseParametersModel("Pc1.Sql"), ["RepoA", "RepoB"], ["react", "@reduxjs/toolkit"]);
     }
 
@@ -293,8 +294,7 @@ public sealed class ProjectValidatorsTests
         Assert.Contains(result.Errors,
             e => e.ErrorCode == "ValuesNotUnique" && e.ErrorMessage == "AppA.Endpoints.Name Values Are Not Unique");
         Assert.Contains(result.Errors,
-            e => e.ErrorCode == "ValuesNotUnique" &&
-                 e.ErrorMessage == "AppA.RouteClasses.Name Values Are Not Unique");
+            e => e.ErrorCode == "ValuesNotUnique" && e.ErrorMessage == "AppA.RouteClasses.Name Values Are Not Unique");
     }
 
     [Theory]

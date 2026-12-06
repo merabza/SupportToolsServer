@@ -283,11 +283,11 @@ public sealed class FileStoragesEndpointsTests
         await FileStoragesEndpoints.DeleteFileStorage(key, 1, delete.Object);
 
         get.Verify(
-            h => h.Handle(It.Is<GetFileStorageByNameQuery>(q => q.Name == "Local/Bak"),
-                It.IsAny<CancellationToken>()), Times.Once);
+            h => h.Handle(It.Is<GetFileStorageByNameQuery>(q => q.Name == "Local/Bak"), It.IsAny<CancellationToken>()),
+            Times.Once);
         Assert.Equal("Local/Bak", body.Name);
         delete.Verify(
-            h => h.Handle(It.Is<DeleteFileStorageCommand>(c => c.Name == "Local/Bak"),
-                It.IsAny<CancellationToken>()), Times.Once);
+            h => h.Handle(It.Is<DeleteFileStorageCommand>(c => c.Name == "Local/Bak"), It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 }

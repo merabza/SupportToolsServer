@@ -64,8 +64,8 @@ public sealed class GlobalSettingsHandlersOnSqliteTests : IAsyncLifetime
         await using SupportToolsServerDbContext context = _database.NewContext();
         var handler = new DeleteFileStorageCommandHandler(new FileStorageRepository(context),
             new GlobalSettingsRepository(context), new ProjectCreatorSettingsRepository(context),
-            new ProjectRepository(context), new ServerRepository(context),
-            new DeploymentEnvironmentRepository(context), new SupportToolsServerUnitOfWork(context));
+            new ProjectRepository(context), new ServerRepository(context), new DeploymentEnvironmentRepository(context),
+            new SupportToolsServerUnitOfWork(context));
         return await handler.Handle(new DeleteFileStorageCommand(name, null), CancellationToken.None);
     }
 
@@ -74,8 +74,8 @@ public sealed class GlobalSettingsHandlersOnSqliteTests : IAsyncLifetime
         await using SupportToolsServerDbContext context = _database.NewContext();
         var handler = new DeleteSmartSchemaCommandHandler(new SmartSchemaRepository(context),
             new GlobalSettingsRepository(context), new ProjectCreatorSettingsRepository(context),
-            new ProjectRepository(context), new ServerRepository(context),
-            new DeploymentEnvironmentRepository(context), new SupportToolsServerUnitOfWork(context));
+            new ProjectRepository(context), new ServerRepository(context), new DeploymentEnvironmentRepository(context),
+            new SupportToolsServerUnitOfWork(context));
         return await handler.Handle(new DeleteSmartSchemaCommand(name, null), CancellationToken.None);
     }
 
@@ -116,13 +116,15 @@ public sealed class GlobalSettingsHandlersOnSqliteTests : IAsyncLifetime
     [Fact]
     public async Task Upsert_CreatesTheSingletonAndUpdatesItWithTheVersionsItReturns()
     {
-        Assert.Equal(1, (await Upsert(TestData.GlobalSettingsModel("EXCHANGE", "reduce", "Keep", "BAGETTER",
-            "Backups", "Keep", "Reduce"))).Value);
+        Assert.Equal(1,
+            (await Upsert(TestData.GlobalSettingsModel("EXCHANGE", "reduce", "Keep", "BAGETTER", "Backups", "Keep",
+                "Reduce"))).Value);
         StsGlobalSettingsDataModel update = TestData.GlobalSettingsModel("Backups", version: 1);
         update.ServiceDescriptionSignature = "new";
         Assert.Equal(2, (await Upsert(update)).Value);
-        Assert.Equal(3, (await Upsert(TestData.GlobalSettingsModel("Exchange", "Reduce", "Keep", "Bagetter",
-            "Backups", "Keep", "Reduce", 2))).Value);
+        Assert.Equal(3,
+            (await Upsert(TestData.GlobalSettingsModel("Exchange", "Reduce", "Keep", "Bagetter", "Backups", "Keep",
+                "Reduce", 2))).Value);
 
         GlobalSettings stored = Assert.Single(await Stored());
         Assert.Equal(GlobalSettingsId.Singleton, stored.Id);
@@ -199,13 +201,14 @@ public sealed class GlobalSettingsHandlersOnSqliteTests : IAsyncLifetime
     [Fact]
     public async Task Upsert_ReturnsReferencedRecordsNotFoundWithEveryMissingName()
     {
-        Result<int> result = await Upsert(TestData.GlobalSettingsModel("Missing", "Reduce", "Hourly",
-            "Pc9.Packages", localSmartSchemaName: "Weekly"));
+        Result<int> result = await Upsert(TestData.GlobalSettingsModel("Missing", "Reduce", "Hourly", "Pc9.Packages",
+            localSmartSchemaName: "Weekly"));
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
-        Assert.Equal("Referenced FileStorage Records Not Found: Missing; " +
-                     "Referenced SmartSchema Records Not Found: Hourly, Weekly; " +
-                     "Referenced ApiClient Records Not Found: Pc9.Packages", result.Error.Description);
+        Assert.Equal(
+            "Referenced FileStorage Records Not Found: Missing; " +
+            "Referenced SmartSchema Records Not Found: Hourly, Weekly; " +
+            "Referenced ApiClient Records Not Found: Pc9.Packages", result.Error.Description);
         Assert.Empty(await Stored());
     }
 

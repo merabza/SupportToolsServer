@@ -14,10 +14,11 @@ namespace SupportToolsServer.Tests.Application.ReactAppTemplates;
 
 public sealed class DeleteReactAppTemplateCommandHandlerTests
 {
+    private readonly Mock<IProjectTemplateRepository> _projectTemplates = new();
+
     private readonly ReactAppTemplate _reactAppTemplate =
         TestData.NewReactAppTemplate("ReduxApp", "redux-typescript", 3);
 
-    private readonly Mock<IProjectTemplateRepository> _projectTemplates = new();
     private readonly Mock<IReactAppTemplateRepository> _reactAppTemplates = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
 

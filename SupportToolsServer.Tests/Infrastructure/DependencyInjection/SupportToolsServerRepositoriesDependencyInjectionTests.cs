@@ -14,6 +14,7 @@ using SupportToolsServerCore.Domain.GitIgnoreFileTypes;
 using SupportToolsServerCore.Domain.GitRepoProjects;
 using SupportToolsServerCore.Domain.GitRepos;
 using SupportToolsServerCore.Domain.NpmPackages;
+using SupportToolsServerCore.Domain.ProjectModelTemplates;
 using SupportToolsServerCore.Domain.Projects;
 using SupportToolsServerCore.Domain.ProjectTemplates;
 using SupportToolsServerCore.Domain.ReactAppTemplates;
@@ -60,6 +61,10 @@ public sealed class SupportToolsServerRepositoriesDependencyInjectionTests
             d => d.ServiceType == typeof(IReactAppTemplateRepository) &&
                  d.ImplementationType == typeof(ReactAppTemplateRepository) && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services,
+            d => d.ServiceType == typeof(IProjectModelTemplateRepository) &&
+                 d.ImplementationType == typeof(ProjectModelTemplateRepository) &&
+                 d.Lifetime == ServiceLifetime.Scoped);
+        Assert.Contains(services,
             d => d.ServiceType == typeof(IDotnetToolRepository) &&
                  d.ImplementationType == typeof(DotnetToolRepository) && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services,
@@ -69,8 +74,8 @@ public sealed class SupportToolsServerRepositoriesDependencyInjectionTests
             d => d.ServiceType == typeof(IFileStorageRepository) &&
                  d.ImplementationType == typeof(FileStorageRepository) && d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services,
-            d => d.ServiceType == typeof(IApiClientRepository) &&
-                 d.ImplementationType == typeof(ApiClientRepository) && d.Lifetime == ServiceLifetime.Scoped);
+            d => d.ServiceType == typeof(IApiClientRepository) && d.ImplementationType == typeof(ApiClientRepository) &&
+                 d.Lifetime == ServiceLifetime.Scoped);
         Assert.Contains(services,
             d => d.ServiceType == typeof(IDatabaseServerConnectionRepository) &&
                  d.ImplementationType == typeof(DatabaseServerConnectionRepository) &&
@@ -122,8 +127,8 @@ public sealed class SupportToolsServerRepositoriesDependencyInjectionTests
 
         services.AddSupportToolsServerRepositories(null);
 
-        Assert.Same(clock.Object, Assert.Single(services, d => d.ServiceType == typeof(TimeProvider))
-            .ImplementationInstance);
+        Assert.Same(clock.Object,
+            Assert.Single(services, d => d.ServiceType == typeof(TimeProvider)).ImplementationInstance);
     }
 
     [Fact]

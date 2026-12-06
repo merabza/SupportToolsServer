@@ -155,8 +155,7 @@ public sealed class ServerInfoValidatorsTests
     public void ServerInfoValidator_RejectsALongerValueNamingTheServerInfo(string propertyName, int maxLength)
     {
         StsServerInfoDataModel serverInfo = ServerInfoWithEveryValue();
-        typeof(StsServerInfoDataModel).GetProperty(propertyName)!.SetValue(serverInfo,
-            new string('x', maxLength + 1));
+        typeof(StsServerInfoDataModel).GetProperty(propertyName)!.SetValue(serverInfo, new string('x', maxLength + 1));
 
         AssertSingleError(Validate(serverInfo), "ValueTooLong",
             $"ServerInfos.PAZISI|Prod.{propertyName} Is Longer Than {maxLength} Characters");
@@ -255,12 +254,11 @@ public sealed class ServerInfoValidatorsTests
     [Fact]
     public void ModelValidator_RejectsARepeatedServerAndEnvironmentNamingTheProject()
     {
-        StsProjectDataModel model = TestData.ProjectModel("AppA",
-            serverInfos:
-            [
-                TestData.ServerInfoModel("PAZISI", "Prod"), TestData.ServerInfoModel("dl360", "Prod"),
-                TestData.ServerInfoModel("pazisi", "PROD")
-            ]);
+        StsProjectDataModel model = TestData.ProjectModel("AppA", serverInfos:
+        [
+            TestData.ServerInfoModel("PAZISI", "Prod"), TestData.ServerInfoModel("dl360", "Prod"),
+            TestData.ServerInfoModel("pazisi", "PROD")
+        ]);
 
         AssertSingleError(Validate(model), "ValuesNotUnique",
             "AppA.ServerInfos.ServerName|EnvironmentName Values Are Not Unique");
@@ -270,12 +268,11 @@ public sealed class ServerInfoValidatorsTests
     [Fact]
     public void ModelValidator_AcceptsTheSameServerInOtherEnvironmentsAndTheSameEnvironmentOnOtherServers()
     {
-        StsProjectDataModel model = TestData.ProjectModel("AppA",
-            serverInfos:
-            [
-                TestData.ServerInfoModel("PAZISI", "Prod"), TestData.ServerInfoModel("PAZISI", "Test"),
-                TestData.ServerInfoModel("dl360", "Prod")
-            ]);
+        StsProjectDataModel model = TestData.ProjectModel("AppA", serverInfos:
+        [
+            TestData.ServerInfoModel("PAZISI", "Prod"), TestData.ServerInfoModel("PAZISI", "Test"),
+            TestData.ServerInfoModel("dl360", "Prod")
+        ]);
 
         Assert.True(Validate(model).IsValid);
     }

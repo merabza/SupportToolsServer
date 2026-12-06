@@ -91,8 +91,7 @@ public sealed class ProjectTemplatesEndpointsTests
     public async Task GetProjectTemplates_ReturnsTheListOfTheHandler()
     {
         List<StsProjectTemplateDataModel> projectTemplates = [TestData.ProjectTemplateModel("Console", version: 2)];
-        var handler = HandlerMocks.Query<GetProjectTemplatesQuery, List<StsProjectTemplateDataModel>>(
-            projectTemplates);
+        var handler = HandlerMocks.Query<GetProjectTemplatesQuery, List<StsProjectTemplateDataModel>>(projectTemplates);
         using var cancellation = new CancellationTokenSource();
 
         Results<Ok<List<StsProjectTemplateDataModel>>, ProblemHttpResult> result =
@@ -162,16 +161,16 @@ public sealed class ProjectTemplatesEndpointsTests
     {
         await AssertDebugTrace("Call GetProjectTemplateByNameQueryHandler for Console from GetProjectTemplateByName",
             () => ProjectTemplatesEndpoints.GetProjectTemplateByName("Console",
-                HandlerMocks.Query<GetProjectTemplateByNameQuery, StsProjectTemplateDataModel>(
-                    TestData.ProjectTemplateModel("Console")).Object));
+                HandlerMocks
+                    .Query<GetProjectTemplateByNameQuery, StsProjectTemplateDataModel>(
+                        TestData.ProjectTemplateModel("Console")).Object));
     }
 
     //The route key wins over the name of the body, as in updategitrepo
     [Fact]
     public async Task UpdateProjectTemplate_UpsertsTheBodyUnderTheRouteKeyAndReturnsTheNewVersion()
     {
-        StsProjectTemplateDataModel projectTemplate =
-            TestData.ProjectTemplateModel("Other", "redux-typescript", 3);
+        StsProjectTemplateDataModel projectTemplate = TestData.ProjectTemplateModel("Other", "redux-typescript", 3);
         Mock<ICommandHandler<UpdateProjectTemplateCommand, int>> handler = UpdateHandler(4);
         using var cancellation = new CancellationTokenSource();
 

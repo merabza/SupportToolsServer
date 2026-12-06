@@ -56,10 +56,12 @@ internal static class ProjectContractMapper
             AppSetEnKeysJsonFileName = project.AppSetEnKeysJsonFileName,
             PairedDbObjectsResultFileName = project.PairedDbObjectsResultFileName,
             KeyGuidPart = project.KeyGuidPart,
-            DevDatabaseParameters = project.DevDatabaseParameters?.ToContractModel(names.DatabaseServerConnections,
-                names.SmartSchemas, names.FileStorages),
-            ProdCopyDatabaseParameters = project.ProdCopyDatabaseParameters?.ToContractModel(
-                names.DatabaseServerConnections, names.SmartSchemas, names.FileStorages),
+            DevDatabaseParameters =
+                project.DevDatabaseParameters?.ToContractModel(names.DatabaseServerConnections, names.SmartSchemas,
+                    names.FileStorages),
+            ProdCopyDatabaseParameters =
+                project.ProdCopyDatabaseParameters?.ToContractModel(names.DatabaseServerConnections, names.SmartSchemas,
+                    names.FileStorages),
             GitProjectNames = Sorted(project.GitRepos.Select(x => names.GitRepos[x.GitRepoId])),
             FrontNpmPackageNames = Sorted(project.NpmPackages.Select(x => names.NpmPackages[x.NpmPackageId])),
             RedundantFileNames = Sorted(project.RedundantFiles.Select(x => x.FileName)),

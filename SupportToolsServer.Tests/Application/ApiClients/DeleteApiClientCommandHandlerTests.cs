@@ -105,17 +105,13 @@ public sealed class DeleteApiClientCommandHandlerTests
         _servers.Setup(r => r.GetAll(It.IsAny<CancellationToken>())).ReturnsAsync([pazisi, dl360]);
         _globalSettings.Setup(r => r.Get(It.IsAny<CancellationToken>()))
             .ReturnsAsync(TestData.NewGlobalSettings(localPackageManagerWebApiClient: _apiClient));
-        _projectList.AddRange(
-            TestData.NewProject("AppB",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(pazisi, _test, _apiClient), TestData.NewServerInfo(dl360, _prod, _apiClient)
-                ]),
-            TestData.NewProject("appA",
-                serverInfos:
-                [
-                    TestData.NewServerInfo(pazisi, _prod, _apiClient), TestData.NewServerInfo(dl360, _test)
-                ]));
+        _projectList.AddRange(TestData.NewProject("AppB", serverInfos:
+        [
+            TestData.NewServerInfo(pazisi, _test, _apiClient), TestData.NewServerInfo(dl360, _prod, _apiClient)
+        ]), TestData.NewProject("appA", serverInfos:
+        [
+            TestData.NewServerInfo(pazisi, _prod, _apiClient), TestData.NewServerInfo(dl360, _test)
+        ]));
 
         Result result = await Handle("Pc1.WebAgent", 3);
 
@@ -191,8 +187,9 @@ public sealed class DeleteApiClientCommandHandlerTests
         _apiClients.Setup(r => r.GetByName("Pc1.WebAgent", It.IsAny<CancellationToken>())).ReturnsAsync(_apiClient);
         _connections.Setup(r => r.GetAll(It.IsAny<CancellationToken>()))
             .ReturnsAsync([TestData.NewDatabaseServerConnection("Pc1.Sql", _apiClient)]);
-        _servers.Setup(r => r.GetAll(It.IsAny<CancellationToken>()))
-            .ReturnsAsync([TestData.NewServer("PAZISI", _apiClient), TestData.NewServer("archive", _apiClient)]);
+        _servers.Setup(r => r.GetAll(It.IsAny<CancellationToken>())).ReturnsAsync([
+            TestData.NewServer("PAZISI", _apiClient), TestData.NewServer("archive", _apiClient)
+        ]);
 
         Result result = await Handle("Pc1.WebAgent", 3);
 

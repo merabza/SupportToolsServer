@@ -54,8 +54,7 @@ public sealed class ProjectCreatorSettingsEndpointsTests
     [Fact]
     public async Task UseProjectCreatorSettingsEndpoints_MapsTheGetAndUpdateRoutes()
     {
-        (bool mapped, List<string> routes) =
-            await MappedRoutes.Of(app => app.UseProjectCreatorSettingsEndpoints(null));
+        (bool mapped, List<string> routes) = await MappedRoutes.Of(app => app.UseProjectCreatorSettingsEndpoints(null));
 
         Assert.True(mapped);
         Assert.Equal(["GET api/v1/settings/projectcreator", "POST api/v1/settings/projectcreator/update"], routes);
@@ -97,8 +96,7 @@ public sealed class ProjectCreatorSettingsEndpointsTests
         Results<Ok<StsProjectCreatorSettingsDataModel>, ProblemHttpResult> result =
             await ProjectCreatorSettingsEndpoints.GetProjectCreatorSettings(handler.Object, cancellation.Token);
 
-        Assert.Same(projectCreatorSettings,
-            Assert.IsType<Ok<StsProjectCreatorSettingsDataModel>>(result.Result).Value);
+        Assert.Same(projectCreatorSettings, Assert.IsType<Ok<StsProjectCreatorSettingsDataModel>>(result.Result).Value);
         handler.Verify(h => h.Handle(It.IsAny<GetProjectCreatorSettingsQuery>(), cancellation.Token), Times.Once);
     }
 
@@ -133,8 +131,8 @@ public sealed class ProjectCreatorSettingsEndpointsTests
         using var cancellation = new CancellationTokenSource();
 
         Results<Ok<int>, ProblemHttpResult> result =
-            await ProjectCreatorSettingsEndpoints.UpdateProjectCreatorSettings(projectCreatorSettings,
-                handler.Object, cancellation.Token);
+            await ProjectCreatorSettingsEndpoints.UpdateProjectCreatorSettings(projectCreatorSettings, handler.Object,
+                cancellation.Token);
 
         Assert.Equal(4, Assert.IsType<Ok<int>>(result.Result).Value);
         handler.Verify(
@@ -162,9 +160,8 @@ public sealed class ProjectCreatorSettingsEndpointsTests
     [Fact]
     public async Task UpdateProjectCreatorSettings_WritesTheHandlerItCallsToTheDebugTrace()
     {
-        await AssertDebugTrace(
-            "Call UpdateProjectCreatorSettingsCommandHandler from UpdateProjectCreatorSettings",
-            () => ProjectCreatorSettingsEndpoints.UpdateProjectCreatorSettings(
-                TestData.ProjectCreatorSettingsModel(), UpdateHandler(1).Object));
+        await AssertDebugTrace("Call UpdateProjectCreatorSettingsCommandHandler from UpdateProjectCreatorSettings",
+            () => ProjectCreatorSettingsEndpoints.UpdateProjectCreatorSettings(TestData.ProjectCreatorSettingsModel(),
+                UpdateHandler(1).Object));
     }
 }

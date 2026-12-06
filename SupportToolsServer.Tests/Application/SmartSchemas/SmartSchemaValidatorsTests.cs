@@ -24,8 +24,7 @@ public sealed class SmartSchemaValidatorsTests
     [Fact]
     public void ModelValidator_AcceptsASmartSchemaWithDetails()
     {
-        Assert.True(Validate(TestData.SmartSchemaModel("Reduce", 1, [("Year", 1), ("Month", 1), ("Day", 2)]))
-            .IsValid);
+        Assert.True(Validate(TestData.SmartSchemaModel("Reduce", 1, [("Year", 1), ("Month", 1), ("Day", 2)])).IsValid);
     }
 
     //A schema without details keeps only the last files
@@ -80,8 +79,8 @@ public sealed class SmartSchemaValidatorsTests
     [Fact]
     public void ModelValidator_RejectsALongerPeriodType()
     {
-        AssertSingleError(Validate(TestData.SmartSchemaModel("Reduce", 1, [(new string('p', 51), 1)])),
-            "ValueTooLong", "Details.PeriodType Is Longer Than 50 Characters");
+        AssertSingleError(Validate(TestData.SmartSchemaModel("Reduce", 1, [(new string('p', 51), 1)])), "ValueTooLong",
+            "Details.PeriodType Is Longer Than 50 Characters");
     }
 
     //The client looks a detail up by its period type, and the names match without case

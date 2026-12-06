@@ -47,10 +47,12 @@ internal static class ServerInfoContractMapper
             HtmlDeployFolder = serverInfo.HtmlDeployFolder,
             AllowToolsList =
                 [.. serverInfo.AllowedTools.Select(x => x.ToolName).Order(StringComparer.OrdinalIgnoreCase)],
-            CurrentDatabaseParameters = serverInfo.CurrentDatabaseParameters?.ToContractModel(
-                names.DatabaseServerConnections, names.SmartSchemas, names.FileStorages),
-            NewDatabaseParameters = serverInfo.NewDatabaseParameters?.ToContractModel(names.DatabaseServerConnections,
-                names.SmartSchemas, names.FileStorages)
+            CurrentDatabaseParameters =
+                serverInfo.CurrentDatabaseParameters?.ToContractModel(names.DatabaseServerConnections,
+                    names.SmartSchemas, names.FileStorages),
+            NewDatabaseParameters =
+                serverInfo.NewDatabaseParameters?.ToContractModel(names.DatabaseServerConnections,
+                    names.SmartSchemas, names.FileStorages)
         };
     }
 }

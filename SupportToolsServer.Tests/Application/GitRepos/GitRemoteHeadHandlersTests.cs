@@ -18,8 +18,8 @@ namespace SupportToolsServer.Tests.Application.GitRepos;
 
 public sealed class GitRemoteHeadHandlersTests
 {
-    private readonly Mock<IGitRemoteHeadsCache> _cache = new();
     private readonly GitIgnoreFileType _cSharp = TestData.NewGitIgnoreFileType("CSharp");
+    private readonly Mock<IGitRemoteHeadsCache> _cache = new();
     private readonly Mock<IGitRepoRepository> _gitRepos = new();
     private readonly Mock<IGitProjectUpdateQueue> _queue = new();
 
@@ -35,8 +35,7 @@ public sealed class GitRemoteHeadHandlersTests
         IReadOnlyList<GitRepo>? asked = null;
         using var cancellation = new CancellationTokenSource();
         _cache.Setup(c => c.GetHeads(It.IsAny<IReadOnlyList<GitRepo>>(), cancellation.Token))
-            .Callback((IReadOnlyList<GitRepo> gitRepos, CancellationToken _) => asked = gitRepos)
-            .ReturnsAsync(heads);
+            .Callback((IReadOnlyList<GitRepo> gitRepos, CancellationToken _) => asked = gitRepos).ReturnsAsync(heads);
         var handler = new GetGitRemoteHeadsQueryHandler(_gitRepos.Object, _cache.Object);
 
         Result<List<StsGitRemoteHeadDataModel>> result =
@@ -57,8 +56,7 @@ public sealed class GitRemoteHeadHandlersTests
         ]);
         IReadOnlyList<GitRepo>? asked = null;
         _cache.Setup(c => c.GetHeads(It.IsAny<IReadOnlyList<GitRepo>>(), It.IsAny<CancellationToken>()))
-            .Callback((IReadOnlyList<GitRepo> gitRepos, CancellationToken _) => asked = gitRepos)
-            .ReturnsAsync([]);
+            .Callback((IReadOnlyList<GitRepo> gitRepos, CancellationToken _) => asked = gitRepos).ReturnsAsync([]);
         var handler = new GetGitRemoteHeadsQueryHandler(_gitRepos.Object, _cache.Object);
 
         await handler.Handle(new GetGitRemoteHeadsQuery(["repoc", "RepoA", "Unknown"]), CancellationToken.None);

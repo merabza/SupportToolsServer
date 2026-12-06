@@ -46,8 +46,7 @@ public sealed class UpdateProjectCreatorSettingsCommandHandlerTests
         _fileStorages.Setup(r => r.GetByName("Missing", It.IsAny<CancellationToken>()))
             .ReturnsAsync((FileStorage?)null);
         _smartSchemas.Setup(r => r.GetByName("Reduce", It.IsAny<CancellationToken>())).ReturnsAsync(_reduce);
-        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>()))
-            .ReturnsAsync((SmartSchema?)null);
+        _smartSchemas.Setup(r => r.GetByName("Hourly", It.IsAny<CancellationToken>())).ReturnsAsync((SmartSchema?)null);
     }
 
     private void GivenStored(ProjectCreatorSettings? stored)
@@ -143,11 +142,11 @@ public sealed class UpdateProjectCreatorSettingsCommandHandlerTests
 
         Assert.Equal("ReferencedRecordsNotFound", result.Error.Code);
         Assert.Equal(ErrorType.NotFound, result.Error.Type);
-        Assert.Equal("Referenced Server Records Not Found: guria; " +
-                     "Referenced Environment Records Not Found: Stage; " +
-                     "Referenced DatabaseServerConnection Records Not Found: Pc9.Sql; " +
-                     "Referenced FileStorage Records Not Found: Missing; " +
-                     "Referenced SmartSchema Records Not Found: Hourly", result.Error.Description);
+        Assert.Equal(
+            "Referenced Server Records Not Found: guria; " + "Referenced Environment Records Not Found: Stage; " +
+            "Referenced DatabaseServerConnection Records Not Found: Pc9.Sql; " +
+            "Referenced FileStorage Records Not Found: Missing; " + "Referenced SmartSchema Records Not Found: Hourly",
+            result.Error.Description);
         VerifyNothingSaved();
     }
 

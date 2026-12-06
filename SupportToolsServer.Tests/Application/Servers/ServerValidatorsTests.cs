@@ -24,8 +24,7 @@ public sealed class ServerValidatorsTests
     [Fact]
     public void ModelValidator_AcceptsAServerWithEveryValue()
     {
-        Assert.True(Validate(TestData.ServerModel("dl360", "Dl360.WebAgent", "Dl360.Installer", "linux-x64"))
-            .IsValid);
+        Assert.True(Validate(TestData.ServerModel("dl360", "Dl360.WebAgent", "Dl360.Installer", "linux-x64")).IsValid);
     }
 
     //The client model allows every value but the name to be missing; it stores empty strings as well

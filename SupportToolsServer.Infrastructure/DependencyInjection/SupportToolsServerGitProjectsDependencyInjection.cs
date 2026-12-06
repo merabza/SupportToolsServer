@@ -25,12 +25,10 @@ public static class SupportToolsServerGitProjectsDependencyInjection
                 $"{AppOptions.SectionName}:{nameof(AppOptions.WorkFolder)} is not specified")
             .Validate(options => options.GitProjectsRefreshHours is >= 0 and <= AppOptions.MaxGitProjectsRefreshHours,
                 $"{AppOptions.SectionName}:{nameof(AppOptions.GitProjectsRefreshHours)} must be between 0 and " +
-                $"{AppOptions.MaxGitProjectsRefreshHours}")
-            .Validate(
+                $"{AppOptions.MaxGitProjectsRefreshHours}").Validate(
                 options => options.GitRemoteHeadsCacheMinutes is >= 0 and <= AppOptions.MaxGitRemoteHeadsCacheMinutes,
                 $"{AppOptions.SectionName}:{nameof(AppOptions.GitRemoteHeadsCacheMinutes)} must be between 0 and " +
-                $"{AppOptions.MaxGitRemoteHeadsCacheMinutes}")
-            .ValidateOnStart();
+                $"{AppOptions.MaxGitRemoteHeadsCacheMinutes}").ValidateOnStart();
 
         services.AddSingleton<GitProjectUpdateQueue>();
         services.AddSingleton<IGitProjectUpdateQueue>(sp => sp.GetRequiredService<GitProjectUpdateQueue>());

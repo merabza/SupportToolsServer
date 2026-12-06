@@ -136,8 +136,9 @@ public sealed class GlobalSettingsEndpointsTests
             await GlobalSettingsEndpoints.UpdateGlobalSettings(globalSettings, handler.Object, cancellation.Token);
 
         Assert.Equal(4, Assert.IsType<Ok<int>>(result.Result).Value);
-        handler.Verify(h => h.Handle(It.Is<UpdateGlobalSettingsCommand>(c => c.GlobalSettings == globalSettings),
-            cancellation.Token), Times.Once);
+        handler.Verify(
+            h => h.Handle(It.Is<UpdateGlobalSettingsCommand>(c => c.GlobalSettings == globalSettings),
+                cancellation.Token), Times.Once);
     }
 
     [Fact]

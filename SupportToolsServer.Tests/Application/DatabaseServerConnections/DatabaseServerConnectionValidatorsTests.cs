@@ -146,8 +146,8 @@ public sealed class DatabaseServerConnectionValidatorsTests
     [InlineData("  ")]
     public void ModelValidator_RejectsAFoldersSetWithoutName(string? name)
     {
-        AssertSingleError(Validate(TestData.DatabaseServerConnectionModel("Pc1.Sql", null, [name!])),
-            "ValueRequired", "DatabaseFoldersSets.Name Is Required");
+        AssertSingleError(Validate(TestData.DatabaseServerConnectionModel("Pc1.Sql", null, [name!])), "ValueRequired",
+            "DatabaseFoldersSets.Name Is Required");
     }
 
     [Fact]
@@ -194,8 +194,7 @@ public sealed class DatabaseServerConnectionValidatorsTests
     [InlineData("Default", "DEFAULT")]
     public void ModelValidator_RejectsARepeatedFoldersSetNameNamingTheConnection(string first, string second)
     {
-        AssertSingleError(
-            Validate(TestData.DatabaseServerConnectionModel("Pc1.Sql", null, [first, "Second", second])),
+        AssertSingleError(Validate(TestData.DatabaseServerConnectionModel("Pc1.Sql", null, [first, "Second", second])),
             "ValuesNotUnique", "Pc1.Sql.DatabaseFoldersSets.Name Values Are Not Unique");
     }
 

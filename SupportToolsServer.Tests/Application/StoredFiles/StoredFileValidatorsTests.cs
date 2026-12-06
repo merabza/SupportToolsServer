@@ -110,8 +110,7 @@ public sealed class StoredFileValidatorsTests
 
         Assert.Equal(2, result.Errors.Count);
         Assert.Contains(result.Errors, e => e.ErrorCode == "ValueRequired" && e.ErrorMessage == "Path Is Required");
-        Assert.Contains(result.Errors,
-            e => e.ErrorCode == "ValueRequired" && e.ErrorMessage == "Content Is Required");
+        Assert.Contains(result.Errors, e => e.ErrorCode == "ValueRequired" && e.ErrorMessage == "Content Is Required");
     }
 
     [Fact]
@@ -119,10 +118,8 @@ public sealed class StoredFileValidatorsTests
     {
         var validator = new UpdateStoredFileCommandValidator();
 
-        Assert.True(validator.Validate(new UpdateStoredFileCommand(TestData.StoredFileModel(FilePath, "", 2)))
-            .IsValid);
-        AssertSingleError(
-            validator.Validate(new UpdateStoredFileCommand(TestData.StoredFileModel("appsettings.json"))),
+        Assert.True(validator.Validate(new UpdateStoredFileCommand(TestData.StoredFileModel(FilePath, "", 2))).IsValid);
+        AssertSingleError(validator.Validate(new UpdateStoredFileCommand(TestData.StoredFileModel("appsettings.json"))),
             "InvalidFilePath", @"Path Is Not A Valid Absolute Windows File Path (X:\...)");
     }
 }

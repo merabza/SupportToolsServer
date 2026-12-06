@@ -48,11 +48,12 @@ public sealed class GitProjectHandlersTests
             await handler.Handle(new GetGitProjectsQuery(), CancellationToken.None);
 
         Assert.Equal([
-            ("RepoA", @"RepoA\App", "App.csproj", "base,Common,Lib"),
-            ("RepoA", @"RepoA\App", "App.Tests.csproj", "App"), ("RepoA", @"RepoA\lib", "Lib.csproj", ""),
-            ("repoB", @"repoB\Front", "Front.csproj", ""), ("repoB", @"repoB\Front", "front.esproj", "")
-        ], result.Value.Select(x => (x.GitName, x.ProjectRelativePath, x.ProjectFileName,
-            string.Join(",", x.DependsOnProjectNames))));
+                ("RepoA", @"RepoA\App", "App.csproj", "base,Common,Lib"),
+                ("RepoA", @"RepoA\App", "App.Tests.csproj", "App"), ("RepoA", @"RepoA\lib", "Lib.csproj", ""),
+                ("repoB", @"repoB\Front", "Front.csproj", ""), ("repoB", @"repoB\Front", "front.esproj", "")
+            ],
+            result.Value.Select(x =>
+                (x.GitName, x.ProjectRelativePath, x.ProjectFileName, string.Join(",", x.DependsOnProjectNames))));
     }
 
     //Both projects of a name that two repositories have are returned: the client chooses one
@@ -146,7 +147,6 @@ public sealed class GitProjectHandlersTests
         Result result = await handler.Handle(new RefreshGitProjectsCommand(), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
-        _queue.Verify(q => q.Enqueue(It.IsAny<UpdateGitProjectCommand>(), It.IsAny<CancellationToken>()),
-            Times.Never);
+        _queue.Verify(q => q.Enqueue(It.IsAny<UpdateGitProjectCommand>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }
