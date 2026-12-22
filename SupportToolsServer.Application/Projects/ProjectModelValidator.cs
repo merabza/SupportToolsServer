@@ -68,6 +68,9 @@ public sealed class ProjectModelValidator : AbstractValidator<StsProjectDataMode
         OptionalText(x => x.PairedDbObjectsResultFileName, nameof(StsProjectDataModel.PairedDbObjectsResultFileName),
             Project.PathMaxLength);
 
+        OptionalText(x => x.MaintenanceGitName, nameof(StsProjectDataModel.MaintenanceGitName),
+            Project.MaintenanceGitNameMaxLength);
+
         OptionalText(x => x.KeyGuidPart, nameof(StsProjectDataModel.KeyGuidPart), Project.KeyGuidPartMaxLength);
 
         //null ნიშნავს, რომ პროექტს ეს პარამეტრები არ აქვს

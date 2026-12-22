@@ -55,6 +55,7 @@ internal static class ProjectContractMapper
             OldDataConvertorForDataSeeder = project.OldDataConvertorForDataSeeder,
             AppSetEnKeysJsonFileName = project.AppSetEnKeysJsonFileName,
             PairedDbObjectsResultFileName = project.PairedDbObjectsResultFileName,
+            MaintenanceGitName = project.MaintenanceGitName,
             KeyGuidPart = project.KeyGuidPart,
             DevDatabaseParameters =
                 project.DevDatabaseParameters?.ToContractModel(names.DatabaseServerConnections, names.SmartSchemas,

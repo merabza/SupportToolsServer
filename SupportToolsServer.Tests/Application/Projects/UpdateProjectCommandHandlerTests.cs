@@ -119,6 +119,7 @@ public sealed class UpdateProjectCommandHandlerTests
             OldDataConvertorForDataSeeder = "OldDataConvertor",
             AppSetEnKeysJsonFileName = "AppSetEnKeys",
             PairedDbObjectsResultFileName = "PairedDbObjects",
+            MaintenanceGitName = "MaintenanceGit",
             KeyGuidPart = TestData.MadeUpKeyGuidPart,
             DevDatabaseParameters = new StsDatabaseParametersDataModel
             {
@@ -178,6 +179,7 @@ public sealed class UpdateProjectCommandHandlerTests
                     OpenPort = true,
                     SpaEnvMode = "staging",
                     HtmlDeployFolder = "HtmlDeployFolder",
+                    SiteDomain = "SiteDomain",
                     AllowToolsList = ["ProgramUpdater", "ServiceStarter"],
                     CurrentDatabaseParameters =
                         TestData.DatabaseParametersModel("Pc1.Sql", "Reduce", "Backups", "CurrentDb"),
@@ -226,6 +228,7 @@ public sealed class UpdateProjectCommandHandlerTests
         Assert.Equal("OldDataConvertor", added.OldDataConvertorForDataSeeder);
         Assert.Equal("AppSetEnKeys", added.AppSetEnKeysJsonFileName);
         Assert.Equal("PairedDbObjects", added.PairedDbObjectsResultFileName);
+        Assert.Equal("MaintenanceGit", added.MaintenanceGitName);
         Assert.Equal(TestData.MadeUpKeyGuidPart, added.KeyGuidPart);
         var dev = Assert.IsType<DatabaseParameters>(added.DevDatabaseParameters);
         Assert.Equal(_connection.Id, dev.DbConnectionId);
@@ -260,10 +263,10 @@ public sealed class UpdateProjectCommandHandlerTests
             (serverInfo.ServerId, serverInfo.EnvironmentId, serverInfo.WebAgentForCheckId));
         Assert.Equal(
             (5022, "ApiVersionId", "AppSettingsSource", "AppSettingsEncoded", "ServiceUser", true, "staging",
-                "HtmlDeployFolder"),
+                "HtmlDeployFolder", "SiteDomain"),
             (serverInfo.ServerSidePort, serverInfo.ApiVersionId, serverInfo.AppSettingsJsonSourceFileName,
                 serverInfo.AppSettingsEncodedJsonFileName, serverInfo.ServiceUserName, serverInfo.OpenPort,
-                serverInfo.SpaEnvMode, serverInfo.HtmlDeployFolder));
+                serverInfo.SpaEnvMode, serverInfo.HtmlDeployFolder, serverInfo.SiteDomain));
         Assert.Equal(["ProgramUpdater", "ServiceStarter"], serverInfo.AllowedTools.Select(x => x.ToolName));
         var current = Assert.IsType<DatabaseParameters>(serverInfo.CurrentDatabaseParameters);
         Assert.Equal((_connection.Id, _smartSchema.Id, _fileStorage.Id, "CurrentDb"),

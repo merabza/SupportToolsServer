@@ -117,7 +117,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         IEnumerable<ProjectRedundantFile> redundantFiles, IEnumerable<ServerInfo>? serverInfos = null)
     {
         project.Update(project.Name, project.ProjectType, null, null, 1, 0, false, false, true, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, dev, prodCopy,
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, dev, prodCopy,
             gitRepos, npmPackages, redundantFiles, [ProjectAllowedTool.Create("SeedData")], [],
             [ProjectRouteClass.Create("Main", "api", "v2", "/main")], serverInfos ?? []);
     }
@@ -182,9 +182,10 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Assert.Equal(
             ("v1", @"D:\1WorkSecurity\App\PAZISI\appsettings.json",
                 @"D:\1WorkSecurity\App\PAZISI\appsettingsEncoded.json", "deployer", true, "staging",
-                "/home/deployer/public_html"),
+                "/home/deployer/public_html", "app.example.ge"),
             (pazisi.ApiVersionId, pazisi.AppSettingsJsonSourceFileName, pazisi.AppSettingsEncodedJsonFileName,
-                pazisi.ServiceUserName, pazisi.OpenPort, pazisi.SpaEnvMode, pazisi.HtmlDeployFolder));
+                pazisi.ServiceUserName, pazisi.OpenPort, pazisi.SpaEnvMode, pazisi.HtmlDeployFolder,
+                pazisi.SiteDomain));
         var current = Assert.IsType<DatabaseParameters>(pazisi.CurrentDatabaseParameters);
         Assert.Equal((_connection.Id, _smartSchema.Id, _fileStorage.Id, "AppA"),
             (current.DbConnectionId, current.SmartSchemaId, current.FileStorageId, current.DatabaseName));
@@ -306,7 +307,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
         Project project = TestData.NewProject("AppC", gitRepos: child == "git" ? [_repoA, _repoA] : [],
             npmPackages: child == "npm" ? [_react, _react] : []);
         project.Update("AppC", "Standard", null, null, 1, 0, false, false, true, null, null, null, null, null, null,
-            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, project.GitRepos,
+            null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, project.GitRepos,
             project.NpmPackages,
             child == "file" ? [ProjectRedundantFile.Create("a"), ProjectRedundantFile.Create("a")] : [],
             child == "tool" ? [ProjectAllowedTool.Create("a"), ProjectAllowedTool.Create("a")] : [], child == "endpoint"
@@ -326,7 +327,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
                 ],
                 "servertool" =>
                 [
-                    ServerInfo.Create(_pazisi.Id, _prod.Id, null, 0, null, null, null, null, false, null, null, null,
+                    ServerInfo.Create(_pazisi.Id, _prod.Id, null, 0, null, null, null, null, false, null, null, null, null,
                         null, [ServerInfoAllowedTool.Create("a"), ServerInfoAllowedTool.Create("a")])
                 ],
                 _ => []
@@ -455,7 +456,7 @@ public sealed class ProjectRepositoryTests : IAsyncLifetime
             Project read = await ReadForUpdate(context, "AppA");
             Update(read, read.DevDatabaseParameters, read.ProdCopyDatabaseParameters, read.GitRepos, read.NpmPackages,
                 read.RedundantFiles, [
-                    ServerInfo.Create(_pazisi.Id, _prod.Id, null, 6000, null, null, null, null, false, null, null, null,
+                    ServerInfo.Create(_pazisi.Id, _prod.Id, null, 6000, null, null, null, null, false, null, null, null, null,
                         TestData.NewDatabaseParameters(databaseName: "Next"), [
                             ServerInfoAllowedTool.Create("ProgramUpdater"),
                             ServerInfoAllowedTool.Create("ServiceStarter")

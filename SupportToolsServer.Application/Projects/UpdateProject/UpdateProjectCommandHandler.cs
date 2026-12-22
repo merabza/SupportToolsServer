@@ -118,8 +118,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
                 model.SolutionFileName, model.ProjectSecurityFolderPath, model.MigrationStartupProjectFilePath,
                 model.MigrationProjectFilePath, model.DataSeederRulesByTableStartupProjectFilePath,
                 model.OldDataConvertorForDataSeeder, model.AppSetEnKeysJsonFileName,
-                model.PairedDbObjectsResultFileName, model.KeyGuidPart, devDatabaseParameters,
-                prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles, allowedTools, endpoints,
+                model.PairedDbObjectsResultFileName, model.MaintenanceGitName, model.KeyGuidPart,
+                devDatabaseParameters, prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles, allowedTools, endpoints,
                 routeClasses, serverInfos);
             _projectRepository.Add(project);
         }
@@ -133,8 +133,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
                 model.SolutionFileName, model.ProjectSecurityFolderPath, model.MigrationStartupProjectFilePath,
                 model.MigrationProjectFilePath, model.DataSeederRulesByTableStartupProjectFilePath,
                 model.OldDataConvertorForDataSeeder, model.AppSetEnKeysJsonFileName,
-                model.PairedDbObjectsResultFileName, model.KeyGuidPart, devDatabaseParameters,
-                prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles, allowedTools, endpoints,
+                model.PairedDbObjectsResultFileName, model.MaintenanceGitName, model.KeyGuidPart,
+                devDatabaseParameters, prodCopyDatabaseParameters, gitRepos, npmPackages, redundantFiles, allowedTools, endpoints,
                 routeClasses, serverInfos);
             _projectRepository.Update(stored);
             project = stored;
@@ -242,7 +242,8 @@ public sealed class UpdateProjectCommandHandler : ICommandHandler<UpdateProjectC
                 serverInfoModel.ServerSidePort, serverInfoModel.ApiVersionId,
                 serverInfoModel.AppSettingsJsonSourceFileName, serverInfoModel.AppSettingsEncodedJsonFileName,
                 serverInfoModel.ServiceUserName, serverInfoModel.OpenPort, serverInfoModel.SpaEnvMode,
-                serverInfoModel.HtmlDeployFolder, currentDatabaseParameters, newDatabaseParameters,
+                serverInfoModel.HtmlDeployFolder, serverInfoModel.SiteDomain, currentDatabaseParameters,
+                newDatabaseParameters,
                 serverInfoModel.AllowToolsList.Select(ServerInfoAllowedTool.Create)));
         }
 

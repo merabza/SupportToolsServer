@@ -135,6 +135,7 @@ public sealed class ProjectValidatorsTests
     [InlineData(nameof(StsProjectDataModel.OldDataConvertorForDataSeeder), 260)]
     [InlineData(nameof(StsProjectDataModel.AppSetEnKeysJsonFileName), 260)]
     [InlineData(nameof(StsProjectDataModel.PairedDbObjectsResultFileName), 260)]
+    [InlineData(nameof(StsProjectDataModel.MaintenanceGitName), 50)]
     [InlineData(nameof(StsProjectDataModel.KeyGuidPart), 256)]
     public void ModelValidator_RejectsALongerValueNamingTheProject(string propertyName, int maxLength)
     {

@@ -59,6 +59,9 @@ public sealed class ServerInfoModelValidator : AbstractValidator<StsServerInfoDa
         RuleFor(x => x.HtmlDeployFolder).OptionalWithMaxLength(
             x => ValueName(x, nameof(StsServerInfoDataModel.HtmlDeployFolder)), ServerInfo.PathMaxLength);
 
+        RuleFor(x => x.SiteDomain).OptionalWithMaxLength(x => ValueName(x, nameof(StsServerInfoDataModel.SiteDomain)),
+            ServerInfo.SiteDomainMaxLength);
+
         //ინსტრუმენტების სია (სიმრავლე): ცარიელი სია დასაშვებია, მაგრამ არა null. ყოველი სახელი შევსებულია, სვეტზე
         //გრძელი არ არის და სიაში ერთხელ გვხვდება, რეგისტრის გარეშე
         RuleFor(x => x.AllowToolsList).NotNull().WithErrorCode(nameof(SupportToolsServerApiClientErrors.ValueRequired))

@@ -47,11 +47,11 @@ internal static class TestData
     {
         var project = new Project(ProjectId.CreateUnique(), name, "Standard", null, null, 1, 0, false, false, true,
             null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-            null, version - 1);
+            null, null, version - 1);
         project.Update(name, "IsService", "Apps", "Application", 2, 1, false, true, false, editorConfigFileType?.Id,
             name, $"{name}ApiContracts", null, $"{name}DbContext", "yyyyMMddHHmmss", ".zip", "yyyyMMdd", ".json",
             $@"D:\1WorkDotnet\{name}", $@"D:\1WorkDotnet\{name}\{name}.slnx", $@"D:\1WorkSecurity\{name}", null,
-            $@"D:\1WorkDotnet\{name}\{name}Db\{name}Db.csproj", null, null, null, null, MadeUpKeyGuidPart,
+            $@"D:\1WorkDotnet\{name}\{name}Db\{name}Db.csproj", null, null, null, null, $"{name}Maintenance", MadeUpKeyGuidPart,
             devDatabaseParameters, prodCopyDatabaseParameters,
             (gitRepos ?? []).Select(x => ProjectGitRepo.Create(x.Id)),
             (npmPackages ?? []).Select(x => ProjectNpmPackage.Create(x.Id)), [ProjectRedundantFile.Create("*.pdb")],
@@ -69,7 +69,7 @@ internal static class TestData
         return ServerInfo.Create(server.Id, environment.Id, webAgentForCheck?.Id, serverSidePort, "v1",
             $@"D:\1WorkSecurity\App\{server.Name}\appsettings.json",
             $@"D:\1WorkSecurity\App\{server.Name}\appsettingsEncoded.json", "deployer", true, "staging",
-            "/home/deployer/public_html", currentDatabaseParameters, newDatabaseParameters,
+            "/home/deployer/public_html", "app.example.ge", currentDatabaseParameters, newDatabaseParameters,
             [ServerInfoAllowedTool.Create("ProgramUpdater")]);
     }
 
@@ -91,6 +91,7 @@ internal static class TestData
             OpenPort = true,
             SpaEnvMode = "staging",
             HtmlDeployFolder = "/home/deployer/public_html",
+            SiteDomain = "app.example.ge",
             AllowToolsList = ["ProgramUpdater"],
             CurrentDatabaseParameters = currentDatabaseParameters,
             NewDatabaseParameters = newDatabaseParameters
@@ -132,6 +133,7 @@ internal static class TestData
             SolutionFileName = $@"D:\1WorkDotnet\{name}\{name}.slnx",
             ProjectSecurityFolderPath = $@"D:\1WorkSecurity\{name}",
             MigrationProjectFilePath = $@"D:\1WorkDotnet\{name}\{name}Db\{name}Db.csproj",
+            MaintenanceGitName = $"{name}Maintenance",
             KeyGuidPart = MadeUpKeyGuidPart,
             DevDatabaseParameters = devDatabaseParameters,
             ProdCopyDatabaseParameters = prodCopyDatabaseParameters,

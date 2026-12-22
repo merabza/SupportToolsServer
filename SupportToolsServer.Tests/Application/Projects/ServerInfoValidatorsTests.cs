@@ -61,7 +61,8 @@ public sealed class ServerInfoValidatorsTests
             AppSettingsEncodedJsonFileName = value,
             ServiceUserName = value,
             SpaEnvMode = value,
-            HtmlDeployFolder = value
+            HtmlDeployFolder = value,
+            SiteDomain = value
         };
 
         Assert.True(Validate(serverInfo).IsValid);
@@ -81,6 +82,7 @@ public sealed class ServerInfoValidatorsTests
             ServiceUserName = new string('u', 128),
             SpaEnvMode = new string('m', 50),
             HtmlDeployFolder = new string('h', 260),
+            SiteDomain = new string('n', 253),
             AllowToolsList = [new string('t', 50)],
             CurrentDatabaseParameters = new StsDatabaseParametersDataModel { DatabaseName = new string('d', 128) }
         };
@@ -152,6 +154,7 @@ public sealed class ServerInfoValidatorsTests
     [InlineData(nameof(StsServerInfoDataModel.ServiceUserName), 128)]
     [InlineData(nameof(StsServerInfoDataModel.SpaEnvMode), 50)]
     [InlineData(nameof(StsServerInfoDataModel.HtmlDeployFolder), 260)]
+    [InlineData(nameof(StsServerInfoDataModel.SiteDomain), 253)]
     public void ServerInfoValidator_RejectsALongerValueNamingTheServerInfo(string propertyName, int maxLength)
     {
         StsServerInfoDataModel serverInfo = ServerInfoWithEveryValue();
